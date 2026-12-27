@@ -3,33 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>应天府客栈全景定位</title>
-  <link rel="stylesheet" href="viewer.css">
-  <script defer src="viewer.js"></script>
+  <title>应天府客栈地基地图</title>
+  <link rel="stylesheet" href="viewer.css?v=3">
+  <link rel="stylesheet" href="../../map-theme.css">
+  <script defer src="viewer.js?v=3"></script>
 </head>
-<body>
-  <header>
-    <div><strong>应天府客栈</strong><span class="subtle">全景坐标 · 3380 × 2515</span></div>
-    <nav aria-label="地图工具">
-      <button id="fit">全图</button><button id="actual">原始大小</button>
-      <button id="zoom-in" aria-label="放大">＋</button><button id="zoom-out" aria-label="缩小">－</button>
-      <output id="zoom">—</output>
-      <button id="locate" disabled>最近识别区域</button>
-    </nav>
-  </header>
-  <main id="map-wrap">
-    <canvas id="map" tabindex="0" aria-label="客栈地图，滚轮缩放、拖动平移、点击取坐标；方向键平移，回车选取画面中心"></canvas>
-    <div id="loading">正在加载客栈全景图…</div>
-    <div class="legend"><i class="cyan"></i>最近截图范围 <i class="orange"></i>截图中心 <i class="rose"></i>选中坐标</div>
-  </main>
-  <footer>
-    <div class="coordinates">
-      <span>地图坐标</span><output id="hover">—</output>
-      <label for="selected">选中点</label><input id="selected" readonly placeholder="点击地图取点">
-      <button id="copy" disabled>复制坐标</button><button id="clear">清除</button>
+<body class="map-shell">
+  <header class="map-heading">
+    <strong>应天府客栈地基地图</strong>
+    <div class="map-zoom" aria-label="地图缩放">
+      <button id="zoom-out" type="button" aria-label="缩小">−</button>
+      <button id="zoom-in" type="button" aria-label="放大">＋</button>
+      <button id="fit" type="button">全图</button>
     </div>
-    <p id="observation">尚无定位记录。运行一次“仅进入客栈”或“进入并返回检查”后显示最近识别区域。</p>
-    <p class="subtle">左上角为 (0, 0)，X 向右、Y 向下。滚轮缩放 · 拖动平移 · 点击取点；黑色区域未采集。最近识别区域是历史截图位置。</p>
+  </header>
+  <div class="map-toolbar">
+    <button id="edit-tables" type="button" aria-pressed="false" aria-controls="layout-tools">编辑布局</button>
+    <button id="locate" type="button" disabled>最近识别区域</button>
+    <button id="grid" type="button" aria-pressed="true">格线</button>
+  </div>
+  <div id="layout-tools" class="map-edit-tools" hidden>
+    <div class="map-actions">
+      <button id="add-table" type="button" aria-pressed="false">＋桌位</button>
+      <button id="delete-table" type="button" hidden>删除桌位</button>
+      <button id="undo" type="button" disabled>撤销</button>
+      <button id="redo" type="button" disabled>重做</button>
+    </div>
+    <p id="edit-help" hidden>拖动桌子标记或选中后用方向键逐格移动。拖动空白处平移地图。</p>
+  </div>
+  <main id="map-wrap" class="map-canvas">
+    <canvas id="map" tabindex="0" aria-label="客栈地图。点击桌子或人物查看坐标，拖动平移。"></canvas>
+    <div id="loading" role="status">正在加载客栈地基图…</div>
+    <div class="legend" id="legend" hidden>
+      <span id="location-key" hidden><i class="cyan"></i>最近截图范围 <i class="orange"></i>截图中心</span>
+      <span id="selection-key" hidden><i class="rose"></i>选中坐标</span>
+    </div>
+  </main>
+  <footer class="map-feedback">
+    <nav id="targets" aria-label="定位桌位和人物" class="targets"></nav>
+    <output id="target-detail" aria-live="polite" hidden></output>
+    <p id="edit-status" role="status" hidden></p>
+    <p id="observation">尚无定位记录。</p>
   </footer>
 </body>
 </html>

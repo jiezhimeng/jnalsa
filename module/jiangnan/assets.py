@@ -1,71 +1,122 @@
 from module.base.button import Button
 
 
-MAIN_BUILD_CHECK = Button(
+class IconCheck(Button):
+    """Use a game sprite while retaining Button's matching and click offset logic."""
+
+    def __init__(self, *, icon, **kwargs):
+        super().__init__(**kwargs)
+        self.icon = icon
+
+    def ensure_template(self):
+        from module.jiangnan.recognition.icon_library import ui_icon
+        self.image = ui_icon(self.icon)
+        self._match_init = True
+
+
+class CanalCardCheck(Button):
+    """The same slot can hold a cargo or a large-order card."""
+
+    def match(self, image, offset=0, similarity=None):
+        from module.jiangnan.recognition.text import canal_card_title
+        return bool(canal_card_title(image, self.area))
+
+    def appear_on(self, image, threshold=10):
+        return self.match(image)
+
+
+class TextCheck(Button):
+    """Read a fixed title via the same interface as other Jiangnan text controls."""
+
+    def __init__(self, *, key, **kwargs):
+        super().__init__(**kwargs)
+        self.key = key
+
+    def match(self, image, offset=0, similarity=None):
+        from module.jiangnan.recognition.text import locate
+        if isinstance(offset, (tuple, list)) and len(offset) == 4:
+            margin = offset
+        else:
+            dx, dy = offset if isinstance(offset, (tuple, list)) else (3, offset)
+            margin = (-dx, -dy, dx, dy)
+        area = tuple(a + m for a, m in zip(self.area, margin))
+        box = locate(image, self.key, area)
+        self.clear_offset()
+        if box is None:
+            return False
+        dx, dy = box[0] - self.area[0], box[1] - self.area[1]
+        self._button_offset = tuple(v + delta for v, delta in zip(self._button, (dx, dy, dx, dy)))
+        return True
+
+    def appear_on(self, image, threshold=10):
+        return self.match(image)
+
+
+MAIN_BUILD_CHECK = IconCheck(
     area=(850, 584, 899, 626),
     color=(),
     button=(850, 584, 899, 626),
-    file='./assets/jiangnan/ui/main.png',
+    icon='main_build',
     name='MAIN_BUILD_CHECK',
 )
 
 
-MAIN_CHAT_CHECK = Button(
+MAIN_CHAT_CHECK = IconCheck(
     area=(18, 258, 70, 299),
     color=(),
     button=(18, 258, 70, 299),
-    file='./assets/jiangnan/ui/main.png',
+    icon='main_chat',
     name='MAIN_CHAT_CHECK',
 )
 
-SIGNIN_CUMULATIVE_CHECK = Button(
+SIGNIN_CUMULATIVE_CHECK = TextCheck(
     area=(368, 500, 420, 614),
     color=(),
     button=(368, 500, 420, 614),
-    file='./assets/jiangnan/popup/signin.png',
+    key='titles/signin_cumulative_check',
     name='SIGNIN_CUMULATIVE_CHECK',
 )
 
 
-SIGNIN_HINT_CHECK = Button(
+SIGNIN_HINT_CHECK = TextCheck(
     area=(525, 630, 825, 670),
     color=(),
     button=(525, 630, 825, 670),
-    file='./assets/jiangnan/popup/signin.png',
+    key='controls/signin_hint_check',
     name='SIGNIN_HINT_CHECK',
 )
 
-SIGNIN_CLAIM_BUTTON = Button(
+SIGNIN_CLAIM_BUTTON = TextCheck(
     area=(525, 630, 825, 670),
     color=(),
     button=(525, 630, 825, 670),
-    file='./assets/jiangnan/popup/signin.png',
+    key='controls/signin_hint_check',
     name='SIGNIN_CLAIM_BUTTON',
 )
 
-REWARD_TAKE_BUTTON = Button(
+REWARD_TAKE_BUTTON = TextCheck(
     area=(510, 525, 770, 590),
     color=(),
     button=(510, 525, 770, 590),
-    file='./assets/jiangnan/popup/reward.png',
+    key='controls/reward_take_button',
     name='REWARD_TAKE_BUTTON',
 )
 
 # “游戏数据同步失败”网络弹窗。英文错误详情可能是 Request timeout、
 # Unable to complete SSL connection 等，只匹配固定的中文提示和重试按钮。
-NETWORK_TIMEOUT_CHECK = Button(
+NETWORK_TIMEOUT_CHECK = TextCheck(
     area=(386, 276, 875, 360),
     color=(),
     button=(386, 276, 875, 416),
-    file='./assets/jiangnan/popup/network_timeout.png',
+    key='controls/network_timeout_check',
     name='NETWORK_TIMEOUT_CHECK',
 )
 
-NETWORK_RETRY_BUTTON = Button(
+NETWORK_RETRY_BUTTON = TextCheck(
     area=(546, 477, 751, 539),
     color=(),
     button=(546, 477, 751, 539),
-    file='./assets/jiangnan/popup/network_timeout.png',
+    key='controls/network_retry_button',
     name='NETWORK_RETRY_BUTTON',
 )
 
@@ -73,53 +124,47 @@ NETWORK_RETRY_BUTTON = Button(
 # Huizhou merchant / council hall
 # ============================================================
 
-COUNCIL_HALL_MAP_ICON = Button(
-    area=(773, 382, 840, 454), color=(),
-    button=(786, 398, 826, 444),
-    file='./assets/jiangnan/huizhou_merchant/hall_map.png',
-    name='COUNCIL_HALL_MAP_ICON',
-)
-COUNCIL_HALL_PANEL_CHECK = Button(
+COUNCIL_HALL_PANEL_CHECK = TextCheck(
     area=(205, 75, 305, 322), color=(), button=(205, 75, 305, 322),
-    file='./assets/jiangnan/huizhou_merchant/hall_idle.png',
+    key='titles/council_hall_panel_check',
     name='COUNCIL_HALL_PANEL_CHECK',
 )
-COUNCIL_HALL_BUSINESS_BUTTON = Button(
+COUNCIL_HALL_BUSINESS_BUTTON = TextCheck(
     area=(202, 589, 310, 658), color=(), button=(202, 589, 310, 658),
-    file='./assets/jiangnan/huizhou_merchant/hall_idle.png',
+    key='controls/council_hall_business_button',
     name='COUNCIL_HALL_BUSINESS_BUTTON',
 )
-COUNCIL_HALL_INFO_BUTTON = Button(
+COUNCIL_HALL_INFO_BUTTON = TextCheck(
     area=(202, 529, 310, 588), color=(), button=(202, 529, 310, 588),
-    file='./assets/jiangnan/huizhou_merchant/working.png',
+    key='controls/council_hall_info_button',
     name='COUNCIL_HALL_INFO_BUTTON',
 )
-MERCHANT_SALE_PANEL_CHECK = Button(
+MERCHANT_SALE_PANEL_CHECK = TextCheck(
     area=(348, 48, 570, 104), color=(), button=(348, 48, 570, 104),
-    file='./assets/jiangnan/huizhou_merchant/sale_left.png',
+    key='controls/merchant_sale_panel_check',
     name='MERCHANT_SALE_PANEL_CHECK',
 )
-MERCHANT_ASSIGNEE_CHECK = Button(
-    area=(205, 75, 305, 322), color=(), button=(205, 75, 305, 322),
-    file='./assets/jiangnan/huizhou_merchant/assignee.png',
+MERCHANT_ASSIGNEE_CHECK = TextCheck(
+    area=(201, 57, 308, 425), color=(), button=(201, 57, 308, 425),
+    key='activities/hangzhou_trade_post/assignee',
     name='MERCHANT_ASSIGNEE_CHECK',
 )
-NINGBO_SHIP_ASSIGNEE_CONFIRM = Button(
+NINGBO_SHIP_ASSIGNEE_CONFIRM = TextCheck(
     area=(972, 601, 1083, 665), color=(), button=(989, 612, 1068, 651),
-    file='./assets/jiangnan/ningbo_ship/assignee_detail.jpg',
+    key='controls/ningbo_ship_assignee_confirm',
     name='NINGBO_SHIP_ASSIGNEE_CONFIRM',
 )
-MERCHANT_WORKING_CHECK = Button(
+MERCHANT_WORKING_CHECK = TextCheck(
     # “外出经商中”是经营中页面独有的稳定文字。旧区域 y=286..332
     # 落在商人头像和姓名上，空闲页面也有相同结构，会把空闲议事堂
     # 误判为经营中，继而在本来为空的倒计时区域反复 OCR。
     area=(338, 348, 480, 394), color=(), button=(338, 348, 480, 394),
-    file='./assets/jiangnan/huizhou_merchant/working.png',
+    key='controls/merchant_working_check',
     name='MERCHANT_WORKING_CHECK',
 )
-MERCHANT_DEPART_BUTTON = Button(
+MERCHANT_DEPART_BUTTON = TextCheck(
     area=(943, 613, 1082, 676), color=(), button=(943, 613, 1082, 676),
-    file='./assets/jiangnan/huizhou_merchant/sale_left.png',
+    key='controls/merchant_depart_button',
     name='MERCHANT_DEPART_BUTTON',
 )
 
@@ -127,96 +172,94 @@ MERCHANT_DEPART_BUTTON = Button(
 # Yangzhou Grand Canal
 # ============================================================
 
-GRAND_CANAL_DOCK_PANEL_CHECK = Button(
-    area=(205, 70, 330, 340), color=(), button=(205, 70, 330, 340),
-    file='./assets/jiangnan/grand_canal/dock_panel.png',
+GRAND_CANAL_DOCK_PANEL_CHECK = TextCheck(
+    area=(205, 70, 330, 403), color=(), button=(205, 70, 330, 340),
+    key='titles/grand_canal_dock_panel_check',
     name='GRAND_CANAL_DOCK_PANEL_CHECK',
 )
-GRAND_CANAL_ENTER_BUTTON = Button(
+GRAND_CANAL_ENTER_BUTTON = TextCheck(
     area=(568, 500, 860, 570), color=(), button=(578, 508, 850, 560),
-    file='./assets/jiangnan/grand_canal/dock_panel.png',
+    key='controls/grand_canal_enter_button',
     name='GRAND_CANAL_ENTER_BUTTON',
 )
-GRAND_CANAL_PAGE_CHECK = Button(
+GRAND_CANAL_PAGE_CHECK = TextCheck(
     area=(17, 360, 85, 455), color=(), button=(24, 370, 78, 446),
-    file='./assets/jiangnan/grand_canal/canal_map.png',
+    key='controls/grand_canal_page_check',
     name='GRAND_CANAL_PAGE_CHECK',
 )
-GRAND_CANAL_LOCATE_BUTTON = Button(
+GRAND_CANAL_LOCATE_BUTTON = TextCheck(
     area=(17, 360, 85, 455), color=(), button=(24, 370, 78, 446),
-    file='./assets/jiangnan/grand_canal/canal_map.png',
+    key='controls/grand_canal_page_check',
     name='GRAND_CANAL_LOCATE_BUTTON',
 )
-GRAND_CANAL_EXIT_BUTTON = Button(
+GRAND_CANAL_EXIT_BUTTON = TextCheck(
     area=(1184, 574, 1265, 705), color=(), button=(1192, 585, 1256, 696),
-    file='./assets/jiangnan/grand_canal/canal_map.png',
+    key='controls/grand_canal_exit_button',
     name='GRAND_CANAL_EXIT_BUTTON',
 )
-GRAND_CANAL_CENTER_SHIP = Button(
-    area=(575, 285, 705, 405), color=(), button=(600, 300, 685, 395),
-    file='./assets/jiangnan/grand_canal/canal_map.png',
-    name='GRAND_CANAL_CENTER_SHIP',
-)
-GRAND_CANAL_MOVE_DIALOG_CHECK = Button(
-    # 目的地标题会是“驶向该处”或“漕运码头”等，固定的船票图标和
-    # “-1 出发”按钮才能确认这是可出发弹窗。
+GRAND_CANAL_MOVE_DIALOG_CHECK = TextCheck(
+    # 目的地标题会是“驶向该处”或“漕运码头”等，需同时确认
+    # 扣减的步数和“出发”文字。
     area=(545, 475, 705, 510), color=(), button=(545, 475, 705, 510),
-    file='./assets/jiangnan/grand_canal/move_dialog.png',
+    key='controls/grand_canal_move_dialog_check',
     name='GRAND_CANAL_MOVE_DIALOG_CHECK',
 )
-GRAND_CANAL_SAILING_DIALOG_CHECK = Button(
+GRAND_CANAL_SAILING_DIALOG_CHECK = TextCheck(
     area=(555, 164, 725, 214), color=(), button=(555, 164, 725, 214),
-    file='./assets/jiangnan/grand_canal/sailing_dialog.png',
+    key='controls/grand_canal_sailing_dialog_check',
     name='GRAND_CANAL_SAILING_DIALOG_CHECK',
 )
-GRAND_CANAL_SAILING_OK = Button(
+GRAND_CANAL_SAILING_OK = TextCheck(
     area=(545, 479, 750, 538), color=(), button=(555, 485, 740, 533),
-    file='./assets/jiangnan/grand_canal/sailing_dialog.png',
+    key='controls/grand_canal_sailing_ok',
     name='GRAND_CANAL_SAILING_OK',
 )
-GRAND_CANAL_CURRENT_LOCATION_CHECK = Button(
+GRAND_CANAL_CURRENT_LOCATION_CHECK = TextCheck(
     area=(390, 290, 885, 375), color=(), button=(390, 290, 885, 375),
-    file='./assets/jiangnan/grand_canal/current_location.jpg',
+    key='controls/grand_canal_current_location_check',
     name='GRAND_CANAL_CURRENT_LOCATION_CHECK',
 )
-GRAND_CANAL_CURRENT_LOCATION_OK = Button(
+GRAND_CANAL_CURRENT_LOCATION_OK = TextCheck(
     area=(525, 468, 755, 515), color=(), button=(530, 474, 750, 510),
-    file='./assets/jiangnan/grand_canal/current_location.jpg',
+    key='controls/grand_canal_current_location_ok',
     name='GRAND_CANAL_CURRENT_LOCATION_OK',
 )
-GRAND_CANAL_EVENT_CHECK = Button(
+GRAND_CANAL_EVENT_CHECK = TextCheck(
     area=(290, 20, 455, 115), color=(), button=(290, 20, 455, 115),
-    file='./assets/jiangnan/grand_canal/event_dialog.png',
+    key='controls/grand_canal_event_check',
     name='GRAND_CANAL_EVENT_CHECK',
 )
-GRAND_CANAL_BIG_ORDER_CHECK = Button(
+GRAND_CANAL_BIG_ORDER_CHECK = TextCheck(
     area=(290, 20, 455, 115), color=(), button=(290, 20, 455, 115),
-    file='./assets/jiangnan/grand_canal/big_order_dialog.png',
+    key='controls/grand_canal_big_order_check',
     name='GRAND_CANAL_BIG_ORDER_CHECK',
 )
-GRAND_CANAL_ASSIGNEE_CHECK = Button(
-    area=(205, 75, 305, 322), color=(), button=(205, 75, 305, 322),
-    file='./assets/jiangnan/grand_canal/assignee.png',
+GRAND_CANAL_ASSIGNEE_CHECK = TextCheck(
+    area=(201, 57, 308, 425), color=(), button=(201, 57, 308, 425),
+    key='activities/hangzhou_trade_post/assignee',
     name='GRAND_CANAL_ASSIGNEE_CHECK',
 )
-GRAND_CANAL_WORKING_CHECK = Button(
+GRAND_CANAL_ASSIGNEE_DISMISS = TextCheck(
+    area=(19, 415, 81, 454), color=(), button=(1142, 517, 1148, 523),
+    key='controls/grand_canal_assignee_dismiss',
+    name='GRAND_CANAL_ASSIGNEE_DISMISS',
+)
+GRAND_CANAL_WORKING_CHECK = TextCheck(
     area=(1180, 158, 1275, 258), color=(), button=(1180, 158, 1275, 258),
-    file='./assets/jiangnan/grand_canal/working.png',
+    key='controls/grand_canal_working_check',
     name='GRAND_CANAL_WORKING_CHECK',
 )
-GRAND_CANAL_TASK_CARD_CHECK = Button(
-    area=(1185, 160, 1200, 180), color=(), button=(1185, 160, 1200, 180),
-    file='./assets/jiangnan/grand_canal/working.png',
+GRAND_CANAL_TASK_CARD_CHECK = CanalCardCheck(
+    area=(1189, 166, 1260, 190), color=(), button=(1185, 160, 1200, 180),
     name='GRAND_CANAL_TASK_CARD_CHECK',
 )
-GRAND_CANAL_SECOND_TASK_CARD_CHECK = Button(
-    area=(1185, 278, 1200, 298), color=(), button=(1185, 278, 1200, 298),
-    file='./assets/jiangnan/grand_canal/working.png',
+GRAND_CANAL_SECOND_TASK_CARD_CHECK = CanalCardCheck(
+    area=(1189, 281, 1260, 305), color=(), button=(1185, 278, 1200, 298),
     name='GRAND_CANAL_SECOND_TASK_CARD_CHECK',
 )
-GRAND_CANAL_REWARD_CHECK = Button(
+GRAND_CANAL_REWARD_CHECK = TextCheck(
     area=(465, 600, 815, 680), color=(), button=(480, 610, 800, 670),
-    file='./assets/jiangnan/grand_canal/reward.png',
+    key='controls/grand_canal_reward_check',
     name='GRAND_CANAL_REWARD_CHECK',
 )
 GRAND_CANAL_STEPS_COUNT = Button(
@@ -228,12 +271,14 @@ GRAND_CANAL_SINAN_COUNT = Button(
     name='GRAND_CANAL_SINAN_COUNT',
 )
 GRAND_CANAL_SINAN_BUTTON = Button(
-    area=(), color=(), button=(20, 630, 140, 703),
+    # Keep randomized clicks inside the compass icon, clear of its count and
+    # the adjacent task tab. The old rectangle centred clicks on the count.
+    area=(), color=(), button=(40, 650, 65, 678),
     name='GRAND_CANAL_SINAN_BUTTON',
 )
-GRAND_CANAL_COMPASS_CHECK = Button(
-    area=(463, 183, 550, 269), color=(), button=(463, 183, 550, 269),
-    file='./assets/jiangnan/grand_canal/compass_panel.png',
+GRAND_CANAL_COMPASS_CHECK = TextCheck(
+    area=(477, 612, 804, 650), color=(), button=(463, 183, 550, 269),
+    key='controls/grand_canal_compass_check',
     name='GRAND_CANAL_COMPASS_CHECK',
 )
 GRAND_CANAL_COMPASS_STEPS_COUNT = Button(
@@ -248,34 +293,34 @@ GRAND_CANAL_TASK_BUTTON = Button(
     area=(), color=(), button=(143, 626, 191, 702),
     name='GRAND_CANAL_TASK_BUTTON',
 )
-GRAND_CANAL_SINAN_TASK_CHECK = Button(
+GRAND_CANAL_SINAN_TASK_CHECK = TextCheck(
     area=(205, 75, 311, 395), color=(), button=(205, 75, 311, 395),
-    file='./assets/jiangnan/grand_canal/sinan_task_ready.png',
+    key='titles/grand_canal_sinan_task_check',
     name='GRAND_CANAL_SINAN_TASK_CHECK',
 )
-GRAND_CANAL_SINAN_CLAIM = Button(
+GRAND_CANAL_SINAN_CLAIM = TextCheck(
     area=(1002, 593, 1069, 661), color=(), button=(1008, 599, 1065, 655),
-    file='./assets/jiangnan/grand_canal/sinan_task_ready.png',
+    key='controls/grand_canal_sinan_claim',
     name='GRAND_CANAL_SINAN_CLAIM',
 )
-GRAND_CANAL_SINAN_CLAIM_DONE = Button(
+GRAND_CANAL_SINAN_CLAIM_DONE = TextCheck(
     area=(1002, 593, 1069, 661), color=(), button=(1008, 599, 1065, 655),
-    file='./assets/jiangnan/grand_canal/sinan_task_done.png',
+    key='controls/grand_canal_sinan_claim_done',
     name='GRAND_CANAL_SINAN_CLAIM_DONE',
 )
-GRAND_CANAL_SINAN_REWARD = Button(
+GRAND_CANAL_SINAN_REWARD = TextCheck(
     area=(496, 526, 780, 591), color=(), button=(505, 532, 770, 585),
-    file='./assets/jiangnan/grand_canal/sinan_reward.png',
+    key='controls/grand_canal_sinan_reward',
     name='GRAND_CANAL_SINAN_REWARD',
 )
-GRAND_CANAL_SINAN_OVERFLOW_CHECK = Button(
+GRAND_CANAL_SINAN_OVERFLOW_CHECK = TextCheck(
     area=(389, 299, 873, 385), color=(), button=(389, 299, 873, 385),
-    file='./assets/jiangnan/grand_canal/sinan_overflow.png',
+    key='controls/grand_canal_sinan_overflow_check',
     name='GRAND_CANAL_SINAN_OVERFLOW_CHECK',
 )
-GRAND_CANAL_RESOURCE_SHORTAGE_CHECK = Button(
+GRAND_CANAL_RESOURCE_SHORTAGE_CHECK = TextCheck(
     area=(204, 72, 313, 365), color=(), button=(204, 72, 313, 365),
-    file='./assets/jiangnan/grand_canal/resource_shortage.png',
+    key='titles/grand_canal_resource_shortage_check',
     name='GRAND_CANAL_RESOURCE_SHORTAGE_CHECK',
 )
 
@@ -289,82 +334,81 @@ MAIN_LEVEL_BUTTON = Button(
     area=(10, 16, 74, 248),
     color=(),
     button=(10, 16, 74, 248),
-    file='./assets/jiangnan/ui/main.png',
     name='MAIN_LEVEL_BUTTON',
 )
 
 
 # 玩家信息弹窗：“玩家经验”
-PROFILE_CHECK = Button(
+PROFILE_CHECK = TextCheck(
     area=(93, 17, 205, 52),
     color=(),
     button=(93, 17, 205, 52),
-    file='./assets/jiangnan/signin/profile.png',
+    key='controls/profile_check',
     name='PROFILE_CHECK',
 )
 
 
 # 玩家信息弹窗：“签到奖励”
 # 特意不包含右边红点，因为红点会消失
-PROFILE_SIGNIN_BUTTON = Button(
+PROFILE_SIGNIN_BUTTON = TextCheck(
     area=(102, 181, 300, 223),
     color=(),
     button=(102, 181, 300, 223),
-    file='./assets/jiangnan/signin/profile.png',
+    key='controls/profile_signin_button',
     name='PROFILE_SIGNIN_BUTTON',
 )
 
 
 # 签到页面左侧竖排“签到奖励”
-DAILY_SIGNIN_TITLE_CHECK = Button(
+DAILY_SIGNIN_TITLE_CHECK = TextCheck(
     area=(210, 74, 310, 382),
     color=(),
     button=(210, 74, 310, 382),
-    file='./assets/jiangnan/signin/daily.png',
+    key='titles/daily_signin_title_check',
     name='DAILY_SIGNIN_TITLE_CHECK',
 )
 
 
 # 签到页面左下角“日常”
-DAILY_SIGNIN_DAILY_CHECK = Button(
+DAILY_SIGNIN_DAILY_CHECK = TextCheck(
     area=(198, 519, 308, 576),
     color=(),
     button=(198, 519, 308, 576),
-    file='./assets/jiangnan/signin/daily.png',
+    key='controls/daily_signin_daily_check',
     name='DAILY_SIGNIN_DAILY_CHECK',
 )
 
 
 # 右下“签到”
-DAILY_SIGNIN_BUTTON = Button(
+DAILY_SIGNIN_BUTTON = TextCheck(
     area=(806, 548, 1062, 607),
     color=(),
     button=(806, 548, 1062, 607),
-    file='./assets/jiangnan/signin/daily.png',
+    key='controls/daily_signin_button',
     name='DAILY_SIGNIN_BUTTON',
 )
 
-SIGNIN_DAILY_TAB_BUTTON = Button(
+SIGNIN_DAILY_TAB_BUTTON = TextCheck(
     area=(198, 521, 306, 576),
     color=(),
     button=(198, 521, 306, 576),
-    file='./assets/jiangnan/signin/limited.png',
+    key='controls/signin_daily_tab_button',
     name='SIGNIN_DAILY_TAB_BUTTON',
 )
 
-DAILY_SIGNIN_DONE_CHECK = Button(
+DAILY_SIGNIN_DONE_CHECK = TextCheck(
     area=(806, 548, 1062, 607),
     color=(),
     button=(806, 548, 1062, 607),
-    file='./assets/jiangnan/signin/daily_done.png',
+    key='controls/daily_signin_done_check',
     name='DAILY_SIGNIN_DONE_CHECK',
 )
 
-MAIN_TASK_CHECK = Button(
+MAIN_TASK_CHECK = IconCheck(
     area=(940, 584, 989, 626),
     color=(),
     button=(940, 584, 989, 626),
-    file='./assets/jiangnan/ui/main.png',
+    icon='main_task',
     name='MAIN_TASK_CHECK',
 )
 
@@ -387,8 +431,38 @@ MAIN_TASK_CHECK = Button(
 CITY_SEAL_BUTTON = Button(
     area=(),
     color=(),
-    button=(10, 492, 138, 708),
+    button=(62, 570, 92, 625),
     name='CITY_SEAL_BUTTON',
+)
+
+class MapDisplayCheck(TextCheck):
+    """OCR identifies the overlay. Its gear can move independently of the text crop."""
+
+    def match(self, image, offset=0, similarity=None):
+        import cv2
+        from module.jiangnan.recognition.icon_library import ui_icon
+
+        if not super().match(image, offset, similarity):
+            return False
+        x1, y1, x2, y2 = self.button
+        left, top = max(0, x1-24), max(0, y1-39)
+        patch = image[top:y2+39, left:x2+24]
+        gear = ui_icon('map_gear')
+        if patch.shape[0] >= 50 and patch.shape[1] >= 50:
+            _, score, _, (x, y) = cv2.minMaxLoc(cv2.matchTemplate(
+                patch, gear, cv2.TM_CCOEFF_NORMED))
+            if score >= .68:
+                cx, cy = left+x+25, top+y+25
+                self._button_offset = (cx-11, cy-12, cx+11, cy+12)
+        return True
+
+
+MAP_DISPLAY_MENU_CHECK = MapDisplayCheck(
+    area=(112, 217, 221, 259),
+    color=(),
+    button=(33, 385, 55, 409),
+    key='controls/map_display_menu_check',
+    name='MAP_DISPLAY_MENU_CHECK',
 )
 
 
@@ -396,11 +470,11 @@ CITY_SEAL_BUTTON = Button(
 # 点击城市印后的菜单：“大地图”
 # ------------------------------------------------------------
 
-CITY_MAP_BUTTON = Button(
+CITY_MAP_BUTTON = TextCheck(
     area=(126, 258, 190, 387),
     color=(),
     button=(126, 258, 190, 387),
-    file='./assets/jiangnan/city/city_panel.png',
+    key='titles/city_map_button',
     name='CITY_MAP_BUTTON',
 )
 
@@ -409,11 +483,11 @@ CITY_MAP_BUTTON = Button(
 # 大地图左下：“城镇总览”
 # ------------------------------------------------------------
 
-CITY_OVERVIEW_BUTTON = Button(
-    area=(21, 548, 168, 710),
+CITY_OVERVIEW_BUTTON = TextCheck(
+    area=(21, 658, 168, 710),
     color=(),
     button=(21, 548, 168, 710),
-    file='./assets/jiangnan/city/world_map.png',
+    key='controls/city_overview_button',
     name='CITY_OVERVIEW_BUTTON',
 )
 
@@ -422,11 +496,11 @@ CITY_OVERVIEW_BUTTON = Button(
 # 城镇列表标题：“城镇与运输”
 # ------------------------------------------------------------
 
-CITY_LIST_CHECK = Button(
+CITY_LIST_CHECK = TextCheck(
     area=(207, 64, 494, 118),
     color=(),
     button=(207, 64, 494, 118),
-    file='./assets/jiangnan/city/city_list.png',
+    key='logistics/allocation/overview',
     name='CITY_LIST_CHECK',
 )
 
@@ -533,28 +607,46 @@ CITY_LIST_SLOTS = [
 # 税课司
 # ============================================================
 
-TAX_POPUP_CHECK = Button(
-    area=(208, 68, 324, 295),
+TAX_POPUP_CHECK = TextCheck(
+    area=(208, 68, 324, 326),
     color=(),
     button=(208, 68, 324, 295),
-    file='./assets/jiangnan/city/tax_popup.png',
+    key='titles/tax_popup_check',
     name='TAX_POPUP_CHECK',
 )
 
 
-TAX_KNOW_BUTTON = Button(
+TAX_KNOW_BUTTON = TextCheck(
     area=(493, 570, 784, 650),
     color=(),
     button=(493, 570, 784, 650),
-    file='./assets/jiangnan/city/tax_popup.png',
+    key='controls/tax_know_button',
     name='TAX_KNOW_BUTTON',
 )
 
-CITY_PANEL_CHECK = Button(
-    area=(100, 165, 205, 230),
+class CityPanelCheck(Button):
+    """Anchor on the third tile in either foundation display mode."""
+
+    def match(self, image, offset=0, similarity=None):
+        from module.jiangnan.recognition.text import foundation_options
+        self.clear_offset()
+        boxes = foundation_options(image)
+        hits = [box for box in boxes if box is not None]
+        if len(hits) != 1:
+            return False
+        x, y, right, bottom = hits[0]
+        dx, dy = (x + right) // 2 - 320, (y + bottom) // 2 - 322
+        self._button_offset = tuple(v + d for v, d in zip(self._button, (dx, dy, dx, dy)))
+        return True
+
+    def appear_on(self, image, threshold=10):
+        return self.match(image)
+
+
+CITY_PANEL_CHECK = CityPanelCheck(
+    area=(275, 245, 405, 399),
     color=(),
     button=(100, 165, 205, 230),
-    file='./assets/jiangnan/city/city_panel.png',
     name='CITY_PANEL_CHECK',
 )
 
@@ -573,31 +665,27 @@ MAIN_BUILD_BUTTON = Button(
 
 
 # 营造界面左侧大字“营造”
-BUILD_TITLE_CHECK = Button(
+BUILD_TITLE_CHECK = TextCheck(
     area=(204, 64, 312, 224),
     color=(),
     button=(204, 64, 312, 224),
-    file='./assets/jiangnan/warehouse/build.png',
+    key='logistics/warehouse/build',
     name='BUILD_TITLE_CHECK',
 )
 
 
-# 营造界面右上“查看仓库”
-BUILD_WAREHOUSE_BUTTON = Button(
-    area=(1088, 124, 1267, 170),
-    color=(),
-    button=(1088, 124, 1267, 170),
-    file='./assets/jiangnan/warehouse/build.png',
-    name='BUILD_WAREHOUSE_BUTTON',
+BUILD_WAREHOUSE_BUTTON = TextCheck(
+    area=(1133, 129, 1245, 164), color=(), button=(1133, 129, 1245, 164),
+    key='logistics/warehouse/view', name='BUILD_WAREHOUSE_BUTTON',
 )
 
 
 # 仓库界面左侧大字“仓库”
-WAREHOUSE_TITLE_CHECK = Button(
+WAREHOUSE_TITLE_CHECK = TextCheck(
     area=(204, 65, 312, 225),
     color=(),
     button=(204, 65, 312, 225),
-    file='./assets/jiangnan/warehouse/warehouse.png',
+    key='logistics/warehouse/warehouse',
     name='WAREHOUSE_TITLE_CHECK',
 )
 
@@ -702,29 +790,29 @@ WAREHOUSE_SPECIAL_CAPACITY_SLOTS = {
 # ============================================================
 
 # “城镇与运输”页面标题。
-ALLOCATION_OVERVIEW_CHECK = Button(
+ALLOCATION_OVERVIEW_CHECK = TextCheck(
     area=(207, 64, 494, 118),
     color=(),
     button=(207, 64, 494, 118),
-    file='./assets/jiangnan/allocation/overview.png',
+    key='logistics/allocation/overview',
     name='ALLOCATION_OVERVIEW_CHECK',
 )
 
 # 选择目的地页面左侧竖排标题。
-ALLOCATION_DESTINATION_CHECK = Button(
-    area=(208, 72, 315, 450),
+ALLOCATION_DESTINATION_CHECK = TextCheck(
+    area=(208, 72, 315, 486),
     color=(),
     button=(208, 72, 315, 450),
-    file='./assets/jiangnan/allocation/destination.png',
+    key='titles/allocation_destination_check',
     name='ALLOCATION_DESTINATION_CHECK',
 )
 
 # 运输物资页面左侧竖排标题。
-ALLOCATION_RESOURCE_CHECK = Button(
+ALLOCATION_RESOURCE_CHECK = TextCheck(
     area=(207, 75, 318, 333),
     color=(),
     button=(207, 75, 318, 333),
-    file='./assets/jiangnan/allocation/resource.png',
+    key='titles/allocation_resource_check',
     name='ALLOCATION_RESOURCE_CHECK',
 )
 
@@ -737,31 +825,30 @@ ALLOCATION_AMOUNT_BUTTON = Button(
 )
 
 # 数量有效时出现的红色“出发”按钮。
-ALLOCATION_DEPART_BUTTON = Button(
+ALLOCATION_DEPART_BUTTON = TextCheck(
     area=(921, 592, 1068, 647),
     color=(),
     button=(921, 592, 1068, 647),
-    file='./assets/jiangnan/allocation/resource.png',
+    key='controls/allocation_depart_button',
     name='ALLOCATION_DEPART_BUTTON',
 )
 
 # 负责人页面左侧竖排标题。
-ALLOCATION_ASSIGNEE_CHECK = Button(
+ALLOCATION_ASSIGNEE_CHECK = TextCheck(
     area=(207, 115, 320, 486),
     color=(),
     button=(207, 115, 320, 486),
-    file='./assets/jiangnan/allocation/assignee.png',
+    key='post_station/characters',
     name='ALLOCATION_ASSIGNEE_CHECK',
 )
 
 # 不派遣负责人，直接开始运输。
-ALLOCATION_DIRECT_START_BUTTON = Button(
-    # 只用左侧带斜杠的图标做模板，人物姓名和说明文字会随语言/字体
-    # 变化；真正的点击框则放在右侧“直接开始”文字卡片。
-    area=(338, 105, 452, 219),
+ALLOCATION_DIRECT_START_BUTTON = TextCheck(
+    # 仅认完整的“直接开始”，点击仍在文字卡片内部。
+    area=(509, 124, 650, 168),
     color=(),
     button=(485, 110, 680, 215),
-    file='./assets/jiangnan/allocation/assignee.png',
+    key='controls/allocation_direct_start_button',
     name='ALLOCATION_DIRECT_START_BUTTON',
 )
 
@@ -780,53 +867,35 @@ FOUNDATION_BUTTON = Button(
     name='FOUNDATION_BUTTON',
 )
 
-FOUNDATION_SELECTED_CHECK = Button(
-    area=(291, 253, 368, 389),
-    color=(),
-    button=(291, 253, 368, 389),
-    file='./assets/jiangnan/building/foundation.png',
-    name='FOUNDATION_SELECTED_CHECK',
-)
-
-# 建筑搜索图标模板来源。不同城市可能额外显示“调板”等按钮，导致搜索
-# 图标上下移动；运行时只使用这里的图像模板，不使用这里的固定点击坐标。
-BUILDING_SEARCH_TOOL_BUTTON = Button(
-    area=(13, 310, 74, 370),
-    color=(),
-    button=(13, 310, 74, 370),
-    file='./assets/jiangnan/building/foundation.png',
-    name='BUILDING_SEARCH_TOOL_BUTTON',
-)
-
-BUILDING_SEARCH_PAGE_CHECK = Button(
+BUILDING_SEARCH_PAGE_CHECK = TextCheck(
     area=(207, 65, 318, 255),
     color=(),
     button=(207, 65, 318, 255),
-    file='./assets/jiangnan/building/search.png',
+    key='titles/building_search_page_check',
     name='BUILDING_SEARCH_PAGE_CHECK',
 )
 
 BUILDING_SEARCH_INPUT = Button(
     area=(),
     color=(),
-    button=(654, 69, 973, 111),
+    button=(660, 72, 922, 108),
     name='BUILDING_SEARCH_INPUT',
 )
 
 # 搜索框已有内容时出现的红色叉号，用于避免上一次搜索内容被继续追加。
-BUILDING_SEARCH_CLEAR_BUTTON = Button(
-    area=(937, 72, 970, 107),
+BUILDING_SEARCH_CLEAR_BUTTON = IconCheck(
+    area=(939, 77, 968, 105),
     color=(),
     button=(937, 72, 970, 107),
-    file='./assets/jiangnan/building/result.png',
+    icon='search_clear',
     name='BUILDING_SEARCH_CLEAR_BUTTON',
 )
 
-BUILDING_SEARCH_BUTTON = Button(
+BUILDING_SEARCH_BUTTON = TextCheck(
     area=(990, 68, 1088, 114),
     color=(),
     button=(990, 68, 1088, 114),
-    file='./assets/jiangnan/building/search.png',
+    key='controls/building_search_button',
     name='BUILDING_SEARCH_BUTTON',
 )
 
@@ -839,72 +908,53 @@ BUILDING_FIRST_RESULT = Button(
     name='BUILDING_FIRST_RESULT',
 )
 
-# 搜索建筑后偶尔会有居民事件标记覆盖在建筑附近。标记位置随地图
-# 变化，因此这里只保存特化图像模板，运行时在可视地图内动态查找。
-BUILDING_INTERFERENCE_KNOT = Button(
-    area=(600, 315, 644, 365),
-    color=(),
-    button=(600, 315, 644, 365),
-    file='./assets/jiangnan/building/interference_knot.png',
-    name='BUILDING_INTERFERENCE_KNOT',
-)
-
-BUILDING_INTERFERENCE_SCISSORS = Button(
-    area=(643, 310, 691, 361),
-    color=(),
-    button=(643, 310, 691, 361),
-    file='./assets/jiangnan/building/interference_scissors.png',
-    name='BUILDING_INTERFERENCE_SCISSORS',
-)
-
-# 点击上述标记后打开的民宅居民面板。只取左侧固定“民宅”标题，
-# 不包含居民头像、姓名、倒计时或会消失的红点。
-RESIDENCE_PANEL_CHECK = Button(
+# 点击居民事件标记后，核对民宅面板左侧固定标题。
+RESIDENCE_PANEL_CHECK = TextCheck(
     area=(202, 70, 330, 220),
     color=(),
     button=(202, 70, 330, 220),
-    file='./assets/jiangnan/building/residence_panel.png',
+    key='titles/residence_panel_check',
     name='RESIDENCE_PANEL_CHECK',
 )
 
-FARM_IDLE_CHECK = Button(
+FARM_IDLE_CHECK = TextCheck(
     area=(204, 65, 330, 220),
     color=(),
     button=(204, 65, 330, 220),
-    file='./assets/jiangnan/farm/idle.png',
+    key='titles/farm_idle_check',
     name='FARM_IDLE_CHECK',
 )
 
-FARM_WORKING_CHECK = Button(
+FARM_WORKING_CHECK = TextCheck(
     area=(500, 132, 775, 198),
     color=(),
     button=(500, 132, 775, 198),
-    file='./assets/jiangnan/farm/working.png',
+    key='controls/farm_working_check',
     name='FARM_WORKING_CHECK',
 )
 
 # 通用生产建筑详情页的“介绍”按钮。建筑名称不同，但这个按钮及其
 # 相对位置一致，可用于确认空闲生产面板。
-PRODUCTION_RESIDENT_DETAIL_CHECK = Button(
+PRODUCTION_RESIDENT_DETAIL_CHECK = TextCheck(
     area=(791, 55, 1079, 187), color=(), button=(791, 55, 1079, 187),
-    file='./assets/jiangnan/farm/resident_detail.png',
+    key='controls/production_resident_detail_check',
     name='PRODUCTION_RESIDENT_DETAIL_CHECK',
 )
 
-PRODUCTION_IDLE_CHECK = Button(
+PRODUCTION_IDLE_CHECK = TextCheck(
     area=(202, 515, 308, 565),
     color=(),
     button=(202, 515, 308, 565),
-    file='./assets/jiangnan/farm/idle.png',
+    key='controls/production_idle_check',
     name='PRODUCTION_IDLE_CHECK',
 )
 
 # 通用生产加速弹窗的“立即完成”按钮，标题会随建筑变化，因此不取标题。
-PRODUCTION_WORKING_CHECK = Button(
+PRODUCTION_WORKING_CHECK = TextCheck(
     area=(385, 385, 535, 450),
     color=(),
     button=(385, 385, 535, 450),
-    file='./assets/jiangnan/farm/working.png',
+    key='controls/production_working_check',
     name='PRODUCTION_WORKING_CHECK',
 )
 
@@ -913,27 +963,11 @@ PRODUCTION_WORKING_CHECK = Button(
 # Jiangnan harvest
 # ============================================================
 
-WAREHOUSE_FULL_CHECK = Button(
-    area=(724, 283, 781, 427),
-    color=(),
-    button=(724, 283, 781, 427),
-    file='./assets/jiangnan/harvest/full.png',
-    name='WAREHOUSE_FULL_CHECK',
-)
-
-FORCE_HARVEST_BUTTON = Button(
-    area=(733, 444, 805, 519),
-    color=(),
-    button=(733, 444, 805, 519),
-    file='./assets/jiangnan/harvest/full.png',
-    name='FORCE_HARVEST_BUTTON',
-)
-
-DISCARD_PROMPT_CHECK = Button(
+DISCARD_PROMPT_CHECK = TextCheck(
     area=(584, 166, 699, 225),
     color=(),
     button=(340, 91, 961, 628),
-    file='./assets/jiangnan/harvest/discard.png',
+    key='production/harvest/discard_prompt',
     name='DISCARD_PROMPT_CHECK',
 )
 
@@ -956,11 +990,11 @@ HARVEST_DISCARD_BUTTON = Button(
 # Jiangnan transport completion
 # ============================================================
 
-TRANSPORT_ARRIVAL_PROMPT_CHECK = Button(
+TRANSPORT_ARRIVAL_PROMPT_CHECK = TextCheck(
     area=(584, 166, 699, 225),
     color=(),
     button=(312, 86, 971, 633),
-    file='./assets/jiangnan/allocation/arrival_prompt.png',
+    key='controls/transport_arrival_prompt_check',
     name='TRANSPORT_ARRIVAL_PROMPT_CHECK',
 )
 
@@ -971,23 +1005,13 @@ TRANSPORT_GO_BUTTON = Button(
     name='TRANSPORT_GO_BUTTON',
 )
 
-TRANSPORT_GO_LABEL_CHECK = Button(
+TRANSPORT_GO_LABEL_CHECK = TextCheck(
     area=(734, 490, 809, 523),
     color=(),
     button=(734, 490, 809, 523),
-    file='./assets/jiangnan/allocation/arrival_prompt.png',
+    key='controls/transport_go_label_check',
     name='TRANSPORT_GO_LABEL_CHECK',
 )
-
-BUILDING_SEARCH_NO_RESULT = Button(
-    # 这是提示文字在参考截图中的区域
-    area=(375, 300, 910, 350),
-    color=(),
-    button=(375, 300, 910, 350),
-    file='./assets/jiangnan/building/building_search_no_result.png',
-    name='BUILDING_SEARCH_NO_RESULT',
-)
-
 
 # ============================================================
 # Jiangnan tax office
@@ -996,31 +1020,22 @@ BUILDING_SEARCH_NO_RESULT = Button(
 # area 用于识别，button 用于点击。
 # 不需要额外保存裁切后的模板图片。
 
-# 图1：地图中的屋顶图标。
-TAX_MAP_ICON = Button(
-    area=(616, 367, 666, 415),
-    color=(),
-    button=(635, 386, 645, 396),
-    file='./assets/jiangnan/building/tax_office_map.png',
-    name='TAX_MAP_ICON',
-)
-
 # 图3：空闲税课司左侧的竖排标题。
-TAX_IDLE_CHECK = Button(
+TAX_IDLE_CHECK = TextCheck(
     area=(215, 67, 305, 290),
     color=(),
     button=(215, 67, 305, 290),
-    file='./assets/jiangnan/building/tax_office_idle.png',
+    key='titles/tax_idle_check',
     name='TAX_IDLE_CHECK',
 )
 
 # 图2：工作中界面的固定说明文字。
 # 不使用会变化的剩余时间。
-TAX_WORKING_CHECK = Button(
+TAX_WORKING_CHECK = TextCheck(
     area=(495, 420, 790, 452),
     color=(),
     button=(495, 420, 790, 452),
-    file='./assets/jiangnan/building/tax_office_working.png',
+    key='controls/tax_working_check',
     name='TAX_WORKING_CHECK',
 )
 
@@ -1030,17 +1045,16 @@ TAX_REMAINING_TIME = Button(
     area=(660, 245, 900, 302),
     color=(),
     button=(660, 245, 900, 302),
-    file='./assets/jiangnan/building/tax_office_working.png',
     name='TAX_REMAINING_TIME',
 )
 
 # 图3：只取一把锁作为模板。
 # 后续在二、三、四级各自的区域中匹配同一把锁。
-TAX_LEVEL_LOCK_CHECK = Button(
+TAX_LEVEL_LOCK_CHECK = IconCheck(
     area=(799, 185, 856, 228),
     color=(),
     button=(799, 185, 856, 228),
-    file='./assets/jiangnan/building/tax_office_idle.png',
+    icon='tax_lock',
     name='TAX_LEVEL_LOCK_CHECK',
 )
 
@@ -1082,28 +1096,23 @@ TAX_LEVEL_BUTTONS = {
 
 
 # Yingtian inn: separate controls from both city and canal navigation.
-INN_CRAFT_CHECK = Button(
+INN_CRAFT_CHECK = TextCheck(
     area=(922, 659, 980, 695), color=(), button=(922, 659, 980, 695),
-    file='./assets/jiangnan/inn/main.png', name='INN_CRAFT_CHECK',
+    key='controls/inn_craft_check', name='INN_CRAFT_CHECK',
 )
-INN_SPICE_CHECK = Button(
+INN_SPICE_CHECK = TextCheck(
     area=(1010, 659, 1069, 695), color=(), button=(1010, 659, 1069, 695),
-    file='./assets/jiangnan/inn/main.png', name='INN_SPICE_CHECK',
+    key='controls/inn_spice_check', name='INN_SPICE_CHECK',
 )
-INN_EXIT_BUTTON = Button(
+INN_EXIT_BUTTON = IconCheck(
     area=(1192, 582, 1249, 641), color=(), button=(1194, 589, 1247, 690),
-    file='./assets/jiangnan/inn/main.png', name='INN_EXIT_BUTTON',
+    icon='inn_exit', name='INN_EXIT_BUTTON',
 )
-INN_EXIT_CONFIRM_CHECK = Button(
+INN_EXIT_CONFIRM_CHECK = TextCheck(
     area=(385, 326, 831, 362), color=(), button=(385, 326, 831, 362),
-    file='./assets/jiangnan/inn/exit_confirm.png', name='INN_EXIT_CONFIRM_CHECK',
+    key='controls/inn_exit_confirm_check', name='INN_EXIT_CONFIRM_CHECK',
 )
-INN_EXIT_CONFIRM_BUTTON = Button(
+INN_EXIT_CONFIRM_BUTTON = TextCheck(
     area=(735, 492, 809, 525), color=(), button=(694, 490, 850, 526),
-    file='./assets/jiangnan/inn/exit_confirm.png', name='INN_EXIT_CONFIRM_BUTTON',
-)
-INN_MAP_ICON = Button(
-    # The food sign beside the cyan search arrow is the inn entrance.
-    area=(572, 181, 622, 241), color=(), button=(581, 193, 612, 228),
-    file='./assets/jiangnan/inn/map.png', name='INN_MAP_ICON',
+    key='controls/inn_exit_confirm_button', name='INN_EXIT_CONFIRM_BUTTON',
 )

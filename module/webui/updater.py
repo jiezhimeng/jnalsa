@@ -163,7 +163,7 @@ class Updater(DeployConfig, GitManager, PipManager):
             if time.time() - start_time > 60 * 10:
                 logger.warning("Waiting alas shutdown timeout, force kill")
                 for alas in _instances:
-                    alas.stop()
+                    alas.stop(reason='update_timeout')
                 break
         self._run_update(instances, names)
 

@@ -17,6 +17,7 @@ class ManualConfig:
     > JiangnanTaxHarvest
     > JiangnanChaomuDrum
     > JiangnanHuizhouMerchantSale
+    > JiangnanHuizhouBamboo
     > JiangnanNingboMerchantShip
     > JiangnanYangzhouGrandCanal
     > JiangnanYingtianInn
@@ -28,7 +29,6 @@ class ManualConfig:
     > JiangnanHuizhouPostStation
     > JiangnanYangzhouPostStation
     > JiangnanNingboPostStation
-    > JiangnanCornDryingMat
     > JiangnanYingtianfuProduction
     > JiangnanSuzhoufuProduction
     > JiangnanHangzhoufuProduction
@@ -42,6 +42,18 @@ class ManualConfig:
     > JiangnanBaixuezhenProduction
     > JiangnanZongyingdaoProduction
     > JiangnanLonggongProduction
+    > JiangnanAuxiliaryScan
+    > JiangnanHangzhouTradePost
+    > JiangnanBaixuezhenHotSpring
+    > JiangnanNingboBamboo
+    > JiangnanSongjiangCrabField
+    > JiangnanShaoxingTradeHouse
+    > JiangnanYingtianTimeHonoredShops
+    > JiangnanShaoxingTradeGoodsProduction
+    > JiangnanYezidaoProduction
+    > JiangnanHuizhouSpecialtyProduction
+    > JiangnanShaoxingTradeHouseUpstairs
+    > JiangnanBagScan
     """
 
     ASSETS_FOLDER = './assets'

@@ -25,3 +25,12 @@ backup/
 *.lock
 .idea/
 .vscode/
+
+/output/
+/config/bag_history/
+/config/*.sqlite3*
+/config/.whale/
+/config/*.ini
+/config/*.yaml
+/config/tmp*
+/resident-preview.*

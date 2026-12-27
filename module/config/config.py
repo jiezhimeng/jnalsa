@@ -15,7 +15,7 @@ from module.config.watcher import ConfigWatcher
 from module.exception import RequestHumanTakeover, ScriptError
 from module.logger import logger
 from module.base.selected import SelectedGrids
-from module.jiangnan.task_priority import scheduler_priority
+from module.jiangnan.support.task_priority import scheduler_priority
 
 
 class TaskEnd(Exception):
@@ -208,8 +208,26 @@ class AzurLaneConfig(ConfigUpdater, ManualConfig, GeneratedConfig, ConfigWatcher
 
         f = Filter(regex=r"(.*)", attr=["command"])
         f.load(scheduler_priority(self.data, self.SCHEDULER_PRIORITY))
+        self._jiangnan_plan = {}
         if pending:
             pending = f.apply(pending)
+            if 'JiangnanTaskTiers' in self.data:
+                from module.jiangnan.support.task_tiers import production_plan
+                from module.jiangnan.support.task_priority import task_tier, task_priority_rows, tier_order
+                plan = production_plan(self, [item.command for item in pending], datetime.now())
+                self._jiangnan_plan = plan
+                ranks = {row[0]: i for i, row in enumerate(task_priority_rows(
+                    self.data, self.SCHEDULER_PRIORITY, by_tier=False))}
+                pending.sort(key=lambda item: (
+                    tier_order(plan[item.command][0] if item.command in plan
+                               else task_tier(self.data, item.command), item.command),
+                    ranks.get(item.command, -1)))
+            if 'JiangnanTaskTiers' not in self.data and hasattr(self, '_jiangnan_other_starts'):
+                from module.jiangnan.support.task_priority import rotate_production
+                pending = rotate_production(
+                    pending, self.data, self._jiangnan_other_starts,
+                    getattr(self, '_jiangnan_activity', None),
+                )
         if waiting:
             waiting = f.apply(waiting)
             waiting = sorted(waiting, key=operator.attrgetter("next_run"))
@@ -230,6 +248,12 @@ class AzurLaneConfig(ConfigUpdater, ManualConfig, GeneratedConfig, ConfigWatcher
             AzurLaneConfig.is_hoarding_task = False
             logger.info(f"Pending tasks: {[f.command for f in self.pending_task]}")
             task = self.pending_task[0]
+            activity = getattr(self, '_jiangnan_activity', None)
+            if activity is not None:
+                task = activity.visit.choose(self.pending_task, self, datetime.now())
+                if self._jiangnan_visit_key:
+                    logger.attr('CityVisit', (self._jiangnan_visit_key, task.command,
+                                              len(activity.visit.done)))
             logger.attr("Task", task)
             return task
         else:
@@ -273,15 +297,15 @@ class AzurLaneConfig(ConfigUpdater, ManualConfig, GeneratedConfig, ConfigWatcher
             f"Save config {filepath_config(self.config_name, mod_name)}, "
             f"{modified_log}"
         )
-        # Don't use self.modified = {}, that will create a new object.
-        self.modified.clear()
         self.write_file(self.config_name, data=self.data)
+        self.modified.clear()
 
     def update(self):
-        self.load()
-        self.config_override()
-        self.bind(self.task)
-        self.save()
+        with self.file_lock(self.config_name):
+            self.load()
+            self.config_override()
+            self.bind(self.task)
+            self.save()
 
     def override(self, **kwargs):
         """Override runtime attributes without changing per-city scheduling."""

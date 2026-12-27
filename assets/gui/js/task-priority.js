@@ -4,9 +4,14 @@
     const list = root.querySelector('.task-priority-list');
     const feedback = root.querySelector('.task-priority-feedback');
     const order = () => Array.from(list.children, row => row.dataset.task);
-    const renumber = () => Array.from(list.children).forEach((row, index) => {
-        row.querySelector('.task-priority-rank').textContent = index + 1;
-    });
+    const renumber = () => {
+        const ranks = {};
+        for(const row of list.children){
+            const tier = row.dataset.tier;
+            ranks[tier] = (ranks[tier] || 0) + 1;
+            row.querySelector('.task-priority-rank').textContent = ranks[tier];
+        }
+    };
     const restore = names => {
         const rows = new Map(Array.from(list.children, row => [row.dataset.task, row]));
         if (names.length !== rows.size || new Set(names).size !== rows.size ||
@@ -64,7 +69,8 @@
         if (event.clientY > bounds.bottom - 48) scroller.scrollTop += 18;
         const hit = document.elementFromPoint(event.clientX, event.clientY);
         const target = hit && hit.closest('.task-priority-item');
-        if (!target || target === drag.row || target.parentElement !== list) return;
+        if (!target || target === drag.row || target.parentElement !== list ||
+            target.dataset.tier !== drag.row.dataset.tier) return;
         const box = target.getBoundingClientRect();
         list.insertBefore(drag.row, event.clientY < box.top + box.height / 2
             ? target : target.nextSibling);
@@ -114,12 +120,13 @@
         if (!handle || saving || drag || !['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();
         const row = handle.closest('.task-priority-item');
-        if (event.key === 'ArrowUp' && row.previousElementSibling) {
+        const peers = Array.from(list.children).filter(item => item.dataset.tier === row.dataset.tier);
+        if (event.key === 'ArrowUp' && row !== peers[0]) {
             list.insertBefore(row, row.previousElementSibling);
-        } else if (event.key === 'ArrowDown' && row.nextElementSibling) {
+        } else if (event.key === 'ArrowDown' && row !== peers[peers.length-1]) {
             list.insertBefore(row.nextElementSibling, row);
-        } else if (event.key === 'Home') list.prepend(row);
-        else if (event.key === 'End') list.appendChild(row);
+        } else if (event.key === 'Home') peers[0].before(row);
+        else if (event.key === 'End') peers[peers.length-1].after(row);
         handle.focus({preventScroll: true});
         row.scrollIntoView({block: 'nearest'});
         submit();

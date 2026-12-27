@@ -1,0 +1,72 @@
+{
+  "应天府": {
+    "path": "Ground_Base/BuildingRange_type8.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 27906464
+  },
+  "苏州府": {
+    "path": "Ground_Base/BuildingRange_type9.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 22813328
+  },
+  "杭州府": {
+    "path": "Ground_Base/BuildingRange_type13.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 29827680
+  },
+  "松江府": {
+    "path": "Ground_Base/BuildingRange_type32.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 8326096
+  },
+  "鸡鸣山": {
+    "path": "Ground_Base/BuildingRange_type26.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 29630528
+  },
+  "徽州府": {
+    "path": "Ground_Base/BuildingRange_type19.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 28752736
+  },
+  "扬州府": {
+    "path": "Ground_Base/BuildingRange_type22.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 10024000
+  },
+  "绍兴府": {
+    "path": "Ground_Base/BuildingRange_type28.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 29137488
+  },
+  "宁波府": {
+    "path": "Ground_Base/BuildingRange_nb.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 27899024
+  },
+  "江宁县": {
+    "path": "Ground_Base/BuildingRange_type10.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 6707520
+  },
+  "白雪镇": {
+    "path": "Ground_Base/BuildingRange_type41.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 24042160
+  },
+  "棕影岛": {
+    "path": "Ground_Base/BuildingRange_type45.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 7990464
+  },
+  "龙宫": {
+    "path": "Ground_Base/BuildingRange_longgong.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 12748560
+  },
+  "椰子岛": {
+    "path": "Ground_Base/BuildingRange_type34.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 28703040
+  }
+}

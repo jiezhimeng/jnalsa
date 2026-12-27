@@ -5,6 +5,7 @@ from PIL import ImageDraw
 
 from module.base.decorator import cached_property
 from module.base.resource import Resource
+from module.base.template_peak import template_peak
 from module.base.utils import *
 from module.config.server import VALID_SERVER
 from module.logger import logger
@@ -230,8 +231,7 @@ class Button(Resource):
                     return True
             return False
         else:
-            res = cv2.matchTemplate(self.image, image, cv2.TM_CCOEFF_NORMED)
-            _, sim, _, point = cv2.minMaxLoc(res)
+            sim, point = template_peak(self.image, image)
             self._button_offset = area_offset(self._button, offset[:2] + np.array(point))
             return sim > similarity
 

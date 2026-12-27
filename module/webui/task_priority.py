@@ -15,7 +15,7 @@ DRAG_SCRIPT = (Path(__file__).resolve().parents[2]
                / 'assets/gui/js/task-priority.js').read_text(encoding='utf-8')
 
 
-def put_task_priority_list(rows, onchange):
+def put_task_priority_list(rows, onchange, tiers=None):
     container_id = 'task-priority-' + uuid4().hex
     saved_order = [row[0] for row in rows]
 
@@ -33,16 +33,20 @@ def put_task_priority_list(rows, onchange):
 
     callback_id = output_register_callback(save, serial_mode=True)
     items = []
-    for index, (command, _, enabled) in enumerate(rows, 1):
+    ranks = {}
+    for command, _, enabled in rows:
+        tier = (tiers or {}).get(command, 1)
+        ranks[tier] = ranks.get(tier, 0) + 1
+        label = escape(t(f'ProductionBands.Low.{tier}'))
         name = escape(t(f'Task.{command}.name'))
         status = escape(t('Gui.TaskPriority.Enabled' if enabled else 'Gui.TaskPriority.Disabled'))
         handle = escape(t('Gui.TaskPriority.DragHandle'))
         items.append(
-            f'<li class="task-priority-item" data-task="{escape(command, quote=True)}">'
-            f'<span class="task-priority-rank" aria-hidden="true">{index}</span>'
+            f'<li class="task-priority-item" data-tier="{tier}" data-task="{escape(command, quote=True)}">'
+            f'<span class="task-priority-rank" aria-hidden="true">{ranks[tier]}</span>'
             f'<button type="button" class="task-priority-handle" draggable="true" '
             f'aria-label="{handle}: {name}" title="{handle}">⠿</button>'
-            f'<span class="task-priority-name">{name}</span>'
+            f'<span class="task-priority-name"><small class="jn-tier">{label}</small>{name}</span>'
             f'<span class="task-priority-status">{status}</span></li>'
         )
     put_html(

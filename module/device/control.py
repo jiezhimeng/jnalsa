@@ -149,19 +149,25 @@ class Control(Hermit, Minitouch, Scrcpy, MaaTouch, NemuIpc):
 
     def drag(self, p1, p2, segments=1, shake=(0, 15), point_random=(-10, -10, 10, 10), shake_random=(-5, -5, 5, 5),
              swipe_duration=0.25, swipe_speed=20, swipe_min_distance=10, swipe_linear=False,
-             shake_duration=0.1, hold_duration=0.0, name='DRAG'):
+             shake_duration=0.1, hold_duration=0.0, name='DRAG', swipe_ease=False):
         self.handle_control_check(name)
         p1, p2 = ensure_int(p1, p2)
         logger.info(
             'Drag %s -> %s' % (point2str(*p1), point2str(*p2))
         )
         method = self.config.Emulator_ControlMethod
-        if method == 'minitouch':
-            self.drag_minitouch(
+        if method in ('minitouch', 'MaaTouch', 'nemu_ipc'):
+            if method == 'MaaTouch':
+                drag = self.drag_maatouch
+            elif method == 'minitouch':
+                drag = self.drag_minitouch
+            else:
+                drag = self.drag_nemu_ipc
+            drag(
                 p1, p2, point_random=point_random,
                 hold_duration=hold_duration, swipe_speed=swipe_speed,
                 swipe_min_distance=swipe_min_distance,
-                swipe_linear=swipe_linear,
+                swipe_linear=swipe_linear, swipe_ease=swipe_ease,
             )
         elif method == 'uiautomator2':
             self.drag_uiautomator2(
@@ -169,20 +175,6 @@ class Control(Hermit, Minitouch, Scrcpy, MaaTouch, NemuIpc):
                 swipe_duration=swipe_duration, shake_duration=shake_duration, hold_duration=hold_duration)
         elif method == 'scrcpy':
             self.drag_scrcpy(p1, p2, point_random=point_random, hold_duration=hold_duration)
-        elif method == 'MaaTouch':
-            self.drag_maatouch(
-                p1, p2, point_random=point_random,
-                hold_duration=hold_duration, swipe_speed=swipe_speed,
-                swipe_min_distance=swipe_min_distance,
-                swipe_linear=swipe_linear,
-            )
-        elif method == 'nemu_ipc':
-            self.drag_nemu_ipc(
-                p1, p2, point_random=point_random,
-                hold_duration=hold_duration, swipe_speed=swipe_speed,
-                swipe_min_distance=swipe_min_distance,
-                swipe_linear=swipe_linear,
-            )
         else:
             logger.warning(f'Control method {method} does not support drag well, '
                            f'falling back to ADB swipe may cause unexpected behaviour')

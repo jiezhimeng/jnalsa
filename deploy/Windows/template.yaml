@@ -2,7 +2,7 @@
 Deploy:
   Git:
     Repository: null
-    Branch: main
+    Branch: master
     GitExecutable: ./toolkit/Git/mingw64/bin/git.exe
     GitProxy: null
     SSLVerify: true
@@ -27,13 +27,13 @@ Deploy:
     SSHServer: null
     SSHExecutable: ssh
   Webui:
-    WebuiHost: 127.0.0.1
-    WebuiPort: 22267
-    Language: zh-CN
+    WebuiHost: 0.0.0.0
+    WebuiPort: 22367
+    Language: en-US
     Theme: default
     DpiScaling: true
     Password: null
     CDN: false
     Run: null
-    WebuiSSLKey: null
-    WebuiSSLCert: null
+    AppAsarUpdate: true
+    NoSandbox: false

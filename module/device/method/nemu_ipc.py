@@ -15,8 +15,7 @@ from module.config.deep import deep_get
 from module.device.env import IS_WINDOWS
 from module.device.method.minitouch import (
     insert_swipe,
-    insert_swipe_linear,
-    random_rectangle_point,
+    drag_path,
 )
 from module.device.method.pool import JobTimeout, WORKER_POOL
 from module.device.method.utils import RETRY_TRIES, retry_sleep
@@ -572,24 +571,25 @@ class NemuIpc(Platform):
         if not self.is_mumu_over_version_400:
             return super().check_mumu_app_keep_alive()
 
-        # Try existing settings first
+        # The detected instance carries the actual VM folder name, even
+        # when the installation directory still says "MuMu Player 12".
+        instance = self.emulator_instance
+        if instance is not None:
+            file = instance.mumu_vms_config('customer_config.json')
+            if self.check_mumu_app_keep_alive_400(file):
+                return True
+
+        # Keep the legacy configured installation as a fallback.
         if self.config.EmulatorInfo_path:
             index = NemuIpcImpl.serial_to_id(self.serial)
             if index is not None:
                 file = os.path.abspath(os.path.join(
                     self.config.EmulatorInfo_path, f'../../vms/MuMuPlayer-12.0-{index}/configs/customer_config.json'))
-                if self.check_mumu_app_keep_alive_400(file):
+                if os.path.isfile(file) and self.check_mumu_app_keep_alive_400(file):
                     return True
 
-        # Search emulator instance
-        if self.emulator_instance is None:
+        if instance is None:
             logger.warning('Failed to check check_mumu_app_keep_alive as emulator_instance is None')
-            return False
-        name = self.emulator_instance.name
-        file = self.emulator_instance.mumu_vms_config('customer_config.json')
-        if self.check_mumu_app_keep_alive_400(file):
-            return True
-
         return False
 
     def nemu_ipc_release(self):
@@ -631,34 +631,22 @@ class NemuIpc(Platform):
     def drag_nemu_ipc(
         self, p1, p2, point_random=(-10, -10, 10, 10),
         hold_duration=0.0, swipe_speed=20, swipe_min_distance=10,
-        swipe_linear=False,
+        swipe_linear=False, swipe_ease=False,
     ):
-        p1 = np.array(p1) - random_rectangle_point(point_random)
-        p2 = np.array(p2) - random_rectangle_point(point_random)
-        points = (
-            insert_swipe_linear(
-                p0=p1, p3=p2, speed=swipe_speed,
-                min_distance=swipe_min_distance,
-            )
-            if swipe_linear else
-            insert_swipe(
-                p0=p1, p3=p2, speed=swipe_speed,
-                min_distance=swipe_min_distance,
-            )
-        )
-
+        points, end = drag_path(p1, p2, point_random, swipe_speed, swipe_min_distance,
+                                swipe_linear, swipe_ease)
         for point in points:
             self.nemu_ipc.down(*point)
             self.sleep(0.010)
 
-        self.nemu_ipc.down(*p2)
+        self.nemu_ipc.down(*end)
         self.sleep(0.140)
-        self.nemu_ipc.down(*p2)
+        self.nemu_ipc.down(*end)
         self.sleep(0.140)
 
         hold_duration = ensure_time(hold_duration) - 0.28
         if hold_duration > 0:
-            self.nemu_ipc.down(*p2)
+            self.nemu_ipc.down(*end)
             self.sleep(hold_duration)
 
         self.nemu_ipc.up()

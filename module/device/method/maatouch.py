@@ -14,6 +14,8 @@ from module.device.method.minitouch import (
     CommandBuilder,
     insert_swipe,
     insert_swipe_linear,
+    drag_path,
+    send_drag,
 )
 from module.device.method.utils import RETRY_TRIES, handle_adb_error, retry_sleep
 from module.exception import RequestHumanTakeover
@@ -356,16 +358,21 @@ class MaaTouch(Connection):
         builder.send_sync()
 
     @retry
-    def swipe_maatouch(self, p1, p2):
-        points = insert_swipe(p0=p1, p3=p2)
+    def swipe_maatouch(self, p1, p2, *, linear_speed=None):
+        points = (insert_swipe(p0=p1, p3=p2) if linear_speed is None
+                  else insert_swipe_linear(p1, p2, speed=linear_speed))
         builder = self.maatouch_builder
 
         builder.down(*points[0]).commit().wait(10)
         builder.send_sync()
 
-        for point in points[1:]:
-            builder.move(*point).wait(10)
-        builder.commit()
+        if linear_speed is None:
+            for point in points[1:]:
+                builder.move(*point).wait(10)
+            builder.commit()
+        else:
+            for point in points[1:]:
+                builder.move(*point).commit().wait(10)
         builder.send_sync()
 
         builder.up().commit()
@@ -375,42 +382,12 @@ class MaaTouch(Connection):
     def drag_maatouch(
         self, p1, p2, point_random=(-10, -10, 10, 10),
         hold_duration=0.0, swipe_speed=20, swipe_min_distance=10,
-        swipe_linear=False,
+        swipe_linear=False, swipe_ease=False,
     ):
-        p1 = np.array(p1) - random_rectangle_point(point_random)
-        p2 = np.array(p2) - random_rectangle_point(point_random)
-        points = (
-            insert_swipe_linear(
-                p0=p1, p3=p2, speed=swipe_speed,
-                min_distance=swipe_min_distance,
-            )
-            if swipe_linear else
-            insert_swipe(
-                p0=p1, p3=p2, speed=swipe_speed,
-                min_distance=swipe_min_distance,
-            )
-        )
+        points, end = drag_path(p1, p2, point_random, swipe_speed, swipe_min_distance,
+                                swipe_linear, swipe_ease)
         builder = self.maatouch_builder
-
-        builder.down(*points[0]).commit().wait(10)
-        builder.send_sync()
-
-        for point in points[1:]:
-            builder.move(*point).commit().wait(10)
-        builder.send_sync()
-
-        builder.move(*p2).commit().wait(140)
-        builder.move(*p2).commit().wait(140)
-        builder.send_sync()
-
-        hold_duration = ensure_time(hold_duration) - 0.28
-        hold_ms = int(max(0.0, hold_duration) * 1000)
-        if hold_ms > 0:
-            builder.move(*p2).commit().wait(hold_ms)
-            builder.send_sync()
-
-        builder.up().commit()
-        builder.send_sync()
+        send_drag(builder, builder.send_sync, points, end, hold_duration)
 
     @retry
     def reset_maatouch(self):

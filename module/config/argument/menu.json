@@ -18,8 +18,11 @@
     "menu": "collapse",
     "page": "setting",
     "tasks": [
+      "JiangnanDispatchSettings",
+      "JiangnanTaskTiers",
       "JiangnanTaskPriority",
       "JiangnanSignin",
+      "JiangnanBagScan",
       "JiangnanTaskReward",
       "JiangnanCityAllocation",
       "JiangnanWarehouseInventory",
@@ -31,24 +34,24 @@
     "menu": "collapse",
     "page": "setting",
     "tasks": [
+      "JiangnanAuxiliaryScan",
       "JiangnanAuxiliaryCityLayout",
       "JiangnanAuxiliaryWarehouseLayout",
       "JiangnanAuxiliaryAllocationLayout",
       "JiangnanAuxiliaryProductionLayout"
     ]
   },
-  "JiangnanActivity": {
+  "JiangnanGlobalConfig": {
     "menu": "collapse",
     "page": "setting",
     "tasks": [
-      "JiangnanCornDryingMat"
+      "JiangnanSpecialResidentReservation"
     ]
   },
   "JiangnanProductionFacility": {
     "menu": "collapse",
     "page": "setting",
     "tasks": [
-      "JiangnanSpecialResidentReservation",
       "JiangnanFarmProduction",
       "JiangnanRestaurantProduction",
       "JiangnanLoggingCampProduction",
@@ -95,6 +98,8 @@
       "JiangnanSheInkstoneWorkshopProduction",
       "JiangnanWangBrushWorkshopProduction",
       "JiangnanQuarryProduction",
+      "JiangnanSeaMoonPondProduction",
+      "JiangnanMingTileWorkshopProduction",
       "JiangnanCopperMirrorFactoryProduction",
       "JiangnanJadeWorkshopProduction",
       "JiangnanFragrancePowderFactoryProduction",
@@ -130,24 +135,35 @@
       "JiangnanSongjiangfuProduction",
       "JiangnanJimingshanProduction",
       "JiangnanHuizhoufuProduction",
+      "JiangnanHuizhouSpecialtyProduction",
       "JiangnanYangzhoufuProduction",
       "JiangnanShaoxingfuProduction",
+      "JiangnanShaoxingTradeGoodsProduction",
       "JiangnanNingbofuProduction",
       "JiangnanJiangningxianProduction",
       "JiangnanBaixuezhenProduction",
       "JiangnanZongyingdaoProduction",
-      "JiangnanLonggongProduction"
+      "JiangnanLonggongProduction",
+      "JiangnanYezidaoProduction"
     ]
   },
   "JiangnanExclusiveGameplay": {
     "menu": "collapse",
     "page": "setting",
     "tasks": [
+      "JiangnanHuizhouBamboo",
       "JiangnanYingtianInn",
+      "JiangnanYingtianTimeHonoredShops",
+      "JiangnanHangzhouTradePost",
+      "JiangnanShaoxingTradeHouse",
+      "JiangnanShaoxingTradeHouseUpstairs",
       "JiangnanShaoxingFurnitureShop",
       "JiangnanHuizhouMerchantSale",
       "JiangnanYangzhouGrandCanal",
-      "JiangnanNingboMerchantShip"
+      "JiangnanNingboMerchantShip",
+      "JiangnanNingboBamboo",
+      "JiangnanSongjiangCrabField",
+      "JiangnanBaixuezhenHotSpring"
     ]
   },
   "JiangnanPostStation": {

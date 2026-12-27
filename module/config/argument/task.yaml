@@ -8,6 +8,7 @@ Alas:
     - Error
     - Optimization
     Restart:
+    - RestartSettings
     - Scheduler
 Tool:
   menu: collapse
@@ -18,9 +19,17 @@ Jiangnan:
   menu: collapse
   page: setting
   tasks:
+    JiangnanDispatchSettings:
+    - VisitPolicy
+    - SupplyPolicy
+    JiangnanTaskTiers:
+    - ProductionBands
+    - TaskTier
     JiangnanTaskPriority:
     - TaskPriority
     JiangnanSignin:
+    - Scheduler
+    JiangnanBagScan:
     - Scheduler
     JiangnanTaskReward:
     - Scheduler
@@ -40,6 +49,7 @@ Jiangnan:
     - baixuezhen
     - zongyingdao
     - longgong
+    - yezidao
     JiangnanWarehouseInventory:
     - Scheduler
     - WarehouseScan
@@ -56,6 +66,7 @@ Jiangnan:
     - warehouse_baixuezhen
     - warehouse_zongyingdao
     - warehouse_longgong
+    - warehouse_yezidao
     JiangnanDockHarvest:
     - Scheduler
     - dock_yingtianfu
@@ -71,6 +82,7 @@ Jiangnan:
     - dock_baixuezhen
     - dock_zongyingdao
     - dock_longgong
+    - dock_yezidao
     JiangnanTaxHarvest:
     - Scheduler
     - tax_yingtianfu
@@ -86,10 +98,17 @@ Jiangnan:
     - tax_baixuezhen
     - tax_zongyingdao
     - tax_longgong
+    - tax_yezidao
 JiangnanAuxiliaryInformation:
   menu: collapse
   page: setting
   tasks:
+    JiangnanAuxiliaryScan:
+    - Scheduler
+    - AuxiliaryCityScan
+    - AuxiliaryWarehouseScan
+    - AuxiliaryAllocationScan
+    - AuxiliaryProductionScan
     JiangnanAuxiliaryCityLayout:
     - CityLayout
     JiangnanAuxiliaryWarehouseLayout:
@@ -108,6 +127,7 @@ JiangnanAuxiliaryInformation:
     - allocation_baixuezhen
     - allocation_zongyingdao
     - allocation_longgong
+    - allocation_yezidao
     - LayoutLearning
     JiangnanAuxiliaryProductionLayout:
     - production_layout_yingtianfu
@@ -123,33 +143,17 @@ JiangnanAuxiliaryInformation:
     - production_layout_baixuezhen
     - production_layout_zongyingdao
     - production_layout_longgong
-JiangnanActivity:
-  menu: collapse
-  page: setting
-  tasks:
-    JiangnanCornDryingMat:
-    - Scheduler
-    - ProductionBatchSettings
-    - production_yingtianfu
-    - production_suzhoufu
-JiangnanProductionFacility:
+    - production_layout_yezidao
+JiangnanGlobalConfig:
   menu: collapse
   page: setting
   tasks:
     JiangnanSpecialResidentReservation:
-    - reserved_yingtianfu
-    - reserved_suzhoufu
-    - reserved_hangzhoufu
-    - reserved_songjiangfu
-    - reserved_huizhoufu
-    - reserved_yangzhoufu
-    - reserved_shaoxingfu
-    - reserved_ningbofu
-    - reserved_jimingshan
-    - reserved_jiangningxian
-    - reserved_baixuezhen
-    - reserved_zongyingdao
-    - reserved_longgong
+    - reserved_global
+JiangnanProductionFacility:
+  menu: collapse
+  page: setting
+  tasks:
     JiangnanFarmProduction:
     - ProductionFacilitySettings
     - FarmBatchSettings
@@ -166,6 +170,7 @@ JiangnanProductionFacility:
     - farm_baixuezhen
     - farm_zongyingdao
     - farm_longgong
+    - farm_yezidao
     JiangnanRestaurantProduction:
     - ProductionFacilitySettings
     - ProductionBatchSettings
@@ -182,6 +187,7 @@ JiangnanProductionFacility:
     - production_baixuezhen
     - production_zongyingdao
     - production_longgong
+    - production_yezidao
     JiangnanLoggingCampProduction: &id001
     - ProductionFacilitySettings
     - ProductionBatchSettings
@@ -198,6 +204,7 @@ JiangnanProductionFacility:
     - production_baixuezhen
     - production_zongyingdao
     - production_longgong
+    - production_yezidao
     JiangnanFishPondProduction: *id001
     JiangnanSawmillProduction: *id001
     JiangnanPaperMillProduction: *id001
@@ -241,19 +248,13 @@ JiangnanProductionFacility:
     JiangnanSheInkstoneWorkshopProduction: *id001
     JiangnanWangBrushWorkshopProduction: *id001
     JiangnanQuarryProduction: *id001
+    JiangnanSeaMoonPondProduction: *id001
+    JiangnanMingTileWorkshopProduction: *id001
     JiangnanCopperMirrorFactoryProduction: *id001
     JiangnanJadeWorkshopProduction: *id001
-    JiangnanFragrancePowderFactoryProduction: *id001
-    JiangnanWineYeastFieldProduction: *id001
-    JiangnanYuePorcelainKilnProduction: *id001
-    JiangnanSheepPenProduction: *id001
-    JiangnanBlackFeltHatFactoryProduction: *id001
-    JiangnanFishingBoatProduction: *id001
-    JiangnanDriedFishWorkshopProduction: *id001
-    JiangnanRamieFieldProduction: *id001
-    JiangnanNetWeavingWorkshopProduction: *id001
-    JiangnanSpecialtyShopProduction: &id002
+    JiangnanFragrancePowderFactoryProduction:
     - ProductionFacilitySettings
+    - FactoryMaterialSettings
     - ProductionBatchSettings
     - production_yingtianfu
     - production_suzhoufu
@@ -268,9 +269,54 @@ JiangnanProductionFacility:
     - production_baixuezhen
     - production_zongyingdao
     - production_longgong
-    JiangnanCarvingWorkshopProduction: *id002
+    - production_yezidao
+    JiangnanWineYeastFieldProduction: *id001
+    JiangnanYuePorcelainKilnProduction: *id001
+    JiangnanSheepPenProduction: *id001
+    JiangnanBlackFeltHatFactoryProduction: *id001
+    JiangnanFishingBoatProduction: *id001
+    JiangnanDriedFishWorkshopProduction: *id001
+    JiangnanRamieFieldProduction: *id001
+    JiangnanNetWeavingWorkshopProduction: *id001
+    JiangnanSpecialtyShopProduction:
+    - ProductionFacilitySettings
+    - specialty_shop_products
+    - ProductionResidentBatchSettings
+    - production_yingtianfu
+    - production_suzhoufu
+    - production_hangzhoufu
+    - production_songjiangfu
+    - production_huizhoufu
+    - production_yangzhoufu
+    - production_shaoxingfu
+    - production_ningbofu
+    - production_jimingshan
+    - production_jiangningxian
+    - production_baixuezhen
+    - production_zongyingdao
+    - production_longgong
+    - production_yezidao
+    JiangnanCarvingWorkshopProduction:
+    - ProductionFacilitySettings
+    - carving_workshop_products
+    - ProductionResidentBatchSettings
+    - production_yingtianfu
+    - production_suzhoufu
+    - production_hangzhoufu
+    - production_songjiangfu
+    - production_huizhoufu
+    - production_yangzhoufu
+    - production_shaoxingfu
+    - production_ningbofu
+    - production_jimingshan
+    - production_jiangningxian
+    - production_baixuezhen
+    - production_zongyingdao
+    - production_longgong
+    - production_yezidao
     JiangnanImprovedFarmProduction:
     - ProductionFacilitySettings
+    - improved_farm_products
     - ImprovedFarmBatchSettings
     - improved_farm_yingtianfu
     - improved_farm_suzhoufu
@@ -285,8 +331,11 @@ JiangnanProductionFacility:
     - improved_farm_baixuezhen
     - improved_farm_zongyingdao
     - improved_farm_longgong
+    - improved_farm_yezidao
     JiangnanPrintingFactoryProduction:
     - ProductionFacilitySettings
+    - FactoryMaterialSettings
+    - printing_factory_products
     - ProductionBatchSettings
     - production_yingtianfu
     - production_suzhoufu
@@ -301,9 +350,11 @@ JiangnanProductionFacility:
     - production_baixuezhen
     - production_zongyingdao
     - production_longgong
+    - production_yezidao
     JiangnanAmberWineryProduction:
     - ProductionFacilitySettings
     - amber_winery_products
+    - ProductionResidentBatchSettings
     - multi_product_yingtianfu
     - multi_product_suzhoufu
     - multi_product_hangzhoufu
@@ -317,9 +368,11 @@ JiangnanProductionFacility:
     - multi_product_baixuezhen
     - multi_product_zongyingdao
     - multi_product_longgong
+    - multi_product_yezidao
     JiangnanGourmetRestaurantProduction:
     - ProductionFacilitySettings
     - gourmet_restaurant_products
+    - ProductionResidentBatchSettings
     - multi_product_yingtianfu
     - multi_product_suzhoufu
     - multi_product_hangzhoufu
@@ -333,9 +386,11 @@ JiangnanProductionFacility:
     - multi_product_baixuezhen
     - multi_product_zongyingdao
     - multi_product_longgong
+    - multi_product_yezidao
     JiangnanExquisiteGoodsShopProduction:
     - ProductionFacilitySettings
     - exquisite_goods_products
+    - ProductionResidentBatchSettings
     - multi_product_yingtianfu
     - multi_product_suzhoufu
     - multi_product_hangzhoufu
@@ -349,9 +404,11 @@ JiangnanProductionFacility:
     - multi_product_baixuezhen
     - multi_product_zongyingdao
     - multi_product_longgong
+    - multi_product_yezidao
     JiangnanEmbroideryAccessoriesWorkshopProduction:
     - ProductionFacilitySettings
     - embroidery_accessories_products
+    - ProductionResidentBatchSettings
     - multi_product_yingtianfu
     - multi_product_suzhoufu
     - multi_product_hangzhoufu
@@ -365,9 +422,11 @@ JiangnanProductionFacility:
     - multi_product_baixuezhen
     - multi_product_zongyingdao
     - multi_product_longgong
+    - multi_product_yezidao
     JiangnanLuoShoesProduction:
     - ProductionFacilitySettings
     - luo_shoes_products
+    - ProductionResidentBatchSettings
     - multi_product_yingtianfu
     - multi_product_suzhoufu
     - multi_product_hangzhoufu
@@ -381,9 +440,11 @@ JiangnanProductionFacility:
     - multi_product_baixuezhen
     - multi_product_zongyingdao
     - multi_product_longgong
+    - multi_product_yezidao
     JiangnanJadeCrownHatWorkshopProduction:
     - ProductionFacilitySettings
     - jade_crown_products
+    - ProductionResidentBatchSettings
     - multi_product_yingtianfu
     - multi_product_suzhoufu
     - multi_product_hangzhoufu
@@ -397,9 +458,11 @@ JiangnanProductionFacility:
     - multi_product_baixuezhen
     - multi_product_zongyingdao
     - multi_product_longgong
+    - multi_product_yezidao
     JiangnanZijinClothingPavilionProduction:
     - ProductionFacilitySettings
     - zijin_clothing_products
+    - ProductionResidentBatchSettings
     - multi_product_yingtianfu
     - multi_product_suzhoufu
     - multi_product_hangzhoufu
@@ -413,6 +476,7 @@ JiangnanProductionFacility:
     - multi_product_baixuezhen
     - multi_product_zongyingdao
     - multi_product_longgong
+    - multi_product_yezidao
 JiangnanCityProduction:
   menu: collapse
   page: setting
@@ -433,6 +497,7 @@ JiangnanCityProduction:
     - chaomu_drum_baixuezhen
     - chaomu_drum_zongyingdao
     - chaomu_drum_longgong
+    - chaomu_drum_yezidao
     JiangnanYingtianfuProduction: &id003
     - Scheduler
     - CityProductionStatus
@@ -482,8 +547,8 @@ JiangnanCityProduction:
     - city_facility_JiangnanSheInkstoneWorkshopProduction
     - city_facility_JiangnanWangBrushWorkshopProduction
     - city_facility_JiangnanQuarryProduction
-    - city_facility_JiangnanSeaMoonPondPlaceholder
-    - city_facility_JiangnanMingTileWorkshopPlaceholder
+    - city_facility_JiangnanSeaMoonPondProduction
+    - city_facility_JiangnanMingTileWorkshopProduction
     - city_facility_JiangnanCopperMirrorFactoryProduction
     - city_facility_JiangnanJadeWorkshopProduction
     - city_facility_JiangnanFragrancePowderFactoryProduction
@@ -511,23 +576,50 @@ JiangnanCityProduction:
     JiangnanSongjiangfuProduction: *id003
     JiangnanJimingshanProduction: *id003
     JiangnanHuizhoufuProduction: *id003
+    JiangnanHuizhouSpecialtyProduction: *id003
     JiangnanYangzhoufuProduction: *id003
     JiangnanShaoxingfuProduction: *id003
+    JiangnanShaoxingTradeGoodsProduction: *id003
     JiangnanNingbofuProduction: *id003
     JiangnanJiangningxianProduction: *id003
     JiangnanBaixuezhenProduction: *id003
     JiangnanZongyingdaoProduction: *id003
     JiangnanLonggongProduction: *id003
+    JiangnanYezidaoProduction: *id003
 JiangnanExclusiveGameplay:
   menu: collapse
   page: setting
   tasks:
+    JiangnanHuizhouBamboo:
+    - Scheduler
+    - huizhou_bamboo
     JiangnanYingtianInn:
     - Scheduler
     - yingtian_inn
     - yingtian_inn_cooking
     - yingtian_inn_diners
     - yingtian_inn_goods
+    JiangnanYingtianTimeHonoredShops:
+    - Scheduler
+    - yingtian_shop_products
+    - yingtian_shop_yabizhai
+    - yingtian_shop_dianmohang
+    - yingtian_shop_chengxinzhige
+    - yingtian_shop_zhenyantang
+    JiangnanHangzhouTradePost:
+    - Scheduler
+    - hangzhou_trade_post_settings
+    - hangzhou_trade_post_ordinary
+    - hangzhou_trade_post_building
+    - hangzhou_trade_post_specialty
+    - hangzhou_trade_post_convenience
+    - hangzhou_trade_post_culture
+    JiangnanShaoxingTradeHouse:
+    - Scheduler
+    - shaoxing_trade_house
+    JiangnanShaoxingTradeHouseUpstairs:
+    - Scheduler
+    - shaoxing_trade_house
     JiangnanShaoxingFurnitureShop:
     - Scheduler
     - shaoxing_furniture_shop
@@ -547,6 +639,14 @@ JiangnanExclusiveGameplay:
     - ningbo_merchant_ship_2
     - ningbo_merchant_ship_3
     - ningbo_merchant_ship_4
+    JiangnanNingboBamboo:
+    - Scheduler
+    JiangnanSongjiangCrabField:
+    - Scheduler
+    - CrabFieldProduction
+    JiangnanBaixuezhenHotSpring:
+    - Scheduler
+    - baixuezhen_hot_spring
 JiangnanPostStation:
   menu: collapse
   page: setting

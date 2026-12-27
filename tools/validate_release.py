@@ -11,7 +11,7 @@ import warnings
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-MAP = 'assets/jiangnan/grand_canal/map/overview_stitched.png'
+MAP = 'assets/jiangnan/logistics/grand_canal/map/overview_stitched.png'
 
 
 class ResourceLinks(HTMLParser):
@@ -26,7 +26,7 @@ class ResourceLinks(HTMLParser):
 
 
 def validate_map_resources(root, errors):
-    directory = root / 'assets/jiangnan/grand_canal/map'
+    directory = root / 'assets/jiangnan/logistics/grand_canal/map'
     # Must agree with build_canal_tiles.py and map_tiles.js, including edge tiles.
     tile_count = 0
     for factor in (1, 4):
@@ -87,9 +87,11 @@ def validate(root):
                 *struct.unpack('>II', header[16:24]), image.stat().st_size/1024**2))
     else:
         errors.append('Built-in original map is missing')
-    for map_file in ['assets/jiangnan/grand_canal/map/overview.html',
-                     'assets/jiangnan/grand_canal/map/map_tiles.js',
-                     'assets/jiangnan/inn/map/panorama.png',
+    for map_file in ['module/jiangnan/recognition/labels.json',
+                     'ui/dist/江南巡抚.html',
+                     'assets/jiangnan/logistics/grand_canal/map/overview.html',
+                     'assets/jiangnan/logistics/grand_canal/map/map_tiles.js',
+                     'assets/jiangnan/inn/map/foundation.webp',
                      'assets/jiangnan/inn/map/static_anchors.json']:
         if not (root/map_file).is_file(): errors.append('Missing map resource: ' + map_file)
     validate_map_resources(root, errors)
@@ -100,6 +102,7 @@ def validate(root):
     if 'DropRecord' in schema.get('Alas', {}):
         errors.append('Legacy statistics configuration remains')
     sources = list((root/'module').rglob('*.py')) + list((root/'deploy').rglob('*.py'))
+    sources += list((root/'ui').glob('*.py'))
     sources += [root/'alas.py', root/'gui.py'] + list((root/'tools').glob('*.py'))
     with warnings.catch_warnings():
         warnings.simplefilter('ignore', DeprecationWarning)
@@ -113,7 +116,11 @@ def validate(root):
             except SyntaxError as exc:
                 errors.append('Python syntax error in %s: %s' % (relative, exc))
                 continue
+            fragments = {id(part) for expr in ast.walk(tree) if isinstance(expr, ast.JoinedStr)
+                         for part in expr.values}
             for node in ast.walk(tree):
+                if id(node) in fragments:
+                    continue
                 value = getattr(node, 's', None)
                 if not isinstance(value, str) or '\n' in value:
                     continue

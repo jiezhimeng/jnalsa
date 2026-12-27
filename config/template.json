@@ -29,6 +29,10 @@
     }
   },
   "Restart": {
+    "RestartSettings": {
+      "Interval": "4h",
+      "DailyTime": "00:00"
+    },
     "Scheduler": {
       "Enable": true,
       "NextRun": "2020-01-01 00:00:00",
@@ -46,6 +50,66 @@
       "Storage": {}
     }
   },
+  "JiangnanDispatchSettings": {
+    "VisitPolicy": {
+      "TaskLimit": 6,
+      "VisitMinutes": 10,
+      "ProductionSeconds": 300,
+      "MergeSeconds": 90
+    },
+    "SupplyPolicy": {
+      "RotationInterval": 4,
+      "ForecastHours": 24,
+      "CapacityWeight": true
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanTaskTiers": {
+    "ProductionBands": {
+      "Limits": "25,50",
+      "Low": 1,
+      "Medium": 2,
+      "High": 3
+    },
+    "TaskTier": {
+      "JiangnanSignin": 1,
+      "JiangnanTaskReward": 1,
+      "JiangnanWarehouseInventory": 1,
+      "JiangnanDockHarvest": 1,
+      "JiangnanCityAllocation": 1,
+      "JiangnanTaxHarvest": 1,
+      "JiangnanChaomuDrum": 1,
+      "JiangnanHuizhouMerchantSale": 1,
+      "JiangnanHuizhouBamboo": 1,
+      "JiangnanNingboMerchantShip": 1,
+      "JiangnanYangzhouGrandCanal": 1,
+      "JiangnanYingtianInn": 1,
+      "JiangnanShaoxingFurnitureShop": 1,
+      "JiangnanYingtianPostStation": 2,
+      "JiangnanSuzhouPostStation": 2,
+      "JiangnanHangzhouPostStation": 2,
+      "JiangnanSongjiangPostStation": 2,
+      "JiangnanHuizhouPostStation": 2,
+      "JiangnanYangzhouPostStation": 2,
+      "JiangnanNingboPostStation": 2,
+      "JiangnanAuxiliaryScan": 1,
+      "JiangnanHangzhouTradePost": 1,
+      "JiangnanBaixuezhenHotSpring": 1,
+      "JiangnanNingboBamboo": 2,
+      "JiangnanSongjiangCrabField": 2,
+      "JiangnanShaoxingTradeHouse": 1,
+      "JiangnanYingtianTimeHonoredShops": 1,
+      "JiangnanShaoxingTradeGoodsProduction": 2,
+      "JiangnanHuizhouSpecialtyProduction": 2,
+      "JiangnanShaoxingTradeHouseUpstairs": 1,
+      "JiangnanBagScan": 1
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
   "JiangnanTaskPriority": {
     "TaskPriority": {
       "JiangnanSignin": 1,
@@ -56,18 +120,18 @@
       "JiangnanTaxHarvest": 6,
       "JiangnanChaomuDrum": 7,
       "JiangnanHuizhouMerchantSale": 8,
-      "JiangnanNingboMerchantShip": 9,
-      "JiangnanYangzhouGrandCanal": 10,
-      "JiangnanYingtianInn": 11,
-      "JiangnanShaoxingFurnitureShop": 12,
-      "JiangnanYingtianPostStation": 13,
-      "JiangnanSuzhouPostStation": 14,
-      "JiangnanHangzhouPostStation": 15,
-      "JiangnanSongjiangPostStation": 16,
-      "JiangnanHuizhouPostStation": 17,
-      "JiangnanYangzhouPostStation": 18,
-      "JiangnanNingboPostStation": 19,
-      "JiangnanCornDryingMat": 20,
+      "JiangnanHuizhouBamboo": 9,
+      "JiangnanNingboMerchantShip": 10,
+      "JiangnanYangzhouGrandCanal": 11,
+      "JiangnanYingtianInn": 12,
+      "JiangnanShaoxingFurnitureShop": 13,
+      "JiangnanYingtianPostStation": 14,
+      "JiangnanSuzhouPostStation": 15,
+      "JiangnanHangzhouPostStation": 16,
+      "JiangnanSongjiangPostStation": 17,
+      "JiangnanHuizhouPostStation": 18,
+      "JiangnanYangzhouPostStation": 19,
+      "JiangnanNingboPostStation": 20,
       "JiangnanYingtianfuProduction": 21,
       "JiangnanSuzhoufuProduction": 22,
       "JiangnanHangzhoufuProduction": 23,
@@ -80,7 +144,19 @@
       "JiangnanJiangningxianProduction": 30,
       "JiangnanBaixuezhenProduction": 31,
       "JiangnanZongyingdaoProduction": 32,
-      "JiangnanLonggongProduction": 33
+      "JiangnanLonggongProduction": 33,
+      "JiangnanAuxiliaryScan": 34,
+      "JiangnanHangzhouTradePost": 35,
+      "JiangnanBaixuezhenHotSpring": 36,
+      "JiangnanNingboBamboo": 37,
+      "JiangnanSongjiangCrabField": 38,
+      "JiangnanShaoxingTradeHouse": 39,
+      "JiangnanYingtianTimeHonoredShops": 40,
+      "JiangnanShaoxingTradeGoodsProduction": 41,
+      "JiangnanYezidaoProduction": 42,
+      "JiangnanHuizhouSpecialtyProduction": 43,
+      "JiangnanShaoxingTradeHouseUpstairs": 44,
+      "JiangnanBagScan": 45
     },
     "Storage": {
       "Storage": {}
@@ -92,6 +168,19 @@
       "NextRun": "2020-01-01 00:00:00",
       "Command": "JiangnanSignin",
       "SuccessInterval": 30,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:10"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanBagScan": {
+    "Scheduler": {
+      "Enable": true,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanBagScan",
+      "SuccessInterval": 1440,
       "FailureInterval": 10,
       "ServerUpdate": "00:10"
     },
@@ -215,6 +304,13 @@
       "Filter": "60% < 全部物资 < 70%",
       "NextRun": "2020-01-01 00:00:00"
     },
+    "yezidao": {
+      "Export": false,
+      "Import": false,
+      "Strategy": "none",
+      "Filter": "60% < 全部物资 < 70%",
+      "NextRun": "2020-01-01 00:00:00"
+    },
     "Storage": {
       "Storage": {}
     }
@@ -229,6 +325,7 @@
       "ServerUpdate": "00:00"
     },
     "WarehouseScan": {
+      "UnknownRetryMinutes": 60,
       "Interval": 12
     },
     "warehouse_yingtianfu": {
@@ -236,49 +333,49 @@
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "warehouse_suzhoufu": {
       "Scan": true,
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "warehouse_hangzhoufu": {
       "Scan": true,
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "warehouse_songjiangfu": {
       "Scan": true,
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "warehouse_huizhoufu": {
       "Scan": true,
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "warehouse_yangzhoufu": {
       "Scan": true,
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "warehouse_shaoxingfu": {
       "Scan": true,
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0",
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0",
       "MerchantCapacity": 0,
       "MerchantInventory": "无"
     },
@@ -287,42 +384,49 @@
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "warehouse_jimingshan": {
       "Scan": true,
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "warehouse_jiangningxian": {
       "Scan": true,
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "warehouse_baixuezhen": {
       "Scan": true,
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "warehouse_zongyingdao": {
       "Scan": true,
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "warehouse_longgong": {
       "Scan": true,
       "NextRun": "2020-01-01 00:00:00",
       "Capacity": 0,
       "ScheduledChanges": "无",
-      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
+    },
+    "warehouse_yezidao": {
+      "Scan": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Capacity": 0,
+      "ScheduledChanges": "无",
+      "Inventory": "蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0"
     },
     "Storage": {
       "Storage": {}
@@ -402,6 +506,11 @@
       "Pending": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
+    "dock_yezidao": {
+      "Enable": true,
+      "Pending": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
     "Storage": {
       "Storage": {}
     }
@@ -467,6 +576,47 @@
       "Enable": true,
       "NextRun": "2020-01-01 00:00:00"
     },
+    "tax_yezidao": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanAuxiliaryScan": {
+    "Scheduler": {
+      "Enable": true,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanAuxiliaryScan",
+      "SuccessInterval": 0,
+      "FailureInterval": 120,
+      "ServerUpdate": "00:00"
+    },
+    "AuxiliaryCityScan": {
+      "NextRun": "2020-01-01 00:00:00",
+      "AutoScan": true,
+      "IntervalDays": 7,
+      "ScanNow": false
+    },
+    "AuxiliaryWarehouseScan": {
+      "NextRun": "2020-01-01 00:00:00",
+      "AutoScan": true,
+      "IntervalDays": 7,
+      "ScanNow": false
+    },
+    "AuxiliaryAllocationScan": {
+      "NextRun": "2020-01-01 00:00:00",
+      "AutoScan": true,
+      "IntervalDays": 7,
+      "ScanNow": false
+    },
+    "AuxiliaryProductionScan": {
+      "NextRun": "2020-01-01 00:00:00",
+      "AutoScan": true,
+      "IntervalDays": 7,
+      "ScanNow": false
+    },
     "Storage": {
       "Storage": {}
     }
@@ -474,7 +624,7 @@
   "JiangnanAuxiliaryCityLayout": {
     "CityLayout": {
       "Recognize": false,
-      "Distribution": "1: 应天府, 苏州府\n2: 杭州府, 松江府\n3: 鸡鸣山, 徽州府\n4: 扬州府, 绍兴府\n5: 宁波府, 江宁县\n6: 白雪镇, 棕影岛\n7: 龙宫"
+      "Distribution": "1: 应天府, 苏州府\n2: 杭州府, 松江府\n3: 鸡鸣山, 徽州府\n4: 扬州府, 绍兴府\n5: 宁波府, 江宁县\n6: 白雪镇, 棕影岛\n7: 龙宫, 椰子岛"
     },
     "Storage": {
       "Storage": {}
@@ -483,7 +633,7 @@
   "JiangnanAuxiliaryWarehouseLayout": {
     "WarehouseLayout": {
       "Recognize": false,
-      "Distribution": "1: 蔬菜, 肉类\n2: 菜肴, 原木\n3: 木板, 纸\n4: 棉花, 布\n5: 成衣, 黏土\n6: 瓷器, 木炭\n7: 草药, 丹丸\n8: 蚕丝, 丝绸\n9: 刺绣, 桐油\n10: 渔获, 鱼干\n11: 油纸, 苎麻\n12: 油纸伞, 渔网\n13: 茶叶, 竹子\n14: 折扇, 团扇\n15: 云锦, 盐\n16: 黑核棉, 标布\n17: 布鞋, 生漆\n18: 漆器, 螺钿\n19: 汪笔, 徽墨\n20: 澄纸, 歙石\n21: 歙砚, 铁矿\n22: 铁板, 兵器\n23: 玉石, 玉器\n24: 粟米, 香粉\n25: 油墨, 年历\n26: 经书, 酒曲\n27: 越瓷, 羊毛\n28: 乌毡帽, 花簪\n29: 铜板, 铜镜\n30: 木雕, 茶油\n31: 竹雕, 竹编\n32: 砖雕, 甲酒\n33: 石雕, 盆景"
+      "Distribution": "1: 蔬菜, 肉类\n2: 菜肴, 原木\n3: 木板, 纸\n4: 棉花, 布\n5: 成衣, 黏土\n6: 瓷器, 木炭\n7: 草药, 丹丸\n8: 蚕丝, 丝绸\n9: 刺绣, 桐油\n10: 渔获, 鱼干\n11: 油纸, 苎麻\n12: 油纸伞, 渔网\n13: 茶叶, 竹子\n14: 折扇, 团扇\n15: 云锦, 盐\n16: 黑核棉, 标布\n17: 布鞋, 生漆\n18: 漆器, 螺钿\n19: 汪笔, 徽墨\n20: 澄纸, 歙石\n21: 歙砚, 铁矿\n22: 铁板, 兵器\n23: 玉石, 玉器\n24: 粟米, 香粉\n25: 油墨, 年历\n26: 经书, 酒曲\n27: 越瓷, 羊毛\n28: 乌毡帽, 花簪\n29: 铜板, 铜镜\n30: 海月壳, 明瓦\n31: 木雕, 茶油\n32: 竹雕, 竹编\n33: 砖雕, 甲酒\n34: 石雕, 盆景"
     },
     "Storage": {
       "Storage": {}
@@ -542,6 +692,10 @@
       "Recognize": false,
       "Distribution": null
     },
+    "allocation_yezidao": {
+      "Recognize": false,
+      "Distribution": null
+    },
     "LayoutLearning": {
       "Status": "{}"
     },
@@ -552,153 +706,67 @@
   "JiangnanAuxiliaryProductionLayout": {
     "production_layout_yingtianfu": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_suzhoufu": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_hangzhoufu": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_songjiangfu": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_jimingshan": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_huizhoufu": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_yangzhoufu": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_shaoxingfu": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_ningbofu": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_jiangningxian": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_baixuezhen": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_zongyingdao": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
     "production_layout_longgong": {
       "Recognize": false,
-      "Distribution": null,
-      "NextScan": "2020-01-01 00:00:00"
+      "Distribution": null
     },
-    "Storage": {
-      "Storage": {}
-    }
-  },
-  "JiangnanCornDryingMat": {
-    "Scheduler": {
-      "Enable": false,
-      "NextRun": "2020-01-01 00:00:00",
-      "Command": "JiangnanCornDryingMat",
-      "SuccessInterval": 60,
-      "FailureInterval": 10,
-      "ServerUpdate": "00:00"
-    },
-    "ProductionBatchSettings": {
-      "UseSpecialTask": true,
-      "Priority1": "many",
-      "Priority2": "rich",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
-    },
-    "production_yingtianfu": {
-      "Enable": true,
-      "UseSpecialTask": true,
-      "Priority1": "many",
-      "Priority2": "rich",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Status": "无",
-      "NextRun": "2020-01-01 00:00:00"
-    },
-    "production_suzhoufu": {
-      "Enable": true,
-      "UseSpecialTask": true,
-      "Priority1": "many",
-      "Priority2": "rich",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Status": "无",
-      "NextRun": "2020-01-01 00:00:00"
+    "production_layout_yezidao": {
+      "Recognize": false,
+      "Distribution": null
     },
     "Storage": {
       "Storage": {}
     }
   },
   "JiangnanSpecialResidentReservation": {
-    "reserved_yingtianfu": {
-      "Names": ""
-    },
-    "reserved_suzhoufu": {
-      "Names": ""
-    },
-    "reserved_hangzhoufu": {
-      "Names": ""
-    },
-    "reserved_songjiangfu": {
-      "Names": ""
-    },
-    "reserved_huizhoufu": {
-      "Names": ""
-    },
-    "reserved_yangzhoufu": {
-      "Names": ""
-    },
-    "reserved_shaoxingfu": {
-      "Names": ""
-    },
-    "reserved_ningbofu": {
-      "Names": ""
-    },
-    "reserved_jimingshan": {
-      "Names": ""
-    },
-    "reserved_jiangningxian": {
-      "Names": ""
-    },
-    "reserved_baixuezhen": {
-      "Names": ""
-    },
-    "reserved_zongyingdao": {
-      "Names": ""
-    },
-    "reserved_longgong": {
-      "Names": ""
+    "reserved_global": {
+      "Rules": ""
     },
     "Storage": {
       "Storage": {}
@@ -713,8 +781,7 @@
       "Priority1": "some",
       "Priority2": "little",
       "Priority3": "many",
-      "Priority4": "rich",
-      "Apply": false
+      "Priority4": "rich"
     },
     "farm_yingtianfu": {
       "Enable": true,
@@ -846,6 +913,16 @@
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
+    "farm_yezidao": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "many",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
     "Storage": {
       "Storage": {}
     }
@@ -856,11 +933,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -905,10 +981,10 @@
     "restaurant_huizhoufu": {
       "Enable": true,
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "none",
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
@@ -983,6 +1059,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -1002,11 +1088,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "many",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -1129,6 +1214,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "many",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "some",
@@ -1148,11 +1243,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -1275,6 +1369,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -1294,11 +1398,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -1421,6 +1524,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -1440,11 +1553,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "many",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -1567,6 +1679,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "many",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "some",
@@ -1586,11 +1708,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "many",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -1713,6 +1834,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "many",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "some",
@@ -1732,11 +1863,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "many",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -1859,6 +1989,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "many",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "some",
@@ -1881,8 +2021,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -2005,6 +2144,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -2027,8 +2176,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -2151,6 +2299,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -2170,11 +2328,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
+      "Priority1": "many",
+      "Priority2": "rich",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -2297,6 +2454,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "rich",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -2316,11 +2483,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
+      "Priority1": "many",
+      "Priority2": "rich",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -2443,6 +2609,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "rich",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -2465,8 +2641,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -2589,6 +2764,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -2608,11 +2793,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
+      "Priority1": "many",
+      "Priority2": "rich",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -2735,6 +2919,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "rich",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -2754,11 +2948,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -2881,6 +3074,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -2900,11 +3103,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -3027,6 +3229,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -3046,11 +3258,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "rich",
+      "Priority4": "many"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -3173,6 +3384,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "rich",
+      "Priority4": "many",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "some",
@@ -3192,11 +3413,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -3319,6 +3539,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -3341,8 +3571,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -3465,6 +3694,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -3484,11 +3723,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "rich",
+      "Priority4": "many"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -3611,6 +3849,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "rich",
+      "Priority4": "many",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "some",
@@ -3630,11 +3878,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -3757,6 +4004,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -3776,11 +4033,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "many",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -3903,6 +4159,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "many",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "some",
@@ -3923,10 +4189,9 @@
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
       "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority2": "some",
+      "Priority3": "many",
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -4049,6 +4314,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "some",
+      "Priority3": "many",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -4068,11 +4343,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -4195,6 +4469,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -4214,11 +4498,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
+      "Priority1": "many",
+      "Priority2": "rich",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -4341,6 +4624,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "rich",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -4360,11 +4653,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -4487,6 +4779,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -4509,8 +4811,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -4633,6 +4934,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -4652,11 +4963,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -4779,6 +5089,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -4798,11 +5118,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -4925,6 +5244,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -4944,11 +5273,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -5071,6 +5399,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -5093,8 +5431,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -5217,6 +5554,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -5236,11 +5583,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
+      "Priority1": "some",
       "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -5363,6 +5709,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "some",
+      "Priority2": "many",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "some",
@@ -5382,11 +5738,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
+      "Priority1": "many",
+      "Priority2": "rich",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -5509,6 +5864,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "rich",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -5531,8 +5896,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -5655,6 +6019,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -5677,8 +6051,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -5801,6 +6174,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -5820,11 +6203,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -5947,6 +6329,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -5969,8 +6361,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -6093,6 +6484,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -6112,11 +6513,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -6239,6 +6639,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -6258,11 +6668,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -6385,6 +6794,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -6404,11 +6823,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
+      "Priority1": "little",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -6531,6 +6949,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -6550,11 +6978,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -6677,6 +7104,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -6696,11 +7133,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -6823,6 +7259,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -6842,11 +7288,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -6969,6 +7414,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -6988,11 +7443,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -7115,6 +7569,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -7137,8 +7601,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -7261,6 +7724,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -7283,8 +7756,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -7407,6 +7879,326 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanSeaMoonPondProduction": {
+    "ProductionFacilitySettings": {
+      "Enable": true
+    },
+    "ProductionBatchSettings": {
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little"
+    },
+    "production_yingtianfu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_suzhoufu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_hangzhoufu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_songjiangfu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_huizhoufu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yangzhoufu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_shaoxingfu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_ningbofu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_jimingshan": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_jiangningxian": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_baixuezhen": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_zongyingdao": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanMingTileWorkshopProduction": {
+    "ProductionFacilitySettings": {
+      "Enable": true
+    },
+    "ProductionBatchSettings": {
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little"
+    },
+    "production_yingtianfu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_suzhoufu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_hangzhoufu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_songjiangfu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_huizhoufu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yangzhoufu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_shaoxingfu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_ningbofu": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_jimingshan": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_jiangningxian": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_baixuezhen": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_zongyingdao": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -7426,11 +8218,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -7553,6 +8344,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -7572,11 +8373,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -7699,6 +8499,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -7716,13 +8526,15 @@
     "ProductionFacilitySettings": {
       "Enable": true
     },
+    "FactoryMaterialSettings": {
+      "ContinueMaterials": true
+    },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -7845,6 +8657,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -7864,11 +8686,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "little",
+      "Priority2": "some",
+      "Priority3": "rich",
+      "Priority4": "many"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -7991,6 +8812,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "some",
+      "Priority3": "rich",
+      "Priority4": "many",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -8010,11 +8841,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "rich",
+      "Priority4": "many"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -8137,6 +8967,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "rich",
+      "Priority4": "many",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "some",
@@ -8156,11 +8996,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -8283,6 +9122,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "many",
+      "Priority4": "some",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "little",
@@ -8302,11 +9151,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -8429,6 +9277,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -8448,11 +9306,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "rich",
+      "Priority4": "many"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -8575,6 +9432,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "some",
+      "Priority2": "little",
+      "Priority3": "rich",
+      "Priority4": "many",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "some",
@@ -8594,11 +9461,10 @@
     },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -8721,6 +9587,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "many",
+      "Priority2": "some",
+      "Priority3": "little",
+      "Priority4": "rich",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "many",
@@ -8743,8 +9619,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -8867,6 +9742,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -8889,8 +9774,7 @@
       "Priority1": "rich",
       "Priority2": "many",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "little"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -9013,6 +9897,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -9030,13 +9924,14 @@
     "ProductionFacilitySettings": {
       "Enable": true
     },
-    "ProductionBatchSettings": {
-      "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+    "specialty_shop_products": {
+      "Product1": true,
+      "Product2": true,
+      "Product3": true,
+      "Product4": true
+    },
+    "ProductionResidentBatchSettings": {
+      "UseSpecialTask": true
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -9159,6 +10054,16 @@
       "NextRun": "2020-01-01 00:00:00"
     },
     "production_longgong": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "production_yezidao": {
       "Enable": true,
       "UseSpecialTask": true,
       "Priority1": "rich",
@@ -9176,13 +10081,14 @@
     "ProductionFacilitySettings": {
       "Enable": true
     },
-    "ProductionBatchSettings": {
-      "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
-      "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+    "carving_workshop_products": {
+      "Product1": true,
+      "Product2": true,
+      "Product3": true,
+      "Product4": true
+    },
+    "ProductionResidentBatchSettings": {
+      "UseSpecialTask": true
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -9314,6 +10220,16 @@
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
+    "production_yezidao": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "rich",
+      "Priority2": "many",
+      "Priority3": "some",
+      "Priority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
     "Storage": {
       "Storage": {}
     }
@@ -9322,17 +10238,20 @@
     "ProductionFacilitySettings": {
       "Enable": true
     },
+    "improved_farm_products": {
+      "Product1": true,
+      "Product2": true
+    },
     "ImprovedFarmBatchSettings": {
       "UseSpecialTask": true,
-      "VegetablePriority1": "rich",
-      "VegetablePriority2": "many",
-      "VegetablePriority3": "some",
-      "VegetablePriority4": "little",
-      "CottonPriority1": "rich",
-      "CottonPriority2": "many",
-      "CottonPriority3": "some",
-      "CottonPriority4": "little",
-      "Apply": false
+      "VegetablePriority1": "many",
+      "VegetablePriority2": "some",
+      "VegetablePriority3": "little",
+      "VegetablePriority4": "rich",
+      "CottonPriority1": "little",
+      "CottonPriority2": "some",
+      "CottonPriority3": "rich",
+      "CottonPriority4": "many"
     },
     "improved_farm_yingtianfu": {
       "Enable": true,
@@ -9516,6 +10435,20 @@
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
+    "improved_farm_yezidao": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "VegetablePriority1": "rich",
+      "VegetablePriority2": "many",
+      "VegetablePriority3": "some",
+      "VegetablePriority4": "little",
+      "CottonPriority1": "rich",
+      "CottonPriority2": "many",
+      "CottonPriority3": "some",
+      "CottonPriority4": "little",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
     "Storage": {
       "Storage": {}
     }
@@ -9524,13 +10457,19 @@
     "ProductionFacilitySettings": {
       "Enable": true
     },
+    "FactoryMaterialSettings": {
+      "ContinueMaterials": true
+    },
+    "printing_factory_products": {
+      "Product1": true,
+      "Product2": true
+    },
     "ProductionBatchSettings": {
       "UseSpecialTask": true,
-      "Priority1": "rich",
-      "Priority2": "many",
+      "Priority1": "little",
+      "Priority2": "rich",
       "Priority3": "some",
-      "Priority4": "little",
-      "Apply": false
+      "Priority4": "many"
     },
     "production_yingtianfu": {
       "Enable": true,
@@ -9662,6 +10601,16 @@
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
+    "production_yezidao": {
+      "Enable": true,
+      "UseSpecialTask": true,
+      "Priority1": "little",
+      "Priority2": "rich",
+      "Priority3": "some",
+      "Priority4": "many",
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
     "Storage": {
       "Storage": {}
     }
@@ -9676,67 +10625,89 @@
       "Product3": true,
       "Product4": true
     },
+    "ProductionResidentBatchSettings": {
+      "UseSpecialTask": true
+    },
     "multi_product_yingtianfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_suzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_hangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_songjiangfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_huizhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_yangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_shaoxingfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_ningbofu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jimingshan": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jiangningxian": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_baixuezhen": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_zongyingdao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_longgong": {
+      "UseSpecialTask": true,
+      "Enable": true,
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "multi_product_yezidao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
@@ -9755,67 +10726,89 @@
       "Product3": true,
       "Product4": true
     },
+    "ProductionResidentBatchSettings": {
+      "UseSpecialTask": true
+    },
     "multi_product_yingtianfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_suzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_hangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_songjiangfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_huizhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_yangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_shaoxingfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_ningbofu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jimingshan": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jiangningxian": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_baixuezhen": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_zongyingdao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_longgong": {
+      "UseSpecialTask": true,
+      "Enable": true,
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "multi_product_yezidao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
@@ -9834,67 +10827,89 @@
       "Product3": true,
       "Product4": true
     },
+    "ProductionResidentBatchSettings": {
+      "UseSpecialTask": true
+    },
     "multi_product_yingtianfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_suzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_hangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_songjiangfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_huizhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_yangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_shaoxingfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_ningbofu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jimingshan": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jiangningxian": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_baixuezhen": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_zongyingdao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_longgong": {
+      "UseSpecialTask": true,
+      "Enable": true,
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "multi_product_yezidao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
@@ -9913,67 +10928,89 @@
       "Product3": true,
       "Product4": true
     },
+    "ProductionResidentBatchSettings": {
+      "UseSpecialTask": true
+    },
     "multi_product_yingtianfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_suzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_hangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_songjiangfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_huizhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_yangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_shaoxingfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_ningbofu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jimingshan": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jiangningxian": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_baixuezhen": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_zongyingdao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_longgong": {
+      "UseSpecialTask": true,
+      "Enable": true,
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "multi_product_yezidao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
@@ -9992,67 +11029,89 @@
       "Product3": true,
       "Product4": true
     },
+    "ProductionResidentBatchSettings": {
+      "UseSpecialTask": true
+    },
     "multi_product_yingtianfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_suzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_hangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_songjiangfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_huizhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_yangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_shaoxingfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_ningbofu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jimingshan": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jiangningxian": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_baixuezhen": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_zongyingdao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_longgong": {
+      "UseSpecialTask": true,
+      "Enable": true,
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "multi_product_yezidao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
@@ -10071,67 +11130,89 @@
       "Product3": true,
       "Product4": true
     },
+    "ProductionResidentBatchSettings": {
+      "UseSpecialTask": true
+    },
     "multi_product_yingtianfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_suzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_hangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_songjiangfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_huizhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_yangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_shaoxingfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_ningbofu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jimingshan": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jiangningxian": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_baixuezhen": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_zongyingdao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_longgong": {
+      "UseSpecialTask": true,
+      "Enable": true,
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "multi_product_yezidao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
@@ -10150,67 +11231,89 @@
       "Product3": true,
       "Product4": true
     },
+    "ProductionResidentBatchSettings": {
+      "UseSpecialTask": true
+    },
     "multi_product_yingtianfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_suzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_hangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_songjiangfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_huizhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_yangzhoufu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_shaoxingfu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_ningbofu": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jimingshan": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_jiangningxian": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_baixuezhen": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_zongyingdao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
     },
     "multi_product_longgong": {
+      "UseSpecialTask": true,
+      "Enable": true,
+      "Status": "无",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "multi_product_yezidao": {
+      "UseSpecialTask": true,
       "Enable": true,
       "Status": "无",
       "NextRun": "2020-01-01 00:00:00"
@@ -10348,6 +11451,15 @@
       "LastAttempt": "2020-01-01 00:00:00",
       "Pending": false
     },
+    "chaomu_drum_yezidao": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00",
+      "UsedCount": 0,
+      "CountDate": "",
+      "LastAttempt": "2020-01-01 00:00:00",
+      "Pending": false
+    },
     "Storage": {
       "Storage": {}
     }
@@ -10362,9 +11474,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -10596,11 +11707,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -10726,9 +11841,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -10960,11 +12074,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -11090,9 +12208,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -11324,11 +12441,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -11454,9 +12575,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -11688,11 +12808,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -11818,9 +12942,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -12052,11 +13175,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -12182,9 +13309,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -12416,11 +13542,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -12477,16 +13607,6 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSpecialtyShopProduction": {
-      "Enable": false,
-      "Status": "未运行",
-      "NextRun": "2020-01-01 00:00:00"
-    },
-    "city_facility_JiangnanCarvingWorkshopProduction": {
-      "Enable": false,
-      "Status": "未运行",
-      "NextRun": "2020-01-01 00:00:00"
-    },
     "city_facility_JiangnanImprovedFarmProduction": {
       "Enable": false,
       "Status": "未运行",
@@ -12536,6 +13656,33 @@
       "Storage": {}
     }
   },
+  "JiangnanHuizhouSpecialtyProduction": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanHuizhouSpecialtyProduction",
+      "SuccessInterval": 1440,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:00"
+    },
+    "CityProductionStatus": {
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanSpecialtyShopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanCarvingWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
   "JiangnanYangzhoufuProduction": {
     "Scheduler": {
       "Enable": true,
@@ -12546,9 +13693,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -12780,11 +13926,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -12910,9 +14060,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -13144,11 +14293,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -13225,6 +14378,23 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanShaoxingTradeGoodsProduction": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanShaoxingTradeGoodsProduction",
+      "SuccessInterval": 1440,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:00"
+    },
+    "CityProductionStatus": {
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
+    },
     "city_facility_JiangnanAmberWineryProduction": {
       "Enable": false,
       "Status": "未运行",
@@ -13274,9 +14444,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -13508,11 +14677,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -13638,9 +14811,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -13872,11 +15044,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -14002,9 +15178,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -14236,11 +15411,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -14366,9 +15545,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -14600,11 +15778,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -14730,9 +15912,8 @@
       "ServerUpdate": "00:00"
     },
     "CityProductionStatus": {
-      "Status": "等待首次运行，详细状态见下方设施模块",
-      "LastRun": "2020-01-01 00:00:00",
-      "LastLayoutScan": "2020-01-01 00:00:00"
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanFarmProduction": {
       "Enable": false,
@@ -14964,11 +16145,15 @@
       "Status": "未运行",
       "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanSeaMoonPondPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
-    "city_facility_JiangnanMingTileWorkshopPlaceholder": {
-      "Status": "待解锁：暂无生产逻辑"
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
     },
     "city_facility_JiangnanCopperMirrorFactoryProduction": {
       "Enable": false,
@@ -15084,6 +16269,391 @@
       "Storage": {}
     }
   },
+  "JiangnanYezidaoProduction": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanYezidaoProduction",
+      "SuccessInterval": 1440,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:00"
+    },
+    "CityProductionStatus": {
+      "Status": "等待更新运行概况",
+      "LastRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanFarmProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanRestaurantProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanLoggingCampProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanFishPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanSawmillProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanPaperMillProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanCottonFieldProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanWeavingWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanTailorShopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanClayMineProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanPorcelainKilnProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanCharcoalKilnProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanHerbFieldProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanAlchemyFurnaceProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanTungOilPlantationProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanOilPaperWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanUmbrellaWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanBrocadeWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanLacquerForestProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanLacquerWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanMotherOfPearlWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanWaterCaltropPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanSilkwormFarmProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanSilkWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanEmbroideryWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanDuckFarmProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanIronMineProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanIronWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanWeaponWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanHairpinWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanCopperMineProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanBambooForestProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanTeaGardenProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanFoldingFanWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanRoundFanWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanCrabPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanSaltFieldProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanStandardClothWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanShoeWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanRapeseedFieldProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanPigFarmProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanInkWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanChengPaperWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanSheInkstoneWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanWangBrushWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanQuarryProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanSeaMoonPondProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanMingTileWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanCopperMirrorFactoryProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanJadeWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanFragrancePowderFactoryProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanWineYeastFieldProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanYuePorcelainKilnProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanSheepPenProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanBlackFeltHatFactoryProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanFishingBoatProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanDriedFishWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanRamieFieldProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanNetWeavingWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanSpecialtyShopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanCarvingWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanImprovedFarmProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanPrintingFactoryProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanAmberWineryProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanGourmetRestaurantProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanExquisiteGoodsShopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanEmbroideryAccessoriesWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanLuoShoesProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanJadeCrownHatWorkshopProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "city_facility_JiangnanZijinClothingPavilionProduction": {
+      "Enable": false,
+      "Status": "未运行",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanHuizhouBamboo": {
+    "Scheduler": {
+      "Enable": true,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanHuizhouBamboo",
+      "SuccessInterval": 240,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:00"
+    },
+    "huizhou_bamboo": {
+      "Landmark": "小花园",
+      "Status": "等待检查",
+      "LastRun": "2020-01-01 00:00:00"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
   "JiangnanYingtianInn": {
     "Scheduler": {
       "Enable": false,
@@ -15094,21 +16664,20 @@
       "ServerUpdate": "00:00"
     },
     "yingtian_inn": {
-      "Action": "auto",
+      "Strategy": "classic",
+      "LastFoodGodCompleted": null,
+      "FoodGodResumeAt": "",
       "Status": "未检查"
     },
     "yingtian_inn_cooking": {
-      "Enable": false,
-      "CheckInterval": 5,
-      "Status": "未启用（框架待接入）",
-      "NextRun": "2020-01-01 00:00:00",
-      "LastCheck": "2020-01-01 00:00:00"
+      "Status": "未启用",
+      "WaitingSpices": null
     },
     "yingtian_inn_diners": {
       "Enable": false,
-      "CheckInterval": 12,
-      "SaleWhitelist": null,
-      "Status": "未启用（预备逻辑）",
+      "UseDuster": true,
+      "Status": "未启用",
+      "FollowUp": false,
       "NextRun": "2020-01-01 00:00:00",
       "LastCheck": "2020-01-01 00:00:00"
     },
@@ -15122,6 +16691,133 @@
       "LastClick": "2020-01-01 00:00:00",
       "AttemptedSlot": null,
       "RetrySlot": null
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanYingtianTimeHonoredShops": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanYingtianTimeHonoredShops",
+      "SuccessInterval": 60,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:00"
+    },
+    "yingtian_shop_products": {
+      "TeaOil": false,
+      "BambooWeaving": false,
+      "JiaWine": false,
+      "Bonsai": false,
+      "WoodCarving": false,
+      "BambooCarving": false,
+      "BrickCarving": false,
+      "StoneCarving": false
+    },
+    "yingtian_shop_yabizhai": {
+      "Enable": true,
+      "Status": "未检查",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "yingtian_shop_dianmohang": {
+      "Enable": true,
+      "Status": "未检查",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "yingtian_shop_chengxinzhige": {
+      "Enable": true,
+      "Status": "未检查",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "yingtian_shop_zhenyantang": {
+      "Enable": true,
+      "Status": "未检查",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanHangzhouTradePost": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanHangzhouTradePost",
+      "SuccessInterval": 1440,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:00"
+    },
+    "hangzhou_trade_post_settings": {
+      "PreferredResidents": null
+    },
+    "hangzhou_trade_post_ordinary": {
+      "Enable": false,
+      "Tier": 1,
+      "Status": "未检查",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "hangzhou_trade_post_building": {
+      "Enable": false,
+      "Tier": 1,
+      "Status": "未检查",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "hangzhou_trade_post_specialty": {
+      "Enable": false,
+      "Tier": 1,
+      "Status": "未检查",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "hangzhou_trade_post_convenience": {
+      "Enable": false,
+      "Tier": 1,
+      "Status": "未检查",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "hangzhou_trade_post_culture": {
+      "Enable": false,
+      "Tier": 1,
+      "Status": "未检查",
+      "NextRun": "2020-01-01 00:00:00"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanShaoxingTradeHouse": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanShaoxingTradeHouse",
+      "SuccessInterval": 60,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:00"
+    },
+    "shaoxing_trade_house": {
+      "Mode": "serve_and_restock",
+      "OnlyWhenReady": false,
+      "GlobalRestock": false,
+      "Status": "未运行"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanShaoxingTradeHouseUpstairs": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanShaoxingTradeHouseUpstairs",
+      "SuccessInterval": 60,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:00"
+    },
+    "shaoxing_trade_house": {
+      "Mode": "serve_and_restock",
+      "OnlyWhenReady": true,
+      "GlobalRestock": false,
+      "Status": "未运行"
     },
     "Storage": {
       "Storage": {}
@@ -15227,7 +16923,7 @@
     },
     "yangzhou_grand_canal": {
       "Enable": true,
-      "CustomRoute": "P357-P358-P325-P324-P424-P418-P421-P391-P237-P319-P228-P233-P227-P189-P190-P225-P226-P404-P406-P405-P407-P408-P410-P409-P412-P411-P414-P417-P416-P415-P419-P425-P423-P426-P420-P361-P368-P369-P374-P148-P182-P184-P107-P109-P464-P465-P462-P463-P460-P461-P458-P454-P455-P456-P452-P453-P393-P389-P387-P392-P395-P394-P399-P398-P397-P396-P440-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P338-P340-P341-P342-P343-P344-P345-P347-P346-P351-P352-P356-P317-P318-P314-P315-P312-P316-P322-P313-P311-P310-P285-P287-P282-P288-P286-P302-P301-P303-P304-P305-P306-P307-P308-P277-P274-P275-P276-P273-P270-P271-P272-P260-P262-P258-P261-P263-P264-P265-P267-P266-P293-P292-P290-P295-P300-P299-P289-P282-P283-P284-P280-P279-P278-P275-P278-P279-P278-P275-P278-P279-P281-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P293-P266-P267-P265-P264-P263-P261-P258-P262-P259-P257-P256-P255-P252-P253-P254-P251-P247-P250-P248-P249-P181-P186-P187-P188-P192-P191-P195-P232-P168-P165-P161-P164-P162-P160-P155-P160-P156-P158-P153-P157-P202-P201-P199-P205-P203-P208-P207-P211-P212-P210-P213-P216-P215-P214-P243-P239-P240-P241-P238-P240-P229-P230-P235-P193-P194-P196-P197-P194-P197-P194-P197-P198-P159-P160-P156-P154-P222-P219-P221-P220-P236-P235-P230-P235-P236-P235-P236-P234-P235-P236-P235-P230-P192-P191-P195-P232-P231-P166-P169-P170-P167-P163-P161-P165-P168-P232-P166-P169-P173-P169-P166-P232-P166-P169-P166-P169-P166-P232-P166-P169-P166-P232-P166-P232-P166-P169-P166-P232-P166-P169-P166-P232-P166-P169-P166-P169-P166-P232-P166-P232-P166-P169-P166-P232-P166-P232-P195-P191-P192-P188-P187-P178-P180-P179-P175-P183-P181-P249-P248-P250-P245-P244-P242-P238-P241-P240-P229-P230-P235-P234-P236-P220-P221-P219-P222-P154-P156-P160-P162-P151-P152-P136-P110-P113-P110-P136-P149-P150-P145-P146-P147-P141-P142-P139-P133-P132-P130-P129-P128-P125-P127-P126-P124-P121-P122-P123-P115-P116-P118-P120-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P133-P139-P140-P138-P108-P135-P106-P94-P114-P111-P119-P112-P119-P112-P119-P117-P119-P112-P119-P117-P115-P123-P117-P119-P117-P119-P117-P115-P117-P115-P117-P119-P112-P119-P117-P119-P112-P119-P112-P119-P117-P115-P117-P115-P117-P119-P117-P115-P116-P118-P120-P131-P130-P132-P133-P139-P142-P141-P147-P146-P145-P150-P149-P113-P153-P157-P202-P201-P200-P206-P204-P209-P207-P212-P210-P213-P216-P215-P214-P243-P239-P241-P239-P240-P239-P240-P239-P240-P238-P240-P239-P240-P238-P242-P244-P245-P250-P248-P249-P181-P183-P175-P179-P180-P178-P187-P188-P192-P230-P229-P240-P238-P240-P239-P240-P238-P240-P239-P240-P238-P240-P239-P240-P238-P240-P239-P240-P238-P240-P239-P243-P214-P215-P216-P213-P210-P212-P211-P207-P212-P207-P212-P207-P208-P203-P205-P199-P201-P200-P206-P204-P209-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P210-P213-P216-P217-P218-P219-P221-P220-P236-P234-P235-P193-P194-P196-P197-P194-P197-P198-P159-P160-P162-P164-P163-P167-P170-P169-P173-P172-P171-P180-P178-P187-P188-P192-P191-P195-P232-P168-P165-P161-P164-P151-P164-P151-P152-P136-P110-P136-P149-P150-P145-P146-P147-P141-P142-P140-P138-P108-P135-P134-P81-P102-P99-P101-P100-P97-P98-P90-P93-P62-P63-P57-P56-P58-P60-P61-P65-P67-P66-P78-P71-P70-P68-P74-P72-P73-P74-P68-P74-P72-P74-P72-P74-P68-P74-P72-P74-P68-P74-P68-P74-P72-P77-P76-P75-P82-P83-P85-P84-P88-P86-P103-P102-P99-P101-P100-P97-P98-P90-P93-P62-P63-P57-P56-P55-P54-P49-P51-P43-P45-P47-P48-P41-P26-P44-P32-P31-P39-P29-P25-P27-P21-P20-P19-P17-P18-P16-P15-P2-P3-P4-P6-P5-P7-P8-P9-P10-P11-P12-P13-P22-P23-P24-P25-P28-P35-P36-P37-P38-P42-P40-P33-P34-P49-P54-P55-P56-P57-P63-P62-P93-P90-P98-P97-P100-P101-P99-P102-P103-P86-P88-P84-P85-P83-P82-P75-P76-P77-P72-P73-P74-P72-P74-P72-P74-P68-P69-P70-P69-P68-P74-P72-P74-P68-P74-P68-P74-P68-P74-P72-P74-P68-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P77-P76-P75-P105-P104-P102-P103-P86-P88-P89-P87-P92-P93-P62-P63-P57-P56-P55-P54-P49-P34-P33-P40-P42-P38-P37-P36-P35-P28-P25-P24-P26-P44-P32-P31-P39-P29-P25-P24-P25-P24-P25-P27-P21-P14-P11-P14-P21-P14-P11-P12-P13-P22-P23-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P28-P35-P36-P37-P38-P31-P32-P44-P26-P41-P48-P47-P45-P43-P51-P49-P54-P55-P56-P57-P63-P62-P93-P90-P98-P97-P100-P101-P99-P102-P103-P86-P88-P84-P85-P83-P82-P75-P76-P77-P72-P73-P74-P68-P70-P69-P68-P74-P68-P74-P68-P74-P68-P74-P68-P74-P72-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P68-P74-P68-P74-P68-P74-P72-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P68-P74-P73-P72-P77-P76-P75-P105-P104-P102-P99-P101-P100-P97-P98-P90-P93-P62-P63-P57-P56-P55-P54-P49-P51-P43-P45-P47-P48-P41-P26-P24-P23-P22-P13-P12-P11-P14-P21-P27-P25-P29-P39-P31-P38-P37-P36-P35-P28-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P26-P44-P32-P31-P30-P46-P45-P43-P51-P49-P54-P55-P56-P57-P63-P62-P93-P90-P98-P97-P100-P101-P99-P102-P81-P134-P135-P108-P138-P140-P139-P142-P141-P147-P146-P145-P150-P149-P136-P152-P151-P162-P160-P155-P156-P154-P222-P219-P218-P217-P216-P215-P214-P243-P239-P241-P239-P240-P229-P230-P192-P230-P235-P234-P236-P235-P230-P235-P230-P235-P236-P235-P230-P235-P193-P194-P197-P196-P194-P197-P194-P197-P194-P197-P198-P159-P160-P159-P160-P156-P160-P159-P160-P156-P155-P160-P159-P160-P159-P160-P162-P164-P161-P165-P168-P232-P231-P166-P232-P195-P191-P192-P188-P187-P186-P181-P249-P248-P250-P247-P251-P254-P253-P252-P255-P256-P257-P259-P258-P261-P263-P264-P265-P267-P266-P293-P292-P290-P295-P300-P299-P289-P282-P287-P285-P310-P309-P312-P315-P314-P318-P317-P356-P352-P351-P346-P347-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P333-P330-P333-P329-P330-P329-P330-P333-P330-P329-P333-P332-P335-P334-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P438-P441-P443-P442-P445-P444-P447-P223-P446-P450-P449-P360-P359-P357-P358-P325-P324-P424-P418-P424-P320-P430-P427-P423-P425-P419-P415-P416-P417-P414-P411-P412-P409-P410-P408-P407-P405-P406-P400-P224-P401-P400-P224-P400-P224-P402-P403-P459-P457-P454-P455-P456-P452-P453-P393-P389-P390-P389-P387-P389-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P336-P334-P335-P332-P333-P329-P333-P329-P333-P329-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P339-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P390-P389-P390-P387-P389-P390-P387-P390-P389-P387-P390-P387-P389-P387-P389-P390-P389-P387-P392-P395-P394-P399-P398-P401-P224-P400-P406-P400-P224-P402-P403-P459-P457-P458-P454-P457-P454-P455-P456-P452-P453-P393-P389-P387-P390-P389-P390-P389-P387-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P333-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P337-P336-P337-P336-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P390-P387-P389-P393-P453-P452-P456-P455-P454-P458-P457-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P389-P387-P390-P387-P390-P387-P390-P389-P390-P389-P390-P387-P389-P387-P390-P389-P390-P389-P387-P389-P390-P389-P390-P387-P389-P387-P390-P383-P390-P387-P389-P393-P453-P452-P456-P455-P454-P457-P458-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P389-P387-P389-P390-P387-P390-P389-P390-P387-P389-P390-P389-P387-P390-P387-P390-P389-P390-P389-P387-P389-P390-P387-P390-P389-P387-P389-P387-P389-P390-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P457-P459-P403-P402-P224-P401-P400-P406-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P402-P403-P459-P457-P458-P457-P454-P455-P456-P452-P453-P393-P389-P387-P392-P395-P394-P399-P398-P401-P224-P400-P406-P404-P226-P225-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P329-P330-P331-P327-P328-P326-P323-P322-P323-P322-P316-P312-P309-P310-P311-P313-P322-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P392-P395-P394-P399-P398-P401-P224-P402-P403-P459-P457-P454-P458-P457-P454-P455-P456-P452-P453-P393-P389-P390-P389-P390-P387-P390-P387-P390-P387-P389-P387-P389-P390-P387-P390-P389-P387-P389-P390-P389-P390-P389-P387-P389-P387-P390-P387-P390-P383-P390-P387-P392-P395-P394-P399-P398-P397-P396-P440-P439-P438-P441-P443-P442-P445-P444-P447-P223-P446-P450-P448-P451-P190-P225-P226-P404-P406-P400-P401-P400-P224-P402-P403-P459-P457-P458-P454-P455-P456-P452-P453-P393-P389-P390-P387-P389-P387-P390-P387-P389-P387-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P329-P333-P330-P329-P330-P333-P329-P333-P329-P330-P331-P327-P328-P326-P323-P322-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P390-P389-P390-P389-P387-P389-P390-P389-P387-P389-P390-P387-P390-P389-P390-P387-P390-P389-P387-P389-P387-P390-P387-P389-P390-P387-P390-P387-P389-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P338-P340-P341-P342-P343-P344-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P333-P332-P335-P334-P336-P337-P336-P337-P336-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P390-P389-P387-P389-P387-P390-P387-P390-P389-P390-P387-P389-P387-P389-P390-P389-P387-P389-P390-P389-P390-P387-P390-P387-P390-P387-P390-P389-P387-P389-P387-P390-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P440-P396-P397-P398-P399-P394-P395-P392-P387-P389-P393-P453-P452-P456-P455-P454-P458-P457-P454-P457-P459-P403-P402-P224-P401-P400-P406-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P402-P403-P459-P457-P458-P461-P460-P463-P462-P465-P464-P109-P107-P184-P413-P412-P413-P184-P148-P184-P182-P148-P184-P413-P184-P413-P409-P410-P408-P407-P405-P406-P404-P226-P225-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P333-P329-P333-P330-P333-P329-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P347-P346-P351-P352-P356-P317-P318-P314-P315-P312-P316-P322-P323-P322-P313-P311-P310-P285-P287-P282-P289-P299-P300-P295-P290-P291-P281-P279-P280-P284-P283-P282-P288-P286-P302-P301-P303-P304-P305-P306-P307-P308-P277-P274-P275-P278-P279-P278-P275-P278-P279-P278-P275-P278-P279-P278-P275-P276-P273-P270-P271-P272-P260-P262-P259-P262-P258-P261-P263-P264-P265-P267-P266-P293-P292-P290-P295-P300-P299-P289-P282-P287-P285-P310-P311-P313-P322-P316-P312-P315-P314-P318-P317-P356-P352-P351-P346-P347-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P330-P333-P332-P335-P334-P336-P339-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P392-P395-P394-P399-P398-P401-P224-P402-P403-P459-P457-P458-P461-P460-P463-P462-P465-P464-P109-P107-P184-P148-P182-P184-P148-P184-P413-P409-P410-P408-P407-P405-P406-P404-P226-P225-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P338-P340-P341-P342-P343-P344-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P330-P333-P332-P335-P334-P336-P337-P336-P337-P336-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P440-P396-P397-P398-P399-P394-P395-P392-P387-P390-P389-P393-P453-P452-P456-P455-P454-P458-P457-P459-P403-P402-P224-P401-P224-P400-P406-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P402-P403-P459-P457-P458-P461-P460-P463-P462-P465-P464-P109-P107-P184-P182-P148-P184-P148-P184-P413-P409-P413-P184-P148-P374-P369-P368-P361-P420-P426-P425-P426-P423-P427-P430-P320-P424-P324-P325-P358-P357-P359-P360-P449-P450-P448-P451-P190-P225-P226-P404-P406-P400-P401-P398-P397-P396-P440-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P454-P457-P459-P403-P402-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P406-P405-P407-P408-P410-P409-P412-P413-P412-P413-P184-P182-P148-P374-P369-P368-P361-P420-P426-P425-P423-P427-P430-P320-P424-P324-P325-P358-P357-P359-P360-P449-P450-P448-P451-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P440-P396-P397-P398-P399-P394-P395-P392-P387-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P347-P346-P351-P352-P356-P317-P318-P314-P315-P312-P309-P310-P311-P313-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P326-P328-P327-P331-P330-P333-P332-P335-P334-P336-P339-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P392-P395-P394-P399-P398-P401-P400-P406-P405-P407-P408-P410-P409-P412-P413-P412-P411-P414-P417-P416-P415-P419-P425-P419-P418-P421-P391-P237-P319-P228-P233-P227-P189-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P329-P333-P329-P354-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P333-P330-P329-P330-P333-P330-P329-P330-P329-P330-P333-P330-P333-P329-P333-P329-P333-P330-P333-P329-P333-P329-P333-P330-P329-P330-P329-P330-P333-P330-P329-P333-P329-P330-P333-P332-P335-P334-P336-P339-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P381-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P438-P441-P443-P442-P445-P444-P447-P223-P446-P450-P449-P360-P359-P357",
+      "CustomRoute": "P4-P5-P7-P8-P9-P10-P11-P12-P13-P22-P23-P24-P25-P28-P35-P36-P37-P38-P42-P40-P33-P34-P49-P51-P43-P45-P47-P48-P41-P26-P44-P32-P31-P39-P29-P25-P27-P21-P20-P19-P17-P18-P6-P4",
       "LastPoint": null,
       "LastPointSource": "unknown",
       "PreviousPoint": null,
@@ -15272,6 +16968,53 @@
       "Enable": true,
       "Status": "未检查",
       "NextRun": "2020-01-01 00:00:00"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanNingboBamboo": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanNingboBamboo",
+      "SuccessInterval": 0,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:00"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanSongjiangCrabField": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanSongjiangCrabField",
+      "SuccessInterval": 0,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:00"
+    },
+    "CrabFieldProduction": {
+      "Mode": "vegetables"
+    },
+    "Storage": {
+      "Storage": {}
+    }
+  },
+  "JiangnanBaixuezhenHotSpring": {
+    "Scheduler": {
+      "Enable": false,
+      "NextRun": "2020-01-01 00:00:00",
+      "Command": "JiangnanBaixuezhenHotSpring",
+      "SuccessInterval": 0,
+      "FailureInterval": 10,
+      "ServerUpdate": "00:00"
+    },
+    "baixuezhen_hot_spring": {
+      "Recipe": "生姜",
+      "Status": "未检查",
+      "LastRun": "2020-01-01 00:00:00"
     },
     "Storage": {
       "Storage": {}

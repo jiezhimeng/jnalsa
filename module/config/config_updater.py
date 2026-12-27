@@ -9,11 +9,27 @@ from module.config.deep import deep_default, deep_get, deep_iter, deep_pop, deep
 from module.config.env import IS_ON_PHONE_CLOUD
 from module.config.server import VALID_CHANNEL_PACKAGE, VALID_PACKAGE, VALID_SERVER_LIST, to_package, to_server
 from module.config.utils import *
-from module.jiangnan.city_metadata import CITY_KEY_TO_PRODUCTION_TASK
-from module.jiangnan.chaomu_drum_state import drum_next_run
+from module.config.profile import pack_profile
+from module.jiangnan.support.auxiliary_schedule import (
+    TASK as AUXILIARY_SCAN_TASK, migrate_production_scan_history, sync_schedule,
+)
+from module.jiangnan.core.city_metadata import (
+    CITY_KEY_TO_PRODUCTION_TASK, PRODUCTION_TASK_TO_CITY_KEY,
+    SPECIALIZED_PRODUCTION_TASKS, production_task_for_facility,
+)
+from module.jiangnan.production.production_state import production_city_group, production_settings_group
+from module.jiangnan.activities.chaomu_drum_state import drum_next_run
+from module.jiangnan.activities.hot_spring_recipe import migrate_slot_recipe
+from module.jiangnan.inn.inn_schedule import (
+    COOKING_GROUP, DINERS_GROUP, GOODS_GROUP, INN_GROUP, INN_TASK, UNSCHEDULED,
+    dining_clock, goods_next_run, inn_now, pause_status, slot_key, time_text,
+)
+from module.jiangnan.residents.resident_reservation import (
+    RESERVATION_TASK, global_rules_text,
+)
 from module.config.config_manual import ManualConfig
-from module.jiangnan.task_priority import priority_defaults
-from module.jiangnan.post_station_cities import STATIONS, map_fields
+from module.jiangnan.support.task_priority import priority_defaults
+from module.jiangnan.post_station.cities import STATIONS, map_fields
 
 CONFIG_IMPORT = '''
 import datetime
@@ -73,6 +89,13 @@ class ConfigGenerator:
             for name, priority in priority_defaults(
                 tasks, ManualConfig.SCHEDULER_PRIORITY
             ).items()
+        }
+
+        from module.jiangnan.support.task_priority import default_tier
+        from module.jiangnan.core.city_metadata import CITY_KEY_TO_PRODUCTION_TASK
+        data['TaskTier'] = {
+            name: {'type': 'select', 'value': default_tier(name), 'option': [1, 2, 3, 4, 5]}
+            for name in data['TaskPriority'] if name not in CITY_KEY_TO_PRODUCTION_TASK.values()
         }
 
         # Define storage group
@@ -138,9 +161,12 @@ class ConfigGenerator:
             if 'tasks' not in path:
                 continue
             task = path[2]
-            # Add storage to all task
-            groups.append('Storage')
-            for group in groups:
+            city_key = PRODUCTION_TASK_TO_CITY_KEY.get(task)
+            for group in (*groups, 'Storage'):
+                if city_key and group.startswith('city_facility_'):
+                    facility_task = group[len('city_facility_'):]
+                    if production_task_for_facility(city_key, facility_task) != task:
+                        continue
                 if group not in self.argument:
                     print(f'`{task}.{group}` is not related to any argument group')
                     continue
@@ -190,6 +216,11 @@ class ConfigGenerator:
                 for group in data.get(p[0], {}):
                     if group.startswith(prefix):
                         deep_set(data, keys=[p[0], group, p[2], 'value'], value=v)
+                common = production_settings_group(p[0])
+                field = ('Vegetable' + p[2] if p[1] == 'ImprovedFarmVegetablePriority' else p[2])
+                key = [p[0], common, field, 'value']
+                if deep_get(data, key) is not None:
+                    deep_set(data, key, v)
                 continue
             if (
                 p[1] in ignored_priority_groups
@@ -225,6 +256,20 @@ class ConfigGenerator:
                 deep_set(data, keys=f'{task}.Scheduler.Command.value', value=task)
                 deep_set(data, keys=f'{task}.Scheduler.Command.display', value='hide')
 
+        for task in self.task['JiangnanProductionFacility']['tasks']:
+            task_data = data[task]
+            settings = task_data[production_settings_group(task)]
+            settings.pop('Apply', None)
+            if task == 'JiangnanImprovedFarmProduction':
+                source = task_data['improved_farm_yingtianfu']
+                for field, spec in settings.items():
+                    if 'Priority' in field:
+                        spec['value'] = source[field]['value']
+            for city in CITY_KEY_TO_PRODUCTION_TASK:
+                group = task_data.get(production_city_group(task, city), {})
+                for field, spec in group.items():
+                    if field == 'UseSpecialTask' or 'Priority' in field:
+                        spec['display'] = 'hide'
         return data
 
     @timer
@@ -273,9 +318,11 @@ class ConfigGenerator:
                 k = keys + [str(word)]
                 d = ".".join(k) if default else str(word)
                 v = deep_get(old, keys=k, default=d)
-                if len(keys) == 2 and keys[0] == 'TaskPriority' and keys[1] != '_info':
+                if len(keys) == 2 and keys[0] in ('TaskPriority', 'TaskTier') and keys[1] != '_info':
                     v = (deep_get(old, keys=['Task', keys[1], 'name'], default=keys[1])
                          if word == 'name' else '')
+                    if keys[0] == 'TaskTier' and str(word).isdigit():
+                        v = f'第 {word} 档' if lang == 'zh-CN' else f'Tier {word}'
                 # City-level NextRun fields share the scheduler wording.  New
                 # city groups otherwise expose raw i18n keys until every
                 # language file is translated by hand.
@@ -292,7 +339,7 @@ class ConfigGenerator:
                         default=d,
                     )
                 # 生产挡位优先级现在放在每个城市组内。复用原来的农田/
-                # 通用生产优先级翻译，避免十三座城市、四个字段在多语言
+                # 通用生产优先级翻译，避免各城的四个字段在多语言
                 # 文件中重复维护并显示原始配置键。
                 if (
                     len(keys) == 2
@@ -320,30 +367,16 @@ class ConfigGenerator:
                         keys=[source_group, keys[1], str(word)],
                         default=d,
                     )
-                if (
-                    len(keys) == 2
-                    and (
-                        str(keys[0]).startswith('improved_farm_')
-                        or keys[0] == 'ImprovedFarmBatchSettings'
-                    )
-                    and (
-                        str(keys[1]).startswith('VegetablePriority')
-                        or str(keys[1]).startswith('CottonPriority')
-                    )
-                ):
-                    vegetable = str(keys[1]).startswith('VegetablePriority')
-                    source_group = (
-                        'ImprovedFarmVegetablePriority'
-                        if vegetable else 'ImprovedFarmCottonPriority'
-                    )
-                    source_field = str(keys[1]).replace(
-                        'VegetablePriority', 'Priority'
-                    ).replace('CottonPriority', 'Priority')
+                if (len(keys) == 2 and str(keys[0]).startswith('improved_farm_')
+                        and str(keys[1]).startswith(('VegetablePriority', 'CottonPriority'))):
                     v = deep_get(
-                        old,
-                        keys=[source_group, source_field, str(word)],
-                        default=d,
+                        old, ['ImprovedFarmBatchSettings', keys[1], str(word)], d,
                     )
+                if (keys and v == d and str(keys[0]).startswith('multi_product_')):
+                    source = [
+                        keys[0].replace('multi_product_', 'production_', 1)
+                    ] + keys[1:] + [str(word)]
+                    v = deep_get(old, keys=source, default=d)
                 if (
                     len(keys) == 2
                     and keys[0] in (
@@ -541,15 +574,28 @@ class ConfigUpdater:
             dict:
         """
         new = {}
-        city_production_keys = {
-            task: city_key for city_key, task in CITY_KEY_TO_PRODUCTION_TASK.items()
-        }
-        production_tasks_by_city = {
-            city_key: task for task, city_key in city_production_keys.items()
-        }
-
+        dining_enabled = any(deep_get(old, [INN_TASK, group, 'Enable']) is True
+                             for group in (DINERS_GROUP, COOKING_GROUP))
+        production_sources = {
+            task: CITY_KEY_TO_PRODUCTION_TASK[city]
+            for task, (city, _) in SPECIALIZED_PRODUCTION_TASKS.items()
+        } if not is_template else {}
         for keys, data in deep_iter(self.args, depth=3):
             old_value = deep_get(old, keys=keys, default=None)
+            if (keys == ['JiangnanAuxiliaryCityLayout', 'CityLayout', 'Distribution']
+                    and data['value'] == f'{old_value}, 椰子岛'):
+                old_value = data['value']
+            if keys == [INN_TASK, DINERS_GROUP, 'Enable']:
+                old_value = dining_enabled
+            if (keys[0] == INN_TASK and keys[1] in (COOKING_GROUP, DINERS_GROUP) and keys[2] == 'Status'
+                    and old_value in ('未启用（框架待接入）', '未启用（预备逻辑）')):
+                old_value = '[等待食客检查]' if dining_enabled else '未启用'
+            if (old_value is None and keys[0] in production_sources
+                    and (keys[1].startswith('city_facility_')
+                         or keys[1:] == ['Scheduler', 'Enable'])):
+                old_value = deep_get(old, [production_sources[keys[0]], *keys[1:]])
+            if keys == ['JiangnanBaixuezhenHotSpring', 'baixuezhen_hot_spring', 'Recipe']:
+                old_value = migrate_slot_recipe(old_value)
             if (
                 old_value is None
                 and keys == ['JiangnanChaomuDrum', 'Scheduler', 'Enable']
@@ -560,52 +606,14 @@ class ConfigUpdater:
                 )
             if (
                 not is_template
-                and old_value is None
-                and len(keys) == 3
-                and keys[0] == 'JiangnanAuxiliaryProductionLayout'
-                and str(keys[1]).startswith('production_layout_')
-                and keys[2] == 'NextScan'
-            ):
-                city_key = str(keys[1])[len('production_layout_'):]
-                task = production_tasks_by_city.get(city_key)
-                if task:
-                    old_value = deep_get(
-                        old,
-                        keys=f'{task}.CityProductionStatus.NextLayoutScan',
-                        default=None,
-                    )
-            if (
-                not is_template
-                and keys[0] in city_production_keys
+                and keys[0] in PRODUCTION_TASK_TO_CITY_KEY
                 and str(keys[1]).startswith('city_facility_')
                 and keys[2] in ('Status', 'NextRun')
             ):
                 facility_task = str(keys[1])[len('city_facility_'):]
-                city_key = city_production_keys[keys[0]]
-                facility_enabled = deep_get(
-                    old,
-                    keys=[
-                        facility_task, 'ProductionFacilitySettings', 'Enable'
-                    ],
-                    default=False,
-                )
-                if not bool(facility_enabled):
-                    old_value = (
-                        '设施总开关关闭'
-                        if keys[2] == 'Status' else data['value']
-                    )
-                elif old_value is None:
-                    if facility_task == 'JiangnanFarmProduction':
-                        legacy_group = f'farm_{city_key}'
-                    elif facility_task == 'JiangnanImprovedFarmProduction':
-                        legacy_group = f'improved_farm_{city_key}'
-                    elif (
-                        facility_task == 'JiangnanRestaurantProduction'
-                        and city_key == 'huizhoufu'
-                    ):
-                        legacy_group = 'restaurant_huizhoufu'
-                    else:
-                        legacy_group = f'production_{city_key}'
+                city_key = PRODUCTION_TASK_TO_CITY_KEY[keys[0]]
+                if old_value is None:
+                    legacy_group = production_city_group(facility_task, city_key)
                     old_value = deep_get(
                         old,
                         keys=[facility_task, legacy_group, keys[2]],
@@ -618,11 +626,13 @@ class ConfigUpdater:
                 not is_template
                 and keys[1:] == ['CityProductionStatus', 'Status']
                 and (
-                    old_value == '未运行'
+                    old_value in ('未运行', '等待首次运行，详细状态见下方设施模块')
                     or (
                         isinstance(old_value, str)
-                        and '【农田】' in old_value
-                        and '【子衿衣阁】' in old_value
+                        and (
+                            ('【农田】' in old_value and '【子衿衣阁】' in old_value)
+                            or old_value.startswith('已更新 ') and '个设施模块' in old_value
+                        )
                     )
                 )
             ):
@@ -640,6 +650,17 @@ class ConfigUpdater:
                     keys=[keys[0], 'Scheduler', 'Enable'],
                     default=None,
                 )
+            if (not is_template and old_value is None
+                    and keys[1] == production_settings_group(keys[0])
+                    and (keys[2] == 'UseSpecialTask' or 'Priority' in keys[2])):
+                task, _, field = keys
+                legacy_values = {
+                    value for city in CITY_KEY_TO_PRODUCTION_TASK
+                    for value in (deep_get(old, [task, production_city_group(task, city), field]),)
+                    if isinstance(value, (bool, str))
+                }
+                if len(legacy_values) == 1:
+                    old_value = legacy_values.pop()
             # Auxiliary information used to live on one page and allocation
             # had one global goods table.  It is now split into three pages;
             # every departure city owns an independent allocation table.
@@ -716,6 +737,13 @@ class ConfigUpdater:
                         keys=[keys[0], 'production_huizhoufu', keys[2]],
                         default=None,
                     )
+                elif keys[1].startswith('multi_product_'):
+                    source = keys[1].replace('multi_product_', 'production_', 1)
+                    old_value = deep_get(old, [keys[0], source, keys[2]], None)
+                elif keys[1:] == ['ProductionResidentBatchSettings', 'UseSpecialTask']:
+                    old_value = deep_get(
+                        old, [keys[0], 'ProductionBatchSettings', 'UseSpecialTask'], None,
+                    )
             # 从“任务共用挡位顺序”迁移为“每座城市独立挡位顺序”。首次
             # 升级时将旧顺序复制到每个城市，之后各城市即可独立修改。
             if (
@@ -723,10 +751,7 @@ class ConfigUpdater:
                 and old_value is None
                 and len(keys) == 3
                 and str(keys[2]).startswith('Priority')
-                and (
-                    keys[1].startswith('farm_')
-                    or keys[1].startswith('production_')
-                )
+                and keys[1].startswith(('farm_', 'production_'))
             ):
                 if keys[1].startswith('farm_'):
                     legacy_group = 'FarmProduction'
@@ -779,10 +804,10 @@ class ConfigUpdater:
             preserve_production_city_state = (
                 len(keys) == 3
                 and keys[0].startswith('Jiangnan')
-                and (
-                    keys[1].startswith('farm_')
-                    or keys[1].startswith('production_')
-                )
+                and keys[1].startswith((
+                    'farm_', 'production_', 'improved_farm_', 'multi_product_',
+                    'restaurant_', 'city_facility_',
+                ))
                 and keys[2] in ('Enable', 'Status', 'NextRun')
                 and old_value is not None
                 and not is_template
@@ -801,17 +826,17 @@ class ConfigUpdater:
                 and keys[2] in ('LastRun', 'LastMap', 'CurrentMap')
                 and old_value is not None and not is_template
             )
-            reservation_names = (
+            resident_settings = (
                 len(keys) == 3
-                and keys[0] == 'JiangnanSpecialResidentReservation'
-                and keys[1].startswith('reserved_') and keys[2] == 'Names'
+                and keys[0] == RESERVATION_TASK
+                and keys[1].startswith('reserved_') and keys[2] == 'Rules'
             )
             drum_city_state = (
                 len(keys) == 3
                 and keys[0] == 'JiangnanChaomuDrum'
                 and keys[1].startswith('chaomu_drum_')
             )
-            if is_template or value is None or (value == '' and not reservation_names) \
+            if is_template or value is None or (value == '' and not resident_settings) \
                     or typ in ['lock', 'state'] \
                     or (
                         (display == 'hide' and typ != 'stored')
@@ -822,24 +847,46 @@ class ConfigUpdater:
                         and not (drum_city_state and keys[2] == 'Pending')
                     ):
                 value = data['value']
-            # An explicitly cleared list must stay empty. Names are text even
-            # when they look numeric.
+            if keys == ['JiangnanTaskTiers', 'ProductionBands', 'Limits'] and not is_template:
+                from module.jiangnan.support.task_tiers import configured_limits
+                limits = configured_limits(deep_get(old, keys=keys[:2], default={}))
+                value = ','.join(map(str, limits))
+            if keys[:2] == ['JiangnanTaskTiers', 'TaskTier']:
+                if keys[2].endswith('PostStation') and 'TierPolicy' in old.get(keys[0], {}) and old_value == 1:
+                    value = 2
             if drum_city_state and keys[2] == 'CountDate':
                 value = (value.date().isoformat() if isinstance(value, datetime)
                          else str(value or ''))
+            elif keys[:2] == [INN_TASK, GOODS_GROUP] and keys[2] in ('LastSlot', 'AttemptedSlot', 'RetrySlot'):
+                value = slot_key(value) or None
+            elif resident_settings:
+                value = '' if is_template else global_rules_text(old)
             else:
-                value = str(value or '') if reservation_names else parse_value(value, data=data)
+                value = parse_value(value, data=data)
             deep_set(new, keys=keys, value=value)
 
         if not is_template:
             new = self.config_redirect(old, new)
         new = self._override(new)
+        if not is_template and 'Restart' in new and 'RestartSettings' in new['Restart']:
+            from module.jiangnan.support.restart_schedule import next_restart
+
+            restart = new['Restart']
+            settings = restart['RestartSettings']
+            scheduler = restart['Scheduler']
+            scheduler['ServerUpdate'] = settings['DailyTime']
+            if not deep_get(old, 'Restart.RestartSettings.Interval'):
+                # Migrate the legacy daily clock without postponing recovery calls.
+                due = scheduler['NextRun']
+                target = next_restart(settings)
+                if isinstance(due, datetime) and due > target:
+                    scheduler['NextRun'] = target
 
         for station_task, spec in STATIONS.items():
             station = new.get(station_task, {})
             if not station:
                 continue
-            from module.jiangnan.post_station_rules import interval_label, interval_minutes
+            from module.jiangnan.post_station.rules import interval_label, interval_minutes
 
             group = spec['group']
             settings = station[group]
@@ -862,7 +909,7 @@ class ConfigUpdater:
         # retaining values for real resources and migrating the old typo
         # ``芸麻`` to ``苎麻``.
         try:
-            from module.jiangnan.resource import (
+            from module.jiangnan.core.resource import (
                 WAREHOUSE_OCR_ALIASES,
                 WAREHOUSE_RESOURCES,
                 WAREHOUSE_SPECIAL_RESOURCES,
@@ -918,10 +965,14 @@ class ConfigUpdater:
                 # Merchant hall clocks only describe availability. An idle
                 # hall may have DEFAULT_TIME while waiting for stock; copying
                 # that clock to the task would starve every other task.
-                or task in ('JiangnanSignin', 'JiangnanHuizhouMerchantSale')
+                or task in ('JiangnanSignin', 'JiangnanHuizhouMerchantSale', AUXILIARY_SCAN_TASK)
                 or not isinstance(task_data, dict)
                 or 'Scheduler' not in task_data
             ):
+                continue
+            if task == INN_TASK:
+                for key, value in self._inn_schedule_updates(task_data):
+                    deep_set(new, key, value)
                 continue
             city_times = []
             for group, group_data in task_data.items():
@@ -930,6 +981,10 @@ class ConfigUpdater:
                 next_run = group_data.get('NextRun')
                 if not isinstance(next_run, datetime):
                     continue
+                if task in PRODUCTION_TASK_TO_CITY_KEY and group.startswith('city_facility_'):
+                    facility_task = group[len('city_facility_'):]
+                    if not deep_get(new, f'{facility_task}.ProductionFacilitySettings.Enable', True):
+                        continue
                 enabled = group_data.get('Enable')
                 if enabled is None:
                     enabled = group_data.get('Scan')
@@ -946,12 +1001,21 @@ class ConfigUpdater:
                     group_data['NextRun'] = next_run
                 city_times.append(next_run.replace(microsecond=0))
             if city_times:
+                earliest = min(city_times)
+                if task in CITY_KEY_TO_PRODUCTION_TASK.values():
+                    # Lower tiers may intentionally remain due after a partial run.
+                    last = task_data.get('CityProductionStatus', {}).get('LastRun')
+                    if isinstance(last, datetime) and last <= datetime.now():
+                        earliest = max(earliest, last.replace(microsecond=0))
                 deep_set(
                     new,
                     keys=f'{task}.Scheduler.NextRun',
-                    value=min(city_times),
+                    value=earliest,
                 )
 
+        if not is_template:
+            migrate_production_scan_history(new, old)
+        sync_schedule(new)
         return new
 
     def config_redirect(self, old, new):
@@ -1011,6 +1075,64 @@ class ConfigUpdater:
 
         return data
 
+    @staticmethod
+    def _production_settings_change(config, task, reset_clock):
+        from module.jiangnan.production.city_production import JiangnanCityProduction
+        from module.jiangnan.recognition.resource_layout import (
+            ResourceLayoutManager, page_config, production_layout_page,
+        )
+
+        facility = next((name for name, key, _ in JiangnanCityProduction._facility_definitions()
+                         if key == task), None)
+        if not facility:
+            return
+        now = datetime.now().replace(microsecond=0)
+        for city_key in CITY_KEY_TO_PRODUCTION_TASK:
+            city_task = production_task_for_facility(city_key, task)
+            base = f'{city_task}.city_facility_{task}'
+            scheduler = f'{city_task}.Scheduler'
+            if not deep_get(config, f'{scheduler}.Enable', False):
+                continue
+            page = production_layout_page(city_key)
+            layout_key, _ = page_config(page)
+            layout = ResourceLayoutManager.parse_layout(page, deep_get(config, layout_key, ''))
+            enabled = deep_get(config, f'{base}.Enable', False)
+            if enabled or any(JiangnanCityProduction._facility_from_label(label) == facility
+                              for label in layout):
+                if reset_clock:
+                    # 保留库存暂停记录，城市任务会按最新设置复查。
+                    yield f'{base}.Enable', True
+                    yield f'{base}.NextRun', now
+                yield f'{scheduler}.NextRun', now
+
+    @staticmethod
+    def _inn_schedule_updates(task, recheck=False):
+        now = inn_now()
+        settings = task.get(INN_GROUP, {})
+        diners = task.get(DINERS_GROUP, {})
+        goods = task.get(GOODS_GROUP, {})
+        batch_at, resume = dining_clock(
+            now, settings.get('Strategy'), settings.get('LastFoodGodCompleted'),
+            now if recheck else diners.get('NextRun'), settings.get('FoodGodResumeAt'))
+        yield f'{INN_TASK}.{INN_GROUP}.FoodGodResumeAt', time_text(resume)
+        times = []
+        if diners.get('Enable', False):
+            if batch_at == UNSCHEDULED:
+                batch_at = now
+            yield f'{INN_TASK}.{DINERS_GROUP}.NextRun', batch_at
+            if resume or recheck or str(settings.get('Status', '')).startswith('[食神策略暂停至'):
+                status = pause_status(resume) if resume else '[等待食客检查]'
+                for group in (INN_GROUP, DINERS_GROUP, COOKING_GROUP):
+                    yield f'{INN_TASK}.{group}.Status', status
+            times.append(batch_at)
+        if goods.get('Enable', False):
+            goods_at = goods_next_run(now, goods.get('LastSlot', ''), goods.get('AttemptedSlot', ''),
+                                     goods.get('RetrySlot', ''), goods.get('NextRun'))
+            yield f'{INN_TASK}.{GOODS_GROUP}.NextRun', goods_at
+            times.append(goods_at)
+        if times:
+            yield f'{INN_TASK}.Scheduler.NextRun', min(times)
+
     def save_callback(
         self, key: str, value: t.Any, config: dict = None
     ) -> t.Iterable[t.Tuple[str, t.Any]]:
@@ -1023,14 +1145,72 @@ class ConfigUpdater:
             str: Key path to set config json, such as "Main.Emotion.Fleet1Record"
             any: Value to set, such as "2020-01-01 00:00:00"
         """
+        if config and key in ('Restart.RestartSettings.Interval', 'Restart.RestartSettings.DailyTime'):
+            from module.jiangnan.support.restart_schedule import next_restart
+
+            settings = config['Restart']['RestartSettings']
+            if key.endswith('.DailyTime'):
+                yield 'Restart.Scheduler.ServerUpdate', settings['DailyTime']
+            due = config['Restart']['Scheduler']['NextRun']
+            if isinstance(due, str):
+                due = datetime.fromisoformat(due)
+            if due > datetime.now() or due == datetime(2020, 1, 1):
+                yield 'Restart.Scheduler.NextRun', next_restart(settings)
         if "Emotion" in key and "Value" in key:
             key = key.split(".")
             key[-1] = key[-1].replace("Value", "Record")
             yield ".".join(key), datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         parts = key.split('.')
+        if isinstance(config, dict) and len(parts) == 3 and parts[0] == INN_TASK:
+            group, field = parts[1:]
+            changes_strategy = group == INN_GROUP and field == 'Strategy'
+            changes_feature = group in (DINERS_GROUP, GOODS_GROUP) and field == 'Enable'
+            if changes_strategy or changes_feature:
+                recheck = changes_strategy or (value is True and group == DINERS_GROUP)
+                yield from self._inn_schedule_updates(config.get(INN_TASK, {}), recheck=recheck)
+                if changes_feature and group == DINERS_GROUP and value is False:
+                    for dining_group in (DINERS_GROUP, COOKING_GROUP):
+                        yield f'{INN_TASK}.{dining_group}.Status', '未启用'
+        if (
+            isinstance(config, dict) and len(parts) == 3 and value is True
+            and parts[:2] == ['JiangnanYingtianTimeHonoredShops', 'yingtian_shop_products']
+        ):
+            from module.jiangnan.activities.yingtian_time_honored_shops import PRODUCT_FIELDS, SHOPS
+
+            task = parts[0]
+            resource = next((name for name, field in PRODUCT_FIELDS.items() if field == parts[2]), None)
+            if resource:
+                now = datetime.now().replace(microsecond=0)
+                clocks = []
+                changed = False
+                for shop in SHOPS:
+                    group = f'{task}.yingtian_shop_{shop}'
+                    if not deep_get(config, f'{group}.Enable', True):
+                        continue
+                    status = str(deep_get(config, f'{group}.Status', ''))
+                    if f'未勾选{resource}' in status.split('，'):
+                        clocks.append(now)
+                        yield f'{group}.NextRun', now
+                        changed = True
+                    else:
+                        next_run = deep_get(config, f'{group}.NextRun')
+                        if isinstance(next_run, datetime):
+                            clocks.append(next_run)
+                if changed:
+                    yield f'{task}.Scheduler.NextRun', min(clocks)
+        if isinstance(config, dict) and len(parts) == 3:
+            task, group, field = parts
+            if group == 'ProductionFacilitySettings' and field == 'Enable':
+                yield from self._production_settings_change(config, task, reset_clock=bool(value))
+            elif (
+                (group == production_settings_group(task) and (field == 'UseSpecialTask' or 'Priority' in field))
+                or (group == 'FactoryMaterialSettings' and field == 'ContinueMaterials')
+                or (group.endswith('_products') and field in ('Product1', 'Product2', 'Product3', 'Product4'))
+            ) and deep_get(config, f'{task}.ProductionFacilitySettings.Enable', True):
+                yield from self._production_settings_change(config, task, reset_clock=True)
         if (len(parts) == 3 and parts[0] in STATIONS
                 and parts[1] == STATIONS[parts[0]]['group'] and parts[2] == 'IntervalRations'):
-            from module.jiangnan.post_station_rules import interval_label, interval_minutes
+            from module.jiangnan.post_station.rules import interval_label, interval_minutes
 
             task, group, _ = parts
             yield f'{task}.{group}.Interval', interval_label(value)
@@ -1047,34 +1227,10 @@ class ConfigUpdater:
                 ).replace(microsecond=0)
         if (
             len(parts) == 3
-            and parts[0] == 'JiangnanAuxiliaryProductionLayout'
-            and parts[1].startswith('production_layout_')
-            and parts[2] == 'NextScan'
-        ):
-            city_key = parts[1][len('production_layout_'):]
-            task = CITY_KEY_TO_PRODUCTION_TASK.get(city_key)
-            if task and isinstance(config, dict):
-                try:
-                    requested = (value if isinstance(value, datetime)
-                                 else datetime.fromisoformat(str(value)))
-                except (TypeError, ValueError):
-                    requested = None
-                if requested is not None:
-                    current = deep_get(
-                        config, keys=f'{task}.Scheduler.NextRun',
-                    )
-                    try:
-                        current = (current if isinstance(current, datetime)
-                                   else datetime.fromisoformat(str(current)))
-                    except (TypeError, ValueError):
-                        current = None
-                    if current is None or requested < current:
-                        yield f'{task}.Scheduler.NextRun', requested
-        if (
-            len(parts) == 3
             and parts[1] in (
                 'FarmBatchSettings', 'ProductionBatchSettings',
                 'ImprovedFarmBatchSettings',
+                'ProductionResidentBatchSettings',
             )
             and parts[2] == 'Apply'
             and (value is True or str(value).lower() == 'true')
@@ -1098,6 +1254,9 @@ class ConfigUpdater:
                     'CottonPriority1', 'CottonPriority2',
                     'CottonPriority3', 'CottonPriority4',
                 )
+            elif batch_group == 'ProductionResidentBatchSettings':
+                city_prefixes = ('production_', 'multi_product_')
+                fields = ('UseSpecialTask',)
             else:
                 city_prefixes = ('production_', 'restaurant_')
                 fields = (
@@ -1141,6 +1300,12 @@ class ConfigUpdater:
         return new
 
     @staticmethod
+    def file_lock(config_name):
+        from filelock import FileLock
+
+        return FileLock(f'{filepath_config(config_name)}.lock', timeout=10)
+
+    @staticmethod
     def write_file(config_name, data, mod_name='alas'):
         """
         Write config file.
@@ -1150,6 +1315,10 @@ class ConfigUpdater:
             data (dict):
             mod_name (str):
         """
+        if mod_name == 'alas':
+            sync_schedule(data)
+            if config_name != "template":
+                data = pack_profile(data)
         write_file(filepath_config(config_name, mod_name), data)
 
     @timer

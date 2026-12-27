@@ -186,10 +186,12 @@ class RichLog:
     #     self._callback_thread = None
     #     self.console.width = int(_width)
 
-    def put_log(self, pm: ProcessManager) -> Generator:
+    def put_log(self, pm: ProcessManager, subscribed=None) -> Generator:
         yield
         try:
             while True:
+                while subscribed is not None and not subscribed():
+                    yield
                 last_idx = len(pm.renderables)
                 html = "".join(map(self.render, pm.renderables[:]))
                 self.reset()
@@ -197,6 +199,8 @@ class RichLog:
                 counter = last_idx
                 while counter < pm.renderables_max_length * 2:
                     yield
+                    if subscribed is not None and not subscribed():
+                        break
                     idx = len(pm.renderables)
                     if idx < last_idx:
                         last_idx -= pm.renderables_reduce_length
@@ -456,7 +460,10 @@ def put_arg_button(kwargs: T_Output_Kwargs) -> Output:
 
     def run_action():
         alasgui: "AlasGUI" = local.gui
-        if alasgui.alas.alive:
+        if action.startswith('JiangnanAuxiliaryScan:'):
+            alasgui.start_auxiliary_scan(action.split(':', 1)[1])
+            return
+        if alasgui.alas.active:
             toast(
                 "请先停止当前调度器，再执行识别更新信息",
                 duration=3,

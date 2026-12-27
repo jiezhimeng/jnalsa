@@ -6,7 +6,7 @@ from PIL import Image
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MAP_DIR = ROOT / 'assets' / 'jiangnan' / 'grand_canal' / 'map'
+MAP_DIR = ROOT / 'assets' / 'jiangnan' / 'logistics' / 'grand_canal' / 'map'
 SOURCE = MAP_DIR / 'overview_stitched.png'
 TILE_SIZE = 2048
 

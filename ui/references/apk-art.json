@@ -1,0 +1,434 @@
+{
+  "art/印刷厂.webp": {
+    "path": "Icons/prefcy_printinghouseVIP.PNG",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 18269760,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/6/68/c4ws0ny36wuhxtycx71n4rprovyj8p1.png"
+  },
+  "art/瓷窑.webp": {
+    "path": "Icons/PrePorcelainFactoryVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 19975376,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/9/9f/pqd62maoq7rx3fy9jqo1vyfuswl4pfe.png"
+  },
+  "art/漕运码头.webp": {
+    "path": "Icons/preYangZhouPier3.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 2238688,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/5/5b/goum9jp5uhzqsn3yl2hw3woa5pqotzr.png"
+  },
+  "art/烧炭厂.webp": {
+    "path": "Icons/PreCharcoalFactoryVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 19190640,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/1/14/8toeb6ucg6vz22f1hs56iof5dr6b0sc.png"
+  },
+  "art/绣坊.webp": {
+    "path": "Icons/PreEmbroideryFactoryVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 7822832,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/c/c6/si6pzn919iejmb56iajnwuldogedkcy.png"
+  },
+  "art/炼丹炉.webp": {
+    "path": "Icons/PreDanMedicineMakerVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 21199376,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/9/93/o2sx7rudk5pxo3co4dpf29isaqrkf7h.png"
+  },
+  "art/灯笼店.webp": {
+    "path": "Icons/PreEmbroideryShopVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 2306720,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/c/c0/5bv9sgnxghq5smdix4alcpnk4j2cvs4.png"
+  },
+  "art/鱼塘.webp": {
+    "path": "Icons/Prefishland1_vip.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 7194624,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/6/6b/4pitptv63r3ldoijstyukigh6t0xy29.png"
+  },
+  "art/书局.webp": {
+    "path": "Icons/PreBookShop.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 15005312,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/1/18/2dyjnn9t8xw2m4lxq6cwga5l81rcvi4.png"
+  },
+  "art/同乡会馆.webp": {
+    "path": "Icons/PreTownshipHall.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 16260448,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/b/bf/omgrgi38octvs40l98pr0h6hshuz406.png"
+  },
+  "art/织布坊.webp": {
+    "path": "Icons/PreWeaving_vip.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 2756288,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/e/ea/kln9merdrg71nd0lwgs806vmy0h6b9f.png"
+  },
+  "art/朝暮鼓.webp": {
+    "path": "Icons/PreZhaoMuGu.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 9916016,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/c/c2/bhnnnautq21saj6jqavpcwsugbnp3vn.png"
+  },
+  "art/养鸭场.webp": {
+    "path": "Icons/PreDuckFarmVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 10237248,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/f/f3/6dm0dyhg05ti08cgty8jr42k4vl008k.png"
+  },
+  "art/团扇作坊.webp": {
+    "path": "Icons/PreTuanshanMakerPaid.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 15856960,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/5/58/4okt0ls1l9fnaaovol1b0dg5fzy9zp8.png"
+  },
+  "art/餐馆.webp": {
+    "path": "Icons/PreKitchen_vip.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 21865104,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/3/39/oz36smoqh8q38d8kxzw2n1s883hgz3z.png"
+  },
+  "art/竹.webp": {
+    "path": "Icons/PreTree3.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 18818592,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/9/94/gkfs46sowwqhbzp91zahbvpw6q305km.png"
+  },
+  "art/裁缝铺.webp": {
+    "path": "Icons/PreTailor_vip.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 3476304,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/1/1b/cfz0te9j9s18f0o33q9md602oyev91u.png"
+  },
+  "art/丝织坊.webp": {
+    "path": "Icons/PreSilkWorkVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 15033824,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/4/42/llxrde46shwe9zm0aetu96wsxhnj2hk.png"
+  },
+  "art/兵器工坊.webp": {
+    "path": "Icons/prebqsc1.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 5094448,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/3/3d/5ymkvhg9861asioyeabxgi02v4bpyzq.png"
+  },
+  "art/祈福梅花树.webp": {
+    "path": "Icons/preSnowBlessingPlum3.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 22260336,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/f/fd/2m86di3sc3snbf53hyije5ozd07kezq.png"
+  },
+  "art/养蚕场.webp": {
+    "path": "Icons/PreSilkwormFarmVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 9455568,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/3/3a/4093y0jj8ix94easy2yd3jn4334nh35.png"
+  },
+  "art/特产铺.webp": {
+    "path": "Icons/Pretechanpu.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 14021824,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/f/ff/kweck9699otpaoy1ridrmvsy56gpj4b.png"
+  },
+  "art/海月池塘.webp": {
+    "path": "Icons/PrehaiyuekeFarmVip1.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 23801456,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/a/a6/01rpmh7x9udoeaj9goshtfk00ucq47t.png"
+  },
+  "art/澄心纸阁.webp": {
+    "path": "Icons/PrePaperStoreNew.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 20654832,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/1/11/6n7gtoeyxtul3xbjhhp2glsz06k3j3r.png"
+  },
+  "art/制伞坊.webp": {
+    "path": "Icons/PreUmbrellaFactoryVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 18368,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/9/97/majpadw7brpqyqm9nd16izo65p2fgzw.png"
+  },
+  "art/越州商行.webp": {
+    "path": "Icons/preCommercialHub.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 15425088,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/b/bb/jvhieix4go8l0ocb69yywijg2b6e600.png"
+  },
+  "art/锦绣饰坊.webp": {
+    "path": "Icons/PreJewelryFactory.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 7176864,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/7/78/7rm4bc8oriwn30h0dy3lqc4gtkt9hs9.png"
+  },
+  "art/知府宅邸.webp": {
+    "path": "Icons/prezfzd.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 8219184,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/c/cb/tk4aj1zjg90fmiofcmcijsyv2webf18.png"
+  },
+  "art/锯木厂.webp": {
+    "path": "Icons/PreSawmill_vip.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 2741248,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/2/20/872nyg3jhvlqdilclfehwnmtbnx1c3y.png"
+  },
+  "art/点墨行.webp": {
+    "path": "Icons/PreInkStoreOld.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 11059392,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/f/fb/0jmx57esz6fqlro01zcznaqqklevw5t.png"
+  },
+  "art/画室.webp": {
+    "path": "Icons/PrePainting_vip.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 20126240,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/3/3e/sv9va4pd2v5isbo7j0spzfcq3ngd9i9.png"
+  },
+  "art/制鞋坊.webp": {
+    "path": "Icons/PreShoesFactoryVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 19581920,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/3/36/tkbbw1jvfm4ipzdv0zqm19nlahybk3l.png"
+  },
+  "art/菱角池塘.webp": {
+    "path": "Icons/PrWaterChestnutFarmVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 1842800,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/a/a3/ec8x5wh1jsbnmobzx9s123j5z0e40bq.png"
+  },
+  "art/黏土矿.webp": {
+    "path": "Icons/PreClayMineVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 23629440,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/d/d3/fdhk5t3vufqpsogy66vcb8kh1zat78g.png"
+  },
+  "art/越瓷窑.webp": {
+    "path": "Icons/PreYuePorcelainKiln.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 7548704,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/3/38/kwbocmxov9mwlxen897l7wm2e5zewax.png"
+  },
+  "art/桐油种植园.webp": {
+    "path": "Icons/PreTungTreeVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 11021216,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/3/3a/bzf4c94ug2i8xlotzyza57bxl1ie33r.png"
+  },
+  "art/温泉.webp": {
+    "path": "Icons/PreSpa.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 15906320,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/9/9f/6ttcrk7r16nr8bdb9ufp19pzv33btag.png"
+  },
+  "art/明瓦制坊.webp": {
+    "path": "Icons/PremingwaFactoryVip1.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 789872,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/2/21/c4hx5t8gg8q9ncx5yj8f18rhr2b1xs9.png"
+  },
+  "art/云锦织坊.webp": {
+    "path": "Icons/PreYunJinFactory.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 4059008,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/2/21/1fbrdqu6kjzca4tcmarna6bjos89akt.png"
+  },
+  "art/税课司.webp": {
+    "path": "Icons/PreTax.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 5885936,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/a/a6/s8v6wii72k8d0q5ukeik3e4ybt36jvx.png"
+  },
+  "art/羊圈.webp": {
+    "path": "Icons/PreSheepPen2.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 14428320,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/7/70/92100743z39ftd6k8mmn5ds89i17si6.png"
+  },
+  "art/冶铁工坊.webp": {
+    "path": "Icons/pre_tbsc2j.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 3501264,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/8/8b/2k4ue4y0onjipmay3hf15nzafmx2d5m.png"
+  },
+  "art/造纸厂.webp": {
+    "path": "Icons/PrePaperMill_vip.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 12647984,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/4/44/9n23g5pa8112ocnmxy43uxn2d2jorsy.png"
+  },
+  "art/文化商栈.webp": {
+    "path": "Icons/itemwhsz.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 5706608,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/6/62/nsaz723dd15vwf5v4dhgw94xhxiqq82.png"
+  },
+  "art/标布作坊.webp": {
+    "path": "Icons/PreLabelVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 19784720,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/f/f5/0i988vakpiapo8kljgj6kwlsrefdjf9.png"
+  },
+  "art/金陵客栈.webp": {
+    "path": "Icons/Prehotel1.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 11314144,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/3/37/b0i1f6tis0ayad32kwnlund8byou5kl.png"
+  },
+  "art/螺钿漆坊.webp": {
+    "path": "Icons/PreMOPFactoryVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 12582752,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/8/84/dqwrbok2v9ezuwrm21ql486chmsw7v9.png"
+  },
+  "art/雅笔斋.webp": {
+    "path": "Icons/PreBrushStoreOld.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 12958560,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/f/fb/hcfl8spnsffxzlv0y0v0hsl2pj5fs8j.png"
+  },
+  "art/鱼干坊.webp": {
+    "path": "Icons/PreyanyufangVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 16166400,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/7/77/my2m7731gwhs3ugekxhc76ow5vnk4mg.png"
+  },
+  "art/漆器作坊.webp": {
+    "path": "Icons/PreLacquerwareFactoryVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 12107440,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/9/95/ln1dh1n35p9i63r2kaz8p7jar6vx5mz.png"
+  },
+  "art/建材商栈.webp": {
+    "path": "Icons/itemjcsz.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 2508528,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/2/23/acum1km8zn0r41qnhwgdjgdpz4g6spf.png"
+  },
+  "art/油纸厂.webp": {
+    "path": "Icons/PreOilPaperFactoryVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 19721824,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/a/a2/l4hxf2uzqywr2d26n079i9greixfg4t.png"
+  },
+  "art/漕运商会.webp": {
+    "path": "Icons/precysh.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 21991360,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/1/15/ckpj0xbntv6swaohuweyealvgd9kkn8.png"
+  },
+  "art/草药田.webp": {
+    "path": "Icons/PreHerbalFarmVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 24237024,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/6/68/gl7l0gtha285z84q79p0zuboinfqhfh.png"
+  },
+  "art/家具铺.webp": {
+    "path": "Icons/PreFurniture_vip.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 7553776,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/3/30/l65mb2kw7r32gi0giff0yjg5tfvvx1v.png"
+  },
+  "art/乌毡帽厂.webp": {
+    "path": "Icons/PreBlackFeltHatFactory2.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 11376304,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/e/ea/guop4kd2xali3me2rh89cd5h3p2y1qr.png"
+  },
+  "art/珍馐食肆.webp": {
+    "path": "Icons/PreFoodFactory.PNG",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 462960,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/9/9c/n5qtkbqt9v9ylc7k6jumizyjv9wg0pq.png"
+  },
+  "art/林场.webp": {
+    "path": "Icons/PreForestFarm_vip.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 11602448,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/e/e7/8wwqz94715y5cnxhwzc9jcbuiskq3j5.png"
+  },
+  "art/折扇作坊.webp": {
+    "path": "Icons/PreZheshanMakerPaid.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 5447168,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/5/5b/1nkmfxsruhjxbb8gz2nv52snf0ie1x6.png"
+  },
+  "art/琳琅商铺.webp": {
+    "path": "Icons/PreShaoxingGrocery.PNG",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 25047568,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/8/83/hdo4bji3sn8bes8ag015gzoz42eozzd.png"
+  },
+  "art/蟹塘.webp": {
+    "path": "Icons/PreCrabPond.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 15220752,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/b/b7/1qcdqe7weijltr2az4i54maj04z4of1.png"
+  },
+  "art/棉花田.webp": {
+    "path": "Icons/PreCottonField_vip.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 128640,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/b/be/8dp2nz3a3923n6ey2t2kck06jios84x.png"
+  },
+  "art/农田.webp": {
+    "path": "Icons/PreFarm1_vip.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 20785648,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/8/80/jihek5nohu2xz042z8et24pdo8jxo5d.png"
+  },
+  "art/绫罗鞋行.webp": {
+    "path": "Icons/PreGarmentFactory.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 24284400,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/6/6d/syh048kh0l0gw4hogmpfar75pzpden4.png"
+  },
+  "art/玉器工坊.webp": {
+    "path": "Icons/pre_yqsc2yxb.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 19576640,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/b/bf/6j7dzpuai4njk2bqdsqij1qigr3hh6e.png"
+  },
+  "art/养猪场.webp": {
+    "path": "Icons/PrePigFarmVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 18131248,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/d/d1/3go5mijdeprfnxk255abidl7iwbzx2w.png"
+  },
+  "art/酒曲田.webp": {
+    "path": "Icons/PreJiuqu2.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 19164848,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/2/29/gz95dt0a39xldfexglhagyagxzspq2l.png"
+  },
+  "art/花簪制坊.webp": {
+    "path": "Icons/PreHairpinFactory2.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 17286720,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/3/32/1qom7li1vp7u4aii0mvx7v6eigjjti2.png"
+  },
+  "art/商栈.webp": {
+    "path": "Icons/PreShangzhan.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 10227488,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/2/21/eq6cc2n5ksxs50irp0scrfq3qzve4hp.png"
+  },
+  "art/煮盐场.webp": {
+    "path": "Icons/PreSaltFactoryVIP.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 33952,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/2/22/s1qkt3tbbalh491vn8ubw1feb88s0w8.png"
+  },
+  "art/枕砚堂.webp": {
+    "path": "Icons/PreInkstoneStoreOld.png",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 21224528,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/f/f7/j7kdlxrsvrjhcpg1sj4vcrnswxknesf.png"
+  },
+  "art/香粉厂.webp": {
+    "path": "Icons/prefcy_xiangfenghouseVIP.PNG",
+    "bundle": "1a6363ae54ab439e78cec46126838aa1.b",
+    "offset": 12287024,
+    "previous": "https://patchwiki.biligame.com/images/jiangnan/6/6d/90w384mr05h6nk9xvm1t3h5vx2ltuh0.png"
+  }
+}

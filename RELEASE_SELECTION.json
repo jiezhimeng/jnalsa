@@ -16,17 +16,25 @@
     "root debug screenshots",
     "module/jiangnan.zip",
     "unused Gooey resources",
-    "old English/Japanese upstream README files"
+    "old English/Japanese upstream README files",
+    "output",
+    "personal UI runtime snapshots",
+    "resident previews",
+    "bag history and local databases"
   ],
-  "excluded_unused_images": [
-    "assets/jiangnan/building/forest_foundation_target.png",
-    "assets/jiangnan/building/sawmill_foundation_target.png",
-    "assets/jiangnan/farm/map.png",
-    "assets/jiangnan/grand_canal/own_ship_label.png",
-    "assets/jiangnan/huizhou_merchant/sale_right.png"
-  ],
-  "included_map_original": "assets/jiangnan/grand_canal/map/overview_stitched.png",
+  "excluded_unused_images": [],
+  "included_map_original": "assets/jiangnan/logistics/grand_canal/map/overview_stitched.png",
   "lfs_required": true,
-  "copied_runtime_files": 661,
-  "copied_runtime_bytes": 253156537
+  "included_map_overrides": [
+    "assets/jiangnan/activities/shaoxing_trade_house/map/layout.local.json",
+    "assets/jiangnan/activities/shaoxing_trade_house/map/layout.upstairs.local.json",
+    "assets/jiangnan/activities/shaoxing_trade_house/map/route.local.json",
+    "ui/references/姑苏繁华图-优化布局.json",
+    "ui/references/姑苏繁华图-更新前布局.json",
+    "ui/references/清明上河图-建筑布局.json",
+    "ui/references/用户布局-最新原稿.json",
+    "ui/references/用户布局-重建备份.json",
+    "assets/jiangnan/logistics/grand_canal/map/route.current.txt",
+    "assets/jiangnan/logistics/grand_canal/map/route.original.txt"
+  ]
 }

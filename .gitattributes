@@ -9,4 +9,9 @@
 *.bat text eol=crlf
 *.png -text
 *.jpg -text
-assets/jiangnan/grand_canal/map/overview_stitched.png filter=lfs diff=lfs merge=lfs -text
+assets/jiangnan/logistics/grand_canal/map/overview_stitched.png filter=lfs diff=lfs merge=lfs -text
+
+*.webp -text
+*.apk -text
+*.jar -text
+bin/** -text

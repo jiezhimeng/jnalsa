@@ -94,7 +94,7 @@ def insert_swipe(p0, p3, speed=15, min_distance=10):
     return points
 
 
-def insert_swipe_linear(p0, p3, speed=15, min_distance=2):
+def insert_swipe_linear(p0, p3, speed=15, min_distance=2, ease=False):
     """Generate a deterministic straight swipe with an effective speed.
 
     ``insert_swipe`` intentionally creates a randomized Bezier path and drops
@@ -105,19 +105,54 @@ def insert_swipe_linear(p0, p3, speed=15, min_distance=2):
     p0 = np.asarray(p0, dtype=float)
     p3 = np.asarray(p3, dtype=float)
     distance = float(np.linalg.norm(p3 - p0))
+    if ease and min_distance == 0:
+        # Smoothstep keeps both ends slow. Keep duplicate pixels as 10 ms ticks.
+        steps = max(1, int(round(distance / max(float(speed), 0.1))))
+        t = np.linspace(0.0, 1.0, steps + 1)[:, None]
+        return np.rint(p0 + (p3 - p0) * (t * t * (3 - 2 * t))).astype(int).tolist()
     segments = max(int(distance / max(float(speed), 0.1)) + 1, 2)
-    points = []
-    previous = None
-    for value in np.linspace(0.0, 1.0, segments):
-        point = np.rint(p0 + (p3 - p0) * value).astype(int)
-        if (
-            previous is None
-            or np.linalg.norm(point - previous) >= float(min_distance)
-            or value == 1.0
-        ):
-            points.append(point.tolist())
-            previous = point
-    return points
+    t = np.linspace(0.0, 1.0, segments)[:, None]
+    points = np.rint(p0 + (p3 - p0) * t).astype(int)
+    if float(min_distance) <= 0:
+        return points.tolist()
+    # Compare with the last retained point, not the previous raw sample.
+    kept = [points[0].tolist()]
+    threshold = float(min_distance) ** 2
+    for x, y in points[1:-1].tolist():
+        px, py = kept[-1]
+        if (x - px) ** 2 + (y - py) ** 2 >= threshold:
+            kept.append([x, y])
+    kept.append(points[-1].tolist())
+    return kept
+
+
+def drag_path(start, end, point_random, speed, min_distance, linear, ease):
+    """All touch backends use the same endpoint jitter and 10 ms samples."""
+    start = np.array(start) - random_rectangle_point(point_random)
+    end = np.array(end) - random_rectangle_point(point_random)
+    if linear:
+        points = insert_swipe_linear(start, end, speed, min_distance, ease)
+    else:
+        points = insert_swipe(start, end, speed, min_distance)
+    return points, end
+
+
+def send_drag(builder, send, points, end, hold_duration):
+    """MaaTouch and minitouch differ only in how they flush a drag batch."""
+    builder.down(*points[0]).commit().wait(10)
+    send()
+    for point in points[1:]:
+        builder.move(*point).commit().wait(10)
+    send()
+    for _ in range(2):
+        builder.move(*end).commit().wait(140)
+    send()
+    hold_ms = int(max(0.0, ensure_time(hold_duration) - 0.28) * 1000)
+    if hold_ms:
+        builder.move(*end).commit().wait(hold_ms)
+        send()
+    builder.up().commit()
+    send()
 
 
 class Command:
@@ -723,39 +758,9 @@ class Minitouch(Connection):
     def drag_minitouch(
         self, p1, p2, point_random=(-10, -10, 10, 10),
         hold_duration=0.0, swipe_speed=20, swipe_min_distance=10,
-        swipe_linear=False,
+        swipe_linear=False, swipe_ease=False,
     ):
-        p1 = np.array(p1) - random_rectangle_point(point_random)
-        p2 = np.array(p2) - random_rectangle_point(point_random)
-        points = (
-            insert_swipe_linear(
-                p0=p1, p3=p2, speed=swipe_speed,
-                min_distance=swipe_min_distance,
-            )
-            if swipe_linear else
-            insert_swipe(
-                p0=p1, p3=p2, speed=swipe_speed,
-                min_distance=swipe_min_distance,
-            )
-        )
+        points, end = drag_path(p1, p2, point_random, swipe_speed, swipe_min_distance,
+                                swipe_linear, swipe_ease)
         builder = self.minitouch_builder
-
-        builder.down(*points[0]).commit().wait(10)
-        builder.send()
-
-        for point in points[1:]:
-            builder.move(*point).commit().wait(10)
-        builder.send()
-
-        builder.move(*p2).commit().wait(140)
-        builder.move(*p2).commit().wait(140)
-        builder.send()
-
-        hold_duration = ensure_time(hold_duration) - 0.28
-        hold_ms = int(max(0.0, hold_duration) * 1000)
-        if hold_ms > 0:
-            builder.move(*p2).commit().wait(hold_ms)
-            builder.send()
-
-        builder.up().commit()
-        builder.send()
+        send_drag(builder, builder.send, points, end, hold_duration)

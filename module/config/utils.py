@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 import yaml
 
+from module.config.profile import unpack_profile, SECTION
 import module.config.server as server_
 from deploy.atomic import atomic_read_text, atomic_read_bytes, atomic_write
 from module.submodule.utils import *
@@ -82,7 +83,7 @@ def read_file(file):
         content = atomic_read_bytes(file)
         if not content:
             return {}
-        return json.loads(content)
+        return unpack_profile(json.loads(content))
     elif file.endswith('.yaml'):
         content = atomic_read_text(file)
         data = list(yaml.safe_load_all(content))
@@ -106,7 +107,10 @@ def write_file(file, data):
     """
     print(f'write: {file}')
     if file.endswith('.json'):
-        content = json.dumps(data, indent=2, ensure_ascii=False, sort_keys=False, default=str)
+        if isinstance(data, dict) and SECTION in data:
+            content = json.dumps(data, separators=(',', ':'), ensure_ascii=False, default=str)
+        else:
+            content = json.dumps(data, indent=2, ensure_ascii=False, sort_keys=False, default=str)
         atomic_write(file, content)
     elif file.endswith('.yaml'):
         if isinstance(data, list):

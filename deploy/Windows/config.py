@@ -14,12 +14,12 @@ class ExecutionError(Exception):
 
 class ConfigModel:
     # Git
-    Repository: Optional[str] = None
-    Branch: str = "main"
+    Repository: str = "https://github.com/LmeSzinc/AzurLaneAutoScript"
+    Branch: str = "master"
     GitExecutable: str = "./toolkit/Git/mingw64/bin/git.exe"
     GitProxy: Optional[str] = None
-    SSLVerify: bool = True
-    AutoUpdate: bool = False
+    SSLVerify: bool = False
+    AutoUpdate: bool = True
 
     # Python
     PythonExecutable: str = "./toolkit/python.exe"
@@ -33,10 +33,19 @@ class ConfigModel:
     AutoConnect: bool = True
     InstallUiautomator2: bool = True
 
+    # Ocr
+    UseOcrServer: bool = False
+    StartOcrServer: bool = False
+    OcrServerPort: int = 22268
+    OcrClientAddress: str = "127.0.0.1:22268"
+
     # Update
     EnableReload: bool = True
-    CheckUpdateInterval: int = 0
-    AutoRestartTime: Optional[str] = None
+    CheckUpdateInterval: int = 5
+    AutoRestartTime: str = "03:50"
+
+    # Misc
+    DiscordRichPresence: bool = False
 
     # Remote Access
     EnableRemoteAccess: bool = False
@@ -45,16 +54,16 @@ class ConfigModel:
     SSHExecutable: Optional[str] = None
 
     # Webui
-    WebuiHost: str = "127.0.0.1"
-    WebuiPort: int = 22267
-    WebuiSSLKey: Optional[str] = None
-    WebuiSSLCert: Optional[str] = None
-    Language: str = "zh-CN"
+    WebuiHost: str = "0.0.0.0"
+    WebuiPort: int = 22367
+    Language: str = "en-US"
     Theme: str = "default"
     DpiScaling: bool = True
     Password: Optional[str] = None
     CDN: Union[str, bool] = False
     Run: Optional[str] = None
+    AppAsarUpdate: bool = True
+    NoSandbox: bool = True
 
     # Dynamic
     GitOverCdn: bool = False
@@ -108,7 +117,9 @@ class DeployConfig(ConfigModel):
         """
         # Bypass webui.config.DeployConfig.__setattr__()
         # Don't write these into deploy.yaml
-        super().__setattr__('GitOverCdn', False)
+        super().__setattr__('GitOverCdn', self.Repository in ['cn'])
+        if self.Repository in ['global', 'cn']:
+            super().__setattr__('Repository', 'https://github.com/LmeSzinc/StarRailCopilot')
 
     def filepath(self, path):
         """
@@ -137,8 +148,12 @@ class DeployConfig(ConfigModel):
 
     @cached_property
     def adb(self) -> str:
-        from deploy.adb import resolve_adb
-        return resolve_adb(self.AdbExecutable)
+        exe = self.filepath(self.AdbExecutable)
+        if os.path.exists(exe):
+            return exe
+
+        logger.warning(f'AdbExecutable: {exe} does not exist, use `adb` instead')
+        return 'adb'
 
     @cached_property
     def git(self) -> str:

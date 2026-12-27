@@ -7,7 +7,7 @@ from module.base.button import Button
 from module.base.decorator import cached_property
 from module.base.utils import *
 from module.logger import logger
-from module.jiangnan.ppocr_v6 import PPOCR_V6_CASCADE
+from module.jiangnan.recognition.ppocr_v6 import PPOCR_V6_CASCADE
 
 
 

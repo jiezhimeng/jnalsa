@@ -3,24 +3,33 @@ import os
 import queue
 import secrets
 import threading
+import time
 from multiprocessing import Process
 from typing import Dict, List, Union
 
 import inflection
 from rich.console import Console, ConsoleRenderable
 
-# Since this file does not run under the same process or subprocess of app.py
-# the following code needs to be repeated
-# Import fake module before import pywebio to avoid importing unnecessary module PIL
-from module.webui.fake_pil_module import *
-
-import_fake_pil_module()
-
+from module.jiangnan.support.auxiliary_schedule import TASK as AUXILIARY_SCAN_TASK, TARGETS
 from module.logger import logger, set_file_logger, set_func_logger
 from module.submodule.submodule import load_mod
 from module.submodule.utils import get_available_func, get_available_mod, get_available_mod_func, get_config_mod, \
     get_func_mod, list_mod_instance
 from module.webui.setting import State
+
+
+# Windows exits the process directly for these native faults. Exit 1 is used
+# by the scheduler for failures that explicitly require human takeover.
+_NATIVE_CRASH_CODES = {
+    0xC0000005,  # access violation
+    0xC000001D,  # illegal instruction
+    0xC0000094,  # integer divide by zero
+    0xC00000FD,  # stack overflow
+    0xC0000374,  # heap corruption
+    0xC0000409,  # fast-fail
+}
+_CRASH_RETRY_DELAYS = (5, 20, 60)
+_CRASH_STABLE_SECONDS = 30 * 60
 
 
 class ProcessManager:
@@ -30,6 +39,7 @@ class ProcessManager:
         self.config_name = config_name
         self._renderable_queue: queue.Queue[ConsoleRenderable] = State.manager.Queue()
         self._screenshot_queue = State.manager.Queue(1)
+        self._monitor_until = State.manager.Value('d', 0.0)
         self._screenshot_enabled = State.manager.Event()
         self._screenshot_enabled.set()
         self.renderables: List[ConsoleRenderable] = []
@@ -37,8 +47,11 @@ class ProcessManager:
         self.renderables_reduce_length = 80
         self._process: Process = None
         self._start_lock = threading.RLock()
+        self._crash_recovery_cancel = None
+        self._crash_recovery_pending = False
         self._active_func = None
         self._task_status = None
+        self._auxiliary_scan_requests = None
         self._process_locks: Dict[str, threading.Lock] = {}
         self.thd_log_queue_handler: threading.Thread = None
         self.thd_screenshot_queue_handler: threading.Thread = None
@@ -54,26 +67,95 @@ class ProcessManager:
                 return False
             if func is None:
                 func = get_config_mod(self.config_name)
-            # Each launch owns a fresh status channel, so an old worker cannot
-            # overwrite the next worker's current task.
-            self._task_status = State.manager.dict()
-            self._process = Process(
-                target=ProcessManager.run_process,
-                args=(
-                    self.config_name,
-                    func,
-                    self._renderable_queue,
-                    self._screenshot_queue,
-                    self._screenshot_enabled,
-                    ev,
-                    self._task_status,
-                ),
-            )
-            self._process.start()
-            self._active_func = func
-            self.start_log_queue_handler()
-            self.start_screenshot_queue_handler()
+            if self._crash_recovery_pending and func != 'alas':
+                return False
+            self._cancel_crash_recovery()
+            process = self._launch_process(func, ev)
+            if func == 'alas':
+                cancel = threading.Event()
+                self._crash_recovery_cancel = cancel
+                threading.Thread(
+                    target=self._watch_scheduler,
+                    args=(process, ev, cancel),
+                    name=f'Crash recovery [{self.config_name}]',
+                    daemon=True,
+                ).start()
             return True
+
+    def _launch_process(self, func, ev, force_cpu=False):
+        # Each launch owns a fresh status channel.
+        status = State.manager.dict()
+        requests = State.manager.dict() if func == 'alas' else None
+        process = Process(
+            target=ProcessManager.run_process,
+            args=(
+                self.config_name, func, self._renderable_queue, self._screenshot_queue,
+                (self._screenshot_enabled, getattr(self, '_monitor_until', None)),
+                ev, status, requests, force_cpu,
+            ),
+        )
+        process.start()
+        self._task_status = status
+        self._auxiliary_scan_requests = requests
+        self._process = process
+        self._active_func = func
+        self.start_log_queue_handler()
+        self.start_screenshot_queue_handler()
+        return process
+
+    def _cancel_crash_recovery(self):
+        if self._crash_recovery_cancel is not None:
+            self._crash_recovery_cancel.set()
+        self._crash_recovery_cancel = None
+        self._crash_recovery_pending = False
+
+    def _watch_scheduler(self, process, update, cancel):
+        retries = 0
+        started = time.monotonic()
+        try:
+            while True:
+                process.join()
+                exit_code = process.exitcode
+                if exit_code is None:
+                    return
+                crash_code = exit_code & 0xFFFFFFFF
+                if time.monotonic() - started >= _CRASH_STABLE_SECONDS:
+                    retries = 0
+                with self._start_lock:
+                    if (cancel.is_set() or self._process is not process
+                            or (update is not None and update.is_set())):
+                        return
+                    if crash_code not in _NATIVE_CRASH_CODES:
+                        logger.info(f'[{self.config_name}] scheduler process exited: '
+                                    f'pid={process.pid}, exit_code={exit_code}')
+                        return
+                    reason = f'[{self.config_name}] scheduler crashed (0x{crash_code:08X})'
+                    if retries >= len(_CRASH_RETRY_DELAYS):
+                        message = f'{reason}, automatic restart limit reached'
+                        logger.error(message)
+                        self.renderables.append(message)
+                        return
+                    delay = _CRASH_RETRY_DELAYS[retries]
+                    self._crash_recovery_pending = True
+                    message = f'{reason}, restart in {delay}s with CPU map recognition'
+                    logger.warning(message)
+                    self.renderables.append(message)
+                if cancel.wait(delay):
+                    return
+                with self._start_lock:
+                    if (cancel.is_set() or self._process is not process
+                            or (update is not None and update.is_set())):
+                        return
+                    process = self._launch_process('alas', update, force_cpu=True)
+                    self._crash_recovery_pending = False
+                    retries += 1
+                    started = time.monotonic()
+        except Exception:
+            logger.exception(f'[{self.config_name}] automatic scheduler restart failed')
+        finally:
+            with self._start_lock:
+                if self._crash_recovery_cancel is cancel:
+                    self._cancel_crash_recovery()
 
     def start_log_queue_handler(self):
         if (
@@ -98,7 +180,7 @@ class ProcessManager:
         )
         self.thd_screenshot_queue_handler.start()
 
-    def stop(self) -> None:
+    def stop(self, *, reason='manual') -> None:
         try:
             lock = self._process_locks[self.config_name]
         except KeyError:
@@ -106,12 +188,26 @@ class ProcessManager:
             self._process_locks[self.config_name] = lock
 
         with self._start_lock, lock:
+            was_active = self.active
+            process = self._process
+            try:
+                task = self.current_task if was_active else None
+            except (OSError, EOFError):
+                task = None
+            self._cancel_crash_recovery()
             if self.alive:
-                self._process.kill()
+                process.kill()
                 # Wait for the multiprocessing state to observe process exit
                 # before joining queue threads; otherwise they may still see
                 # alive=True for one polling cycle and report a false timeout.
-                self._process.join(timeout=1)
+                process.join(timeout=1)
+            if was_active:
+                logger.info(f'[{self.config_name}] stop requested: reason={reason}, '
+                            f'function={self._active_func}, task={task[0] if task else None}, '
+                            f'pid={process.pid if process is not None else None}, '
+                            f'exit_code={process.exitcode if process is not None else None}, '
+                            f'still_running={self.alive}')
+            if was_active:
                 self.renderables.append(
                     f"[{self.config_name}] exited. Reason: Manual stop\n"
                 )
@@ -127,18 +223,33 @@ class ProcessManager:
                     logger.warning(
                         "Screenshot queue handler thread does not stop within 1 second"
                     )
-        logger.info(f"[{self.config_name}] exited")
 
     def start_logout(self) -> bool:
         """Immediately kill the current task, then exclusively run logout."""
         with self._start_lock:
             if self.alive and self._active_func == 'JiangnanLogout':
                 return False
-            self.stop()
+            self.stop(reason='logout')
             # Never let two processes issue device controls at the same time.
             if self.alive:
                 return False
             return self.start('JiangnanLogout')
+
+    def start_auxiliary_scan(self, kind):
+        kinds = tuple(TARGETS) if kind == 'all' else (kind,)
+        if any(name not in TARGETS for name in kinds):
+            raise ValueError(f'Unknown Jiangnan auxiliary scan: {kind}')
+        with self._start_lock:
+            if self._crash_recovery_pending:
+                return 'busy'
+            if not self.alive:
+                return 'started' if self.start(f'{AUXILIARY_SCAN_TASK}:{kind}') else 'busy'
+            if self._active_func == 'alas':
+                self._auxiliary_scan_requests.update({
+                    (name, target): True for name in kinds for target in TARGETS[name]
+                })
+                return 'queued'
+            return 'busy'
 
     def _thread_log_queue_handler(self) -> None:
         while self.alive:
@@ -177,10 +288,21 @@ class ProcessManager:
             return False
 
     @property
+    def active(self) -> bool:
+        return self._crash_recovery_pending or self.alive
+
+    @property
     def current_task(self):
         if self.alive and self._task_status is not None:
             return self._task_status.get('current')
         return None
+
+    @property
+    def current_visit(self):
+        if self.alive and self._task_status is not None:
+            state = self._task_status.copy()
+            return dict(state.get('visit') or {}, city=state.get('city'))
+        return {}
 
     @property
     def monitor_enabled(self) -> bool:
@@ -194,7 +316,7 @@ class ProcessManager:
 
     @property
     def state(self) -> int:
-        if self.alive:
+        if self.active:
             return 1
         elif len(self.renderables) == 0:
             return 2
@@ -227,7 +349,11 @@ class ProcessManager:
         screenshot_enabled,
         e: threading.Event = None,
         task_status=None,
+        auxiliary_scan_requests=None,
+        force_cpu=False,
     ) -> None:
+        if force_cpu:
+            os.environ['JIANGNAN_MAP_DEVICE'] = 'cpu'
         parser = argparse.ArgumentParser()
         parser.add_argument(
             "--electron", action="store_true", help="Runs by electron client."
@@ -237,6 +363,8 @@ class ProcessManager:
 
         # Setup logger
         set_file_logger(name=config_name)
+        if force_cpu:
+            logger.warning('Scheduler restarted after native crash; using CPU map recognition')
         if State.electron:
             # https://github.com/LmeSzinc/AzurLaneAutoScript/issues/2051
             logger.info("Electron detected, remove log output to stdout")
@@ -245,12 +373,12 @@ class ProcessManager:
         set_func_logger(func=q.put)
 
         from module.device.monitor import set_screenshot_queue
-        set_screenshot_queue(screenshot_queue, screenshot_enabled)
+        monitor_until = None
+        if isinstance(screenshot_enabled, tuple):
+            screenshot_enabled, monitor_until = screenshot_enabled
+        set_screenshot_queue(screenshot_queue, screenshot_enabled, monitor_until)
 
         from module.config.config import AzurLaneConfig
-
-        # Remove fake PIL module, because subprocess will use it
-        remove_fake_pil_module()
 
         AzurLaneConfig.stop_event = e
         from module.base.task_status import report_task, set_task_status_sink
@@ -267,29 +395,41 @@ class ProcessManager:
 
                 if e is not None:
                     AzurLaneAutoScript.stop_event = e
-                AzurLaneAutoScript(config_name=config_name).loop()
+                script = AzurLaneAutoScript(config_name=config_name)
+                script.auxiliary_scan_requests = auxiliary_scan_requests
+                script.loop()
             elif func == 'JiangnanLogout':
-                from module.jiangnan.logout import run_logout
+                from module.jiangnan.daily.logout import run_logout
 
                 run_logout(config_name)
             elif str(func).startswith("JiangnanDebug:"):
-                from module.jiangnan.debug import run_debug_task
+                from module.jiangnan.support.debug import run_debug_task
 
                 task = str(func).split(':', 1)[1]
                 if not run_debug_task(config_name, task):
                     logger.error(f"[{config_name}] exited. Reason: Debug task failed\n")
                     return
             elif str(func).startswith("JiangnanAuxiliaryRecognize:"):
-                from module.jiangnan.auxiliary_recognition import (
+                from module.jiangnan.support.auxiliary_recognition import (
                     run_auxiliary_recognition,
                 )
 
                 _, kind, target = str(func).split(":", 2)
-                run_auxiliary_recognition(
+                if not run_auxiliary_recognition(
                     config_name=config_name,
                     kind=kind,
                     target=target,
-                )
+                ):
+                    logger.error(f"[{config_name}] exited. Reason: Auxiliary scan failed\n")
+                    return
+            elif str(func).startswith(f'{AUXILIARY_SCAN_TASK}:'):
+                from module.jiangnan.support.auxiliary_recognition import run_auxiliary_batch
+
+                kind = func.split(':', 1)[1]
+                kinds = TARGETS if kind == 'all' else (kind,)
+                if not run_auxiliary_batch(config_name, kinds):
+                    logger.error(f"[{config_name}] exited. Reason: Auxiliary scan incomplete\n")
+                    return
             elif func in get_available_func():
                 from alas import AzurLaneAutoScript
 
@@ -315,7 +455,7 @@ class ProcessManager:
     def running_instances(cls) -> List["ProcessManager"]:
         l = []
         for process in cls._processes.values():
-            if process.alive:
+            if process.active:
                 l.append(process)
         return l
 

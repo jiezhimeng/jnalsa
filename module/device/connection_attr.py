@@ -18,6 +18,12 @@ class ConnectionAttr:
     config: AzurLaneConfig
     serial: str
 
+    adb_binary_list = [
+        './bin/adb/adb.exe',
+        './toolkit/Lib/site-packages/adbutils/binaries/adb.exe',
+        '/usr/bin/adb'
+    ]
+
     def __init__(self, config):
         """
         Args:
@@ -281,9 +287,28 @@ class ConnectionAttr:
 
     @cached_property
     def adb_binary(self):
-        from deploy.adb import resolve_adb
+        # Try adb in deploy.yaml
         from module.webui.setting import State
-        return resolve_adb(State.deploy_config.AdbExecutable)
+        file = State.deploy_config.AdbExecutable
+        file = file.replace('\\', '/')
+        if os.path.exists(file):
+            return os.path.abspath(file)
+
+        # Try existing adb.exe
+        for file in self.adb_binary_list:
+            if os.path.exists(file):
+                return os.path.abspath(file)
+
+        # Try adb in python environment
+        import sys
+        file = os.path.join(sys.executable, '../Lib/site-packages/adbutils/binaries/adb.exe')
+        file = os.path.abspath(file).replace('\\', '/')
+        if os.path.exists(file):
+            return file
+
+        # Use adb in system PATH
+        file = 'adb'
+        return file
 
     @cached_property
     def adb_client(self) -> AdbClient:

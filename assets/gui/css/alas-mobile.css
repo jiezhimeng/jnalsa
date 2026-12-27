@@ -60,3 +60,4 @@
 #pywebio-scope-log {
     overflow-y: auto;
 }
+#pywebio-scope-menu { --jn-mobile-menu: 1; }

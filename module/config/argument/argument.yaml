@@ -1,3 +1,58 @@
+huizhou_bamboo:
+  Landmark:
+    type: input
+    value: 小花园
+    valuetype: str
+  Status:
+    type: textarea
+    value: 等待检查
+    display: disabled
+  LastRun:
+    type: datetime
+    value: 2020-01-01 00:00:00
+    validate: datetime
+    display: disabled
+RestartSettings:
+  Interval:
+    type: select
+    value: '4h'
+    option:
+    - '1h'
+    - '2h'
+    - '3h'
+    - '4h'
+    - '6h'
+    - '8h'
+    - '12h'
+    - '24h'
+  DailyTime:
+    type: select
+    value: '00:00'
+    option:
+    - '00:00'
+    - '01:00'
+    - '02:00'
+    - '03:00'
+    - '04:00'
+    - '05:00'
+    - '06:00'
+    - '07:00'
+    - '08:00'
+    - '09:00'
+    - '10:00'
+    - '11:00'
+    - '12:00'
+    - '13:00'
+    - '14:00'
+    - '15:00'
+    - '16:00'
+    - '17:00'
+    - '18:00'
+    - '19:00'
+    - '20:00'
+    - '21:00'
+    - '22:00'
+    - '23:00'
 Scheduler:
   Enable:
     type: checkbox
@@ -158,6 +213,13 @@ ProductionFacilitySettings:
     option:
     - true
     - false
+FactoryMaterialSettings:
+  ContinueMaterials:
+    type: checkbox
+    value: true
+    option:
+    - true
+    - false
 ChaomuDrumSettings:
   Status:
     type: textarea
@@ -291,10 +353,18 @@ chaomu_drum_longgong:
   CountDate: *id005
   LastAttempt: *id006
   Pending: *id007
+chaomu_drum_yezidao:
+  Enable: {type: checkbox, value: false, option: [true, false]}
+  Status: *id002
+  NextRun: *id003
+  UsedCount: *id004
+  CountDate: *id005
+  LastAttempt: *id006
+  Pending: *id007
 CityProductionStatus:
   Status:
     type: textarea
-    value: 等待首次运行，详细状态见下方设施模块
+    value: 等待更新运行概况
     mode: text
     display: disabled
   LastRun:
@@ -302,35 +372,10 @@ CityProductionStatus:
     value: 2020-01-01 00:00:00
     validate: datetime
     display: disabled
-  LastLayoutScan:
-    type: datetime
-    value: 2020-01-01 00:00:00
-    validate: datetime
-    display: hide
 city_facility_JiangnanFarmProduction:
-  Enable:
-    type: checkbox
-    value: false
-    option:
-    - true
-    - false
-  Status:
-    type: textarea
-    value: 未运行
-    mode: text
-    display: disabled
-  NextRun:
-    type: datetime
-    value: 2020-01-01 00:00:00
-    validate: datetime
-    display: disabled
-city_facility_JiangnanRestaurantProduction:
   Enable: &id008
-    type: checkbox
     value: false
-    option:
-    - true
-    - false
+    display: hide
   Status: &id009
     type: textarea
     value: 未运行
@@ -341,6 +386,10 @@ city_facility_JiangnanRestaurantProduction:
     value: 2020-01-01 00:00:00
     validate: datetime
     display: disabled
+city_facility_JiangnanRestaurantProduction:
+  Enable: *id008
+  Status: *id009
+  NextRun: *id010
 city_facility_JiangnanLoggingCampProduction:
   Enable: *id008
   Status: *id009
@@ -521,14 +570,14 @@ city_facility_JiangnanLuoShoesProduction:
   Enable: *id008
   Status: *id009
   NextRun: *id010
-city_facility_JiangnanSeaMoonPondPlaceholder:
-  Status: &id011
-    type: textarea
-    value: 待解锁：暂无生产逻辑
-    mode: text
-    display: disabled
-city_facility_JiangnanMingTileWorkshopPlaceholder:
-  Status: *id011
+city_facility_JiangnanSeaMoonPondProduction:
+  Enable: *id008
+  Status: *id009
+  NextRun: *id010
+city_facility_JiangnanMingTileWorkshopProduction:
+  Enable: *id008
+  Status: *id009
+  NextRun: *id010
 city_facility_JiangnanCopperMirrorFactoryProduction:
   Enable: *id008
   Status: *id009
@@ -610,22 +659,49 @@ city_facility_JiangnanZijinClothingPavilionProduction:
   Status: *id009
   NextRun: *id010
 city_facility_JiangnanImprovedFarmProduction:
-  Enable:
+  Enable: *id008
+  Status: *id009
+  NextRun: *id010
+ProductionBands:
+  Limits:
+    type: input
+    value: '25,50'
+  Low:
+    type: select
+    value: 1
+    option: [1, 2, 3, 4, 5]
+  Medium:
+    type: select
+    value: 2
+    option: [1, 2, 3, 4, 5]
+  High:
+    type: select
+    value: 3
+    option: [1, 2, 3, 4, 5]
+VisitPolicy:
+  TaskLimit:
+    value: 6
+    validate: '[1-9]|1[0-2]'
+  VisitMinutes:
+    value: 10
+    validate: '[1-9]|[12][0-9]|30'
+  ProductionSeconds:
+    value: 300
+    validate: '[6-9][0-9]|[1-8][0-9]{2}|900'
+  MergeSeconds:
+    value: 90
+    validate: '[0-9]|[1-9][0-9]|[12][0-9]{2}|300'
+SupplyPolicy:
+  RotationInterval:
+    value: 4
+    validate: '[1-9]|1[0-2]'
+  ForecastHours:
+    value: 24
+    validate: '[1-9]|[1-3][0-9]|4[0-8]'
+  CapacityWeight:
     type: checkbox
-    value: false
-    option:
-    - true
-    - false
-  Status:
-    type: textarea
-    value: 未运行
-    mode: text
-    display: disabled
-  NextRun:
-    type: datetime
-    value: 2020-01-01 00:00:00
-    validate: datetime
-    display: disabled
+    value: true
+    option: [true, false]
 AllocationSettings:
   UseSpecialTask:
     type: checkbox
@@ -733,7 +809,16 @@ longgong:
   Strategy: *id014
   Filter: *id015
   NextRun: *id016
+yezidao:
+  Export: {type: checkbox, value: false, option: [true, false]}
+  Import: {type: checkbox, value: false, option: [true, false]}
+  Strategy: *id014
+  Filter: *id015
+  NextRun: *id016
 WarehouseScan:
+  UnknownRetryMinutes:
+    value: 60
+    validate: '[0-9]|[1-9][0-9]{1,2}|1[0-3][0-9]{2}|14[0-3][0-9]|1440'
   Interval:
     type: select
     value: 12
@@ -881,6 +966,10 @@ warehouse_yingtianfu:
 
       铜镜: 0
 
+      海月: 0
+
+      明瓦: 0
+
       茶油: 0
 
       竹编: 0
@@ -977,6 +1066,12 @@ warehouse_longgong:
   Capacity: *id019
   ScheduledChanges: *id020
   Inventory: *id021
+warehouse_yezidao:
+  Scan: {type: checkbox, value: false, option: [true, false]}
+  NextRun: *id018
+  Capacity: *id019
+  ScheduledChanges: *id020
+  Inventory: *id021
 dock_yingtianfu:
   Enable: &id022
     type: checkbox
@@ -1041,6 +1136,10 @@ dock_longgong:
   Enable: *id022
   Pending: *id023
   NextRun: *id024
+dock_yezidao:
+  Enable: *id022
+  Pending: *id023
+  NextRun: *id024
 tax_yingtianfu:
   Enable: &id025
     type: checkbox
@@ -1088,6 +1187,9 @@ tax_zongyingdao:
 tax_longgong:
   Enable: *id025
   NextRun: *id026
+tax_yezidao:
+  Enable: {type: checkbox, value: false, option: [true, false]}
+  NextRun: *id026
 CityLayout:
   Recognize:
     type: button
@@ -1109,7 +1211,7 @@ CityLayout:
 
       6: 白雪镇, 棕影岛
 
-      7: 龙宫'
+      7: 龙宫, 椰子岛'
 WarehouseLayout:
   Recognize:
     type: button
@@ -1177,13 +1279,55 @@ WarehouseLayout:
 
       29: 铜板, 铜镜
 
-      30: 木雕, 茶油
+      30: 海月壳, 明瓦
 
-      31: 竹雕, 竹编
+      31: 木雕, 茶油
 
-      32: 砖雕, 甲酒
+      32: 竹雕, 竹编
 
-      33: 石雕, 盆景'
+      33: 砖雕, 甲酒
+
+      34: 石雕, 盆景'
+AuxiliaryCityScan:
+  NextRun: &auxiliary_next_run
+    type: datetime
+    value: 2020-01-01 00:00:00
+    validate: scan_datetime
+  AutoScan: &auxiliary_auto_scan
+    type: checkbox
+    value: true
+  IntervalDays: &auxiliary_scan_days
+    type: input
+    value: 7
+    validate: '[1-9][0-9]{0,3}'
+  ScanNow:
+    type: button
+    value: false
+    action: JiangnanAuxiliaryScan:city
+AuxiliaryWarehouseScan:
+  NextRun: *auxiliary_next_run
+  AutoScan: *auxiliary_auto_scan
+  IntervalDays: *auxiliary_scan_days
+  ScanNow:
+    type: button
+    value: false
+    action: JiangnanAuxiliaryScan:warehouse
+AuxiliaryAllocationScan:
+  NextRun: *auxiliary_next_run
+  AutoScan: *auxiliary_auto_scan
+  IntervalDays: *auxiliary_scan_days
+  ScanNow:
+    type: button
+    value: false
+    action: JiangnanAuxiliaryScan:allocation
+AuxiliaryProductionScan:
+  NextRun: *auxiliary_next_run
+  AutoScan: *auxiliary_auto_scan
+  IntervalDays: *auxiliary_scan_days
+  ScanNow:
+    type: button
+    value: false
+    action: JiangnanAuxiliaryScan:production
 allocation_yingtianfu:
   Recognize:
     type: button
@@ -1278,6 +1422,13 @@ allocation_longgong:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:allocation:longgong
   Distribution: *id027
+allocation_yezidao:
+  Recognize:
+    type: button
+    value: false
+    label: 识别更新信息
+    action: JiangnanAuxiliaryRecognize:allocation:yezidao
+  Distribution: *id027
 production_layout_yingtianfu:
   Recognize:
     type: button
@@ -1288,10 +1439,6 @@ production_layout_yingtianfu:
     type: textarea
     mode: text
     value: ''
-  NextScan: &id029
-    type: datetime
-    value: 2020-01-01 00:00:00
-    validate: datetime
 production_layout_suzhoufu:
   Recognize:
     type: button
@@ -1299,7 +1446,6 @@ production_layout_suzhoufu:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:suzhoufu
   Distribution: *id028
-  NextScan: *id029
 production_layout_hangzhoufu:
   Recognize:
     type: button
@@ -1307,7 +1453,6 @@ production_layout_hangzhoufu:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:hangzhoufu
   Distribution: *id028
-  NextScan: *id029
 production_layout_songjiangfu:
   Recognize:
     type: button
@@ -1315,7 +1460,6 @@ production_layout_songjiangfu:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:songjiangfu
   Distribution: *id028
-  NextScan: *id029
 production_layout_jimingshan:
   Recognize:
     type: button
@@ -1323,7 +1467,6 @@ production_layout_jimingshan:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:jimingshan
   Distribution: *id028
-  NextScan: *id029
 production_layout_huizhoufu:
   Recognize:
     type: button
@@ -1331,7 +1474,6 @@ production_layout_huizhoufu:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:huizhoufu
   Distribution: *id028
-  NextScan: *id029
 production_layout_yangzhoufu:
   Recognize:
     type: button
@@ -1339,7 +1481,6 @@ production_layout_yangzhoufu:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:yangzhoufu
   Distribution: *id028
-  NextScan: *id029
 production_layout_shaoxingfu:
   Recognize:
     type: button
@@ -1347,7 +1488,6 @@ production_layout_shaoxingfu:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:shaoxingfu
   Distribution: *id028
-  NextScan: *id029
 production_layout_ningbofu:
   Recognize:
     type: button
@@ -1355,7 +1495,6 @@ production_layout_ningbofu:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:ningbofu
   Distribution: *id028
-  NextScan: *id029
 production_layout_jiangningxian:
   Recognize:
     type: button
@@ -1363,7 +1502,6 @@ production_layout_jiangningxian:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:jiangningxian
   Distribution: *id028
-  NextScan: *id029
 production_layout_baixuezhen:
   Recognize:
     type: button
@@ -1371,7 +1509,6 @@ production_layout_baixuezhen:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:baixuezhen
   Distribution: *id028
-  NextScan: *id029
 production_layout_zongyingdao:
   Recognize:
     type: button
@@ -1379,7 +1516,6 @@ production_layout_zongyingdao:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:zongyingdao
   Distribution: *id028
-  NextScan: *id029
 production_layout_longgong:
   Recognize:
     type: button
@@ -1387,7 +1523,13 @@ production_layout_longgong:
     label: 识别更新信息
     action: JiangnanAuxiliaryRecognize:production:longgong
   Distribution: *id028
-  NextScan: *id029
+production_layout_yezidao:
+  Recognize:
+    type: button
+    value: false
+    label: 识别更新信息
+    action: JiangnanAuxiliaryRecognize:production:yezidao
+  Distribution: *id028
 LayoutLearning:
   Status:
     type: textarea
@@ -1576,6 +1718,15 @@ farm_longgong:
   Priority4: *id036
   Status: *id037
   NextRun: *id038
+farm_yezidao:
+  Enable: *id031
+  UseSpecialTask: *id032
+  Priority1: *id033
+  Priority2: *id034
+  Priority3: *id035
+  Priority4: *id036
+  Status: *id037
+  NextRun: *id038
 ProductionBatchSettings:
   UseSpecialTask:
     type: checkbox
@@ -1649,6 +1800,19 @@ ImprovedFarmBatchSettings:
     type: select
     value: little
     option: *id039
+  Apply:
+    type: checkbox
+    value: false
+    option:
+    - true
+    - false
+ProductionResidentBatchSettings:
+  UseSpecialTask: &multiProductAssignee
+    type: checkbox
+    value: true
+    option:
+    - true
+    - false
   Apply:
     type: checkbox
     value: false
@@ -1803,6 +1967,15 @@ production_longgong:
   Priority4: *id045
   Status: *id046
   NextRun: *id047
+production_yezidao:
+  Enable: *id040
+  UseSpecialTask: *id041
+  Priority1: *id042
+  Priority2: *id043
+  Priority3: *id044
+  Priority4: *id045
+  Status: *id046
+  NextRun: *id047
 amber_winery_products:
   Product1: &id048
     type: checkbox
@@ -1833,6 +2006,22 @@ gourmet_restaurant_products:
   Product2: *id049
   Product3: *id050
   Product4: *id051
+specialty_shop_products:
+  Product1: *id048
+  Product2: *id049
+  Product3: *id050
+  Product4: *id051
+carving_workshop_products:
+  Product1: *id048
+  Product2: *id049
+  Product3: *id050
+  Product4: *id051
+improved_farm_products:
+  Product1: *id048
+  Product2: *id049
+printing_factory_products:
+  Product1: *id048
+  Product2: *id049
 exquisite_goods_products:
   Product1: *id048
   Product2: *id049
@@ -1859,6 +2048,7 @@ zijin_clothing_products:
   Product3: *id050
   Product4: *id051
 multi_product_yingtianfu:
+  UseSpecialTask: *multiProductAssignee
   Enable: &id052
     type: checkbox
     value: true
@@ -1877,60 +2067,90 @@ multi_product_yingtianfu:
     validate: datetime
     display: hide
 multi_product_suzhoufu:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 multi_product_hangzhoufu:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 multi_product_songjiangfu:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 multi_product_huizhoufu:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 multi_product_yangzhoufu:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 multi_product_shaoxingfu:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 multi_product_ningbofu:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 multi_product_jimingshan:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 multi_product_jiangningxian:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 multi_product_baixuezhen:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 multi_product_zongyingdao:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 multi_product_longgong:
+  UseSpecialTask: *multiProductAssignee
+  Enable: *id052
+  Status: *id053
+  NextRun: *id054
+multi_product_yezidao:
+  UseSpecialTask: *multiProductAssignee
   Enable: *id052
   Status: *id053
   NextRun: *id054
 restaurant_huizhoufu:
   Enable: *id040
   UseSpecialTask: *id041
-  Priority1: *id042
-  Priority2: *id043
-  Priority3: *id044
-  Priority4: *id045
+  Priority1: &restaurant_dish_priority
+    type: select
+    value: many
+    option:
+    - none
+    - many
+    - some
+    - little
+  Priority2:
+    <<: *restaurant_dish_priority
+    value: some
+  Priority3:
+    <<: *restaurant_dish_priority
+    value: little
+  Priority4:
+    <<: *restaurant_dish_priority
+    value: none
   Status: *id046
   NextRun: *id047
 improved_farm_yingtianfu:
@@ -2145,6 +2365,19 @@ improved_farm_longgong:
   CottonPriority4: *id064
   Status: *id065
   NextRun: *id066
+improved_farm_yezidao:
+  Enable: *id055
+  UseSpecialTask: *id056
+  VegetablePriority1: *id057
+  VegetablePriority2: *id058
+  VegetablePriority3: *id059
+  VegetablePriority4: *id060
+  CottonPriority1: *id061
+  CottonPriority2: *id062
+  CottonPriority3: *id063
+  CottonPriority4: *id064
+  Status: *id065
+  NextRun: *id066
 huizhou_merchant_settings:
   TradeThreshold:
     type: input
@@ -2267,7 +2500,7 @@ yangzhou_grand_canal:
     - false
   CustomRoute:
     type: textarea
-    value: P357-P358-P325-P324-P424-P418-P421-P391-P237-P319-P228-P233-P227-P189-P190-P225-P226-P404-P406-P405-P407-P408-P410-P409-P412-P411-P414-P417-P416-P415-P419-P425-P423-P426-P420-P361-P368-P369-P374-P148-P182-P184-P107-P109-P464-P465-P462-P463-P460-P461-P458-P454-P455-P456-P452-P453-P393-P389-P387-P392-P395-P394-P399-P398-P397-P396-P440-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P338-P340-P341-P342-P343-P344-P345-P347-P346-P351-P352-P356-P317-P318-P314-P315-P312-P316-P322-P313-P311-P310-P285-P287-P282-P288-P286-P302-P301-P303-P304-P305-P306-P307-P308-P277-P274-P275-P276-P273-P270-P271-P272-P260-P262-P258-P261-P263-P264-P265-P267-P266-P293-P292-P290-P295-P300-P299-P289-P282-P283-P284-P280-P279-P278-P275-P278-P279-P278-P275-P278-P279-P281-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P293-P266-P267-P265-P264-P263-P261-P258-P262-P259-P257-P256-P255-P252-P253-P254-P251-P247-P250-P248-P249-P181-P186-P187-P188-P192-P191-P195-P232-P168-P165-P161-P164-P162-P160-P155-P160-P156-P158-P153-P157-P202-P201-P199-P205-P203-P208-P207-P211-P212-P210-P213-P216-P215-P214-P243-P239-P240-P241-P238-P240-P229-P230-P235-P193-P194-P196-P197-P194-P197-P194-P197-P198-P159-P160-P156-P154-P222-P219-P221-P220-P236-P235-P230-P235-P236-P235-P236-P234-P235-P236-P235-P230-P192-P191-P195-P232-P231-P166-P169-P170-P167-P163-P161-P165-P168-P232-P166-P169-P173-P169-P166-P232-P166-P169-P166-P169-P166-P232-P166-P169-P166-P232-P166-P232-P166-P169-P166-P232-P166-P169-P166-P232-P166-P169-P166-P169-P166-P232-P166-P232-P166-P169-P166-P232-P166-P232-P195-P191-P192-P188-P187-P178-P180-P179-P175-P183-P181-P249-P248-P250-P245-P244-P242-P238-P241-P240-P229-P230-P235-P234-P236-P220-P221-P219-P222-P154-P156-P160-P162-P151-P152-P136-P110-P113-P110-P136-P149-P150-P145-P146-P147-P141-P142-P139-P133-P132-P130-P129-P128-P125-P127-P126-P124-P121-P122-P123-P115-P116-P118-P120-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P133-P139-P140-P138-P108-P135-P106-P94-P114-P111-P119-P112-P119-P112-P119-P117-P119-P112-P119-P117-P115-P123-P117-P119-P117-P119-P117-P115-P117-P115-P117-P119-P112-P119-P117-P119-P112-P119-P112-P119-P117-P115-P117-P115-P117-P119-P117-P115-P116-P118-P120-P131-P130-P132-P133-P139-P142-P141-P147-P146-P145-P150-P149-P113-P153-P157-P202-P201-P200-P206-P204-P209-P207-P212-P210-P213-P216-P215-P214-P243-P239-P241-P239-P240-P239-P240-P239-P240-P238-P240-P239-P240-P238-P242-P244-P245-P250-P248-P249-P181-P183-P175-P179-P180-P178-P187-P188-P192-P230-P229-P240-P238-P240-P239-P240-P238-P240-P239-P240-P238-P240-P239-P240-P238-P240-P239-P240-P238-P240-P239-P243-P214-P215-P216-P213-P210-P212-P211-P207-P212-P207-P212-P207-P208-P203-P205-P199-P201-P200-P206-P204-P209-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P210-P213-P216-P217-P218-P219-P221-P220-P236-P234-P235-P193-P194-P196-P197-P194-P197-P198-P159-P160-P162-P164-P163-P167-P170-P169-P173-P172-P171-P180-P178-P187-P188-P192-P191-P195-P232-P168-P165-P161-P164-P151-P164-P151-P152-P136-P110-P136-P149-P150-P145-P146-P147-P141-P142-P140-P138-P108-P135-P134-P81-P102-P99-P101-P100-P97-P98-P90-P93-P62-P63-P57-P56-P58-P60-P61-P65-P67-P66-P78-P71-P70-P68-P74-P72-P73-P74-P68-P74-P72-P74-P72-P74-P68-P74-P72-P74-P68-P74-P68-P74-P72-P77-P76-P75-P82-P83-P85-P84-P88-P86-P103-P102-P99-P101-P100-P97-P98-P90-P93-P62-P63-P57-P56-P55-P54-P49-P51-P43-P45-P47-P48-P41-P26-P44-P32-P31-P39-P29-P25-P27-P21-P20-P19-P17-P18-P16-P15-P2-P3-P4-P6-P5-P7-P8-P9-P10-P11-P12-P13-P22-P23-P24-P25-P28-P35-P36-P37-P38-P42-P40-P33-P34-P49-P54-P55-P56-P57-P63-P62-P93-P90-P98-P97-P100-P101-P99-P102-P103-P86-P88-P84-P85-P83-P82-P75-P76-P77-P72-P73-P74-P72-P74-P72-P74-P68-P69-P70-P69-P68-P74-P72-P74-P68-P74-P68-P74-P68-P74-P72-P74-P68-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P77-P76-P75-P105-P104-P102-P103-P86-P88-P89-P87-P92-P93-P62-P63-P57-P56-P55-P54-P49-P34-P33-P40-P42-P38-P37-P36-P35-P28-P25-P24-P26-P44-P32-P31-P39-P29-P25-P24-P25-P24-P25-P27-P21-P14-P11-P14-P21-P14-P11-P12-P13-P22-P23-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P28-P35-P36-P37-P38-P31-P32-P44-P26-P41-P48-P47-P45-P43-P51-P49-P54-P55-P56-P57-P63-P62-P93-P90-P98-P97-P100-P101-P99-P102-P103-P86-P88-P84-P85-P83-P82-P75-P76-P77-P72-P73-P74-P68-P70-P69-P68-P74-P68-P74-P68-P74-P68-P74-P68-P74-P72-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P68-P74-P68-P74-P68-P74-P72-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P68-P74-P73-P72-P77-P76-P75-P105-P104-P102-P99-P101-P100-P97-P98-P90-P93-P62-P63-P57-P56-P55-P54-P49-P51-P43-P45-P47-P48-P41-P26-P24-P23-P22-P13-P12-P11-P14-P21-P27-P25-P29-P39-P31-P38-P37-P36-P35-P28-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P26-P44-P32-P31-P30-P46-P45-P43-P51-P49-P54-P55-P56-P57-P63-P62-P93-P90-P98-P97-P100-P101-P99-P102-P81-P134-P135-P108-P138-P140-P139-P142-P141-P147-P146-P145-P150-P149-P136-P152-P151-P162-P160-P155-P156-P154-P222-P219-P218-P217-P216-P215-P214-P243-P239-P241-P239-P240-P229-P230-P192-P230-P235-P234-P236-P235-P230-P235-P230-P235-P236-P235-P230-P235-P193-P194-P197-P196-P194-P197-P194-P197-P194-P197-P198-P159-P160-P159-P160-P156-P160-P159-P160-P156-P155-P160-P159-P160-P159-P160-P162-P164-P161-P165-P168-P232-P231-P166-P232-P195-P191-P192-P188-P187-P186-P181-P249-P248-P250-P247-P251-P254-P253-P252-P255-P256-P257-P259-P258-P261-P263-P264-P265-P267-P266-P293-P292-P290-P295-P300-P299-P289-P282-P287-P285-P310-P309-P312-P315-P314-P318-P317-P356-P352-P351-P346-P347-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P333-P330-P333-P329-P330-P329-P330-P333-P330-P329-P333-P332-P335-P334-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P438-P441-P443-P442-P445-P444-P447-P223-P446-P450-P449-P360-P359-P357-P358-P325-P324-P424-P418-P424-P320-P430-P427-P423-P425-P419-P415-P416-P417-P414-P411-P412-P409-P410-P408-P407-P405-P406-P400-P224-P401-P400-P224-P400-P224-P402-P403-P459-P457-P454-P455-P456-P452-P453-P393-P389-P390-P389-P387-P389-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P336-P334-P335-P332-P333-P329-P333-P329-P333-P329-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P339-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P390-P389-P390-P387-P389-P390-P387-P390-P389-P387-P390-P387-P389-P387-P389-P390-P389-P387-P392-P395-P394-P399-P398-P401-P224-P400-P406-P400-P224-P402-P403-P459-P457-P458-P454-P457-P454-P455-P456-P452-P453-P393-P389-P387-P390-P389-P390-P389-P387-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P333-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P337-P336-P337-P336-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P390-P387-P389-P393-P453-P452-P456-P455-P454-P458-P457-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P389-P387-P390-P387-P390-P387-P390-P389-P390-P389-P390-P387-P389-P387-P390-P389-P390-P389-P387-P389-P390-P389-P390-P387-P389-P387-P390-P383-P390-P387-P389-P393-P453-P452-P456-P455-P454-P457-P458-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P389-P387-P389-P390-P387-P390-P389-P390-P387-P389-P390-P389-P387-P390-P387-P390-P389-P390-P389-P387-P389-P390-P387-P390-P389-P387-P389-P387-P389-P390-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P457-P459-P403-P402-P224-P401-P400-P406-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P402-P403-P459-P457-P458-P457-P454-P455-P456-P452-P453-P393-P389-P387-P392-P395-P394-P399-P398-P401-P224-P400-P406-P404-P226-P225-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P329-P330-P331-P327-P328-P326-P323-P322-P323-P322-P316-P312-P309-P310-P311-P313-P322-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P392-P395-P394-P399-P398-P401-P224-P402-P403-P459-P457-P454-P458-P457-P454-P455-P456-P452-P453-P393-P389-P390-P389-P390-P387-P390-P387-P390-P387-P389-P387-P389-P390-P387-P390-P389-P387-P389-P390-P389-P390-P389-P387-P389-P387-P390-P387-P390-P383-P390-P387-P392-P395-P394-P399-P398-P397-P396-P440-P439-P438-P441-P443-P442-P445-P444-P447-P223-P446-P450-P448-P451-P190-P225-P226-P404-P406-P400-P401-P400-P224-P402-P403-P459-P457-P458-P454-P455-P456-P452-P453-P393-P389-P390-P387-P389-P387-P390-P387-P389-P387-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P329-P333-P330-P329-P330-P333-P329-P333-P329-P330-P331-P327-P328-P326-P323-P322-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P390-P389-P390-P389-P387-P389-P390-P389-P387-P389-P390-P387-P390-P389-P390-P387-P390-P389-P387-P389-P387-P390-P387-P389-P390-P387-P390-P387-P389-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P338-P340-P341-P342-P343-P344-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P333-P332-P335-P334-P336-P337-P336-P337-P336-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P390-P389-P387-P389-P387-P390-P387-P390-P389-P390-P387-P389-P387-P389-P390-P389-P387-P389-P390-P389-P390-P387-P390-P387-P390-P387-P390-P389-P387-P389-P387-P390-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P440-P396-P397-P398-P399-P394-P395-P392-P387-P389-P393-P453-P452-P456-P455-P454-P458-P457-P454-P457-P459-P403-P402-P224-P401-P400-P406-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P402-P403-P459-P457-P458-P461-P460-P463-P462-P465-P464-P109-P107-P184-P413-P412-P413-P184-P148-P184-P182-P148-P184-P413-P184-P413-P409-P410-P408-P407-P405-P406-P404-P226-P225-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P333-P329-P333-P330-P333-P329-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P347-P346-P351-P352-P356-P317-P318-P314-P315-P312-P316-P322-P323-P322-P313-P311-P310-P285-P287-P282-P289-P299-P300-P295-P290-P291-P281-P279-P280-P284-P283-P282-P288-P286-P302-P301-P303-P304-P305-P306-P307-P308-P277-P274-P275-P278-P279-P278-P275-P278-P279-P278-P275-P278-P279-P278-P275-P276-P273-P270-P271-P272-P260-P262-P259-P262-P258-P261-P263-P264-P265-P267-P266-P293-P292-P290-P295-P300-P299-P289-P282-P287-P285-P310-P311-P313-P322-P316-P312-P315-P314-P318-P317-P356-P352-P351-P346-P347-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P330-P333-P332-P335-P334-P336-P339-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P392-P395-P394-P399-P398-P401-P224-P402-P403-P459-P457-P458-P461-P460-P463-P462-P465-P464-P109-P107-P184-P148-P182-P184-P148-P184-P413-P409-P410-P408-P407-P405-P406-P404-P226-P225-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P338-P340-P341-P342-P343-P344-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P330-P333-P332-P335-P334-P336-P337-P336-P337-P336-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P440-P396-P397-P398-P399-P394-P395-P392-P387-P390-P389-P393-P453-P452-P456-P455-P454-P458-P457-P459-P403-P402-P224-P401-P224-P400-P406-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P402-P403-P459-P457-P458-P461-P460-P463-P462-P465-P464-P109-P107-P184-P182-P148-P184-P148-P184-P413-P409-P413-P184-P148-P374-P369-P368-P361-P420-P426-P425-P426-P423-P427-P430-P320-P424-P324-P325-P358-P357-P359-P360-P449-P450-P448-P451-P190-P225-P226-P404-P406-P400-P401-P398-P397-P396-P440-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P454-P457-P459-P403-P402-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P406-P405-P407-P408-P410-P409-P412-P413-P412-P413-P184-P182-P148-P374-P369-P368-P361-P420-P426-P425-P423-P427-P430-P320-P424-P324-P325-P358-P357-P359-P360-P449-P450-P448-P451-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P440-P396-P397-P398-P399-P394-P395-P392-P387-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P347-P346-P351-P352-P356-P317-P318-P314-P315-P312-P309-P310-P311-P313-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P326-P328-P327-P331-P330-P333-P332-P335-P334-P336-P339-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P392-P395-P394-P399-P398-P401-P400-P406-P405-P407-P408-P410-P409-P412-P413-P412-P411-P414-P417-P416-P415-P419-P425-P419-P418-P421-P391-P237-P319-P228-P233-P227-P189-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P329-P333-P329-P354-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P333-P330-P329-P330-P333-P330-P329-P330-P329-P330-P333-P330-P333-P329-P333-P329-P333-P330-P333-P329-P333-P329-P333-P330-P329-P330-P329-P330-P333-P330-P329-P333-P329-P330-P333-P332-P335-P334-P336-P339-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P381-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P438-P441-P443-P442-P445-P444-P447-P223-P446-P450-P449-P360-P359-P357
+    value: P4-P5-P7-P8-P9-P10-P11-P12-P13-P22-P23-P24-P25-P28-P35-P36-P37-P38-P42-P40-P33-P34-P49-P51-P43-P45-P47-P48-P41-P26-P44-P32-P31-P39-P29-P25-P27-P21-P20-P19-P17-P18-P6-P4
     valuetype: str
     mode: text
     rows: 4
@@ -2343,36 +2576,112 @@ ningbo_merchant_ship_4:
   Enable: *id080
   Status: *id081
   NextRun: *id082
-reserved_yingtianfu:
-  Names: &id083
+yingtian_shop_products:
+  TeaOil: &yingtian_shop_product
+    type: checkbox
+    value: false
+    option:
+    - true
+    - false
+  BambooWeaving: *yingtian_shop_product
+  JiaWine: *yingtian_shop_product
+  Bonsai: *yingtian_shop_product
+  WoodCarving: *yingtian_shop_product
+  BambooCarving: *yingtian_shop_product
+  BrickCarving: *yingtian_shop_product
+  StoneCarving: *yingtian_shop_product
+yingtian_shop_yabizhai:
+  Enable: *id080
+  Status: *id081
+  NextRun: *id082
+yingtian_shop_dianmohang:
+  Enable: *id080
+  Status: *id081
+  NextRun: *id082
+yingtian_shop_chengxinzhige:
+  Enable: *id080
+  Status: *id081
+  NextRun: *id082
+yingtian_shop_zhenyantang:
+  Enable: *id080
+  Status: *id081
+  NextRun: *id082
+hangzhou_trade_post_settings:
+  PreferredResidents:
     type: textarea
     value: ''
     valuetype: str
     mode: text
-reserved_suzhoufu:
-  Names: *id083
-reserved_hangzhoufu:
-  Names: *id083
-reserved_songjiangfu:
-  Names: *id083
-reserved_huizhoufu:
-  Names: *id083
-reserved_yangzhoufu:
-  Names: *id083
-reserved_shaoxingfu:
-  Names: *id083
-reserved_ningbofu:
-  Names: *id083
-reserved_jimingshan:
-  Names: *id083
-reserved_jiangningxian:
-  Names: *id083
-reserved_baixuezhen:
-  Names: *id083
-reserved_zongyingdao:
-  Names: *id083
-reserved_longgong:
-  Names: *id083
+hangzhou_trade_post_ordinary:
+  Enable: &hangzhou_trade_enable
+    type: checkbox
+    value: false
+    option:
+    - true
+    - false
+  Tier: &hangzhou_trade_tier
+    type: select
+    value: 1
+    option:
+    - 1
+    - 2
+    - 3
+    - 4
+  Status: *id081
+  NextRun: *id082
+hangzhou_trade_post_building:
+  Enable: *hangzhou_trade_enable
+  Tier: *hangzhou_trade_tier
+  Status: *id081
+  NextRun: *id082
+hangzhou_trade_post_specialty:
+  Enable: *hangzhou_trade_enable
+  Tier: *hangzhou_trade_tier
+  Status: *id081
+  NextRun: *id082
+hangzhou_trade_post_convenience:
+  Enable: *hangzhou_trade_enable
+  Tier: *hangzhou_trade_tier
+  Status: *id081
+  NextRun: *id082
+hangzhou_trade_post_culture:
+  Enable: *hangzhou_trade_enable
+  Tier: *hangzhou_trade_tier
+  Status: *id081
+  NextRun: *id082
+reserved_global:
+  Rules:
+    type: textarea
+    value: ''
+    valuetype: str
+    mode: text
+shaoxing_trade_house:
+  Mode:
+    type: select
+    value: serve_and_restock
+    option:
+    - serve_and_restock
+    - serve_only
+    - restock_only
+    - rich_only
+  OnlyWhenReady:
+    type: checkbox
+    value: false
+    option:
+    - true
+    - false
+  GlobalRestock:
+    type: checkbox
+    value: false
+    option:
+    - true
+    - false
+  Status:
+    type: textarea
+    value: 未运行
+    rows: 2
+    code: false
+    display: disabled
 shaoxing_furniture_shop:
   UseSpecialTask:
     type: checkbox
@@ -2384,41 +2693,53 @@ shaoxing_furniture_shop:
     type: textarea
     value: 未运行
     display: disabled
-yingtian_inn:
-  Action:
+CrabFieldProduction:
+  Mode:
     type: select
-    value: auto
+    value: vegetables
+    option: [vegetables, cotton, alternate]
+baixuezhen_hot_spring:
+  Recipe:
+    type: input
+    value: 生姜
+    valuetype: str
+    validate: '\s*(?:草本|薄荷|生姜|枸杞|多彩)(?:[,，、\s]*(?:草本|薄荷|生姜|枸杞|多彩)){0,4}\s*'
+  Status:
+    type: textarea
+    value: 未检查
+    display: disabled
+  LastRun:
+    type: datetime
+    value: 2020-01-01 00:00:00
+    validate: datetime
+    display: disabled
+yingtian_inn:
+  Strategy:
+    type: select
+    value: classic
     option:
-    - auto
-    - enter_exit
-    - enter
-    - exit
+    - classic
+    - food_god
+  LastFoodGodCompleted:
+    value: ''
+    valuetype: str
+    display: disabled
+  FoodGodResumeAt:
+    value: ''
+    valuetype: str
+    display: disabled
   Status:
     value: 未检查
     display: disabled
 yingtian_inn_cooking:
-  Enable:
-    type: checkbox
-    value: false
-    option:
-    - true
-    - false
-  CheckInterval:
-    value: 5
-    validate: ([1-9]|[1-9][0-9]|[1-9][0-9]{2}|1[0-3][0-9]{2}|14[0-3][0-9]|1440)
   Status:
-    value: 未启用（框架待接入）
+    value: 未启用
     display: disabled
-  NextRun:
-    type: datetime
-    value: 2020-01-01 00:00:00
-    validate: datetime
-    display: disabled
-  LastCheck:
-    type: datetime
-    value: 2020-01-01 00:00:00
-    validate: datetime
-    display: disabled
+  WaitingSpices:
+    type: stored
+    value: ''
+    valuetype: str
+    display: hide
 yingtian_inn_diners:
   Enable:
     type: checkbox
@@ -2426,17 +2747,19 @@ yingtian_inn_diners:
     option:
     - true
     - false
-  CheckInterval:
-    value: 12
-    display: disabled
-  SaleWhitelist:
-    type: textarea
-    value: ''
-    valuetype: str
-    mode: text
+  UseDuster:
+    type: checkbox
+    value: true
+    option:
+    - true
+    - false
   Status:
-    value: 未启用（预备逻辑）
+    value: 未启用
     display: disabled
+  FollowUp:
+    type: stored
+    value: false
+    display: hide
   NextRun:
     type: datetime
     value: 2020-01-01 00:00:00
@@ -2479,9 +2802,11 @@ yingtian_inn_goods:
     validate: datetime
     display: disabled
   AttemptedSlot:
+    type: stored
     value: ''
     display: hide
   RetrySlot:
+    type: stored
     value: ''
     display: hide
 post_station_suzhou:

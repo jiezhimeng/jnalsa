@@ -64,6 +64,7 @@ class Screenshot(Adb, WSA, DroidCast, AScreenCap, Scrcpy, NemuIpc, LDOpenGL):
                 method = self.config.Emulator_ScreenshotMethod
             method = self.screenshot_methods.get(method, self.screenshot_adb)
             self.image = method()
+            self.screenshot_captured_at = time.monotonic()
 
             if self.config.Emulator_ScreenshotDedithering:
                 # This will take 40-60ms

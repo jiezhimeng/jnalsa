@@ -1,11 +1,20 @@
 # Translations web gui
 # This will insert to `config/i18n/{lang}.json`, under key `Gui`
 
-CornDryingMat:
-  City:
-  Countdown:
-  Disabled:
+Restart:
+  Next:
   Due:
+CityProduction:
+  ScanPending:
+  Empty:
+  Unhandled:
+  ScheduleName:
+  TradeGoodsScheduleName:
+  HuizhouSpecialtyScheduleName:
+  StatusName:
+  NextRunName:
+  GlobalDisabled:
+  Pending:
 
 Aside:
   Install:
@@ -64,6 +73,14 @@ Overview:
   NoTask:
   TaskRewardWaiting:
 
+AuxiliaryScan:
+  RunNow:
+  RunAll:
+  Disabled:
+  FirstScanPending:
+  Started:
+  Queued:
+  Busy:
 JiangnanLogout:
   Started:
   Busy:
@@ -81,6 +98,12 @@ TaskPriority:
   Status:
   Enabled:
   Disabled:
+
+TradeHouse:
+  Title:
+  Help:
+  Map:
+  MapUpstairs:
 
 JiangnanDebug:
   RuntimeSettings:

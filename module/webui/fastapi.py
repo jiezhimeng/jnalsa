@@ -3,8 +3,8 @@ Copy from pywebio.platform.fastapi
 """
 import os
 import secrets
+import time
 import re
-from pathlib import Path
 
 import uvicorn
 from pywebio.platform.fastapi import (STATIC_PATH, Session, cdn_validation,
@@ -19,20 +19,17 @@ from starlette.responses import FileResponse, PlainTextResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
+from module.jiangnan.asset_paths import ASSET_ROOT, CANAL_MAP_DIR, INN_MAP_DIR, INN_MAP_STATE_DIR
 
-CANAL_MAP_DIR = (
-    Path(__file__).resolve().parents[2]
-    / "assets" / "jiangnan" / "grand_canal" / "map"
-)
 
-INN_MAP_DIR = Path(__file__).resolve().parents[2] / 'assets' / 'jiangnan' / 'inn' / 'map'
-INN_MAP_STATE_DIR = Path(__file__).resolve().parents[2] / 'log' / 'inn_map'
+async def map_theme_asset(request):
+    return FileResponse(ASSET_ROOT / 'map-theme.css', media_type='text/css')
 
 
 async def inn_map_asset(request):
     """Expose only bundled map files and isolated, read-only observations."""
     name = request.path_params['asset']
-    if name in {'overview.html', 'viewer.js', 'viewer.css', 'panorama.png'}:
+    if name in {'overview.html', 'viewer.js', 'viewer.css', 'foundation.webp'}:
         path = INN_MAP_DIR / name
     elif re.fullmatch(r'state-[0-9a-f]{16}\.json', name):
         path = INN_MAP_STATE_DIR / name
@@ -67,7 +64,7 @@ class HeaderMiddleware(BaseHTTPMiddleware):
 
 
 async def monitor_snapshot(request):
-    """返回指定实例最近一次设备截图，由浏览器每秒刷新一次。"""
+    """返回任务最近一次截图，可见页面仅续期转发，不触发设备取图。"""
     # 延迟导入以避免 process_manager -> setting -> webui 的循环依赖。
     from module.webui.process_manager import ProcessManager
 
@@ -86,9 +83,19 @@ async def monitor_snapshot(request):
         "Pragma": "no-cache",
         "X-Content-Type-Options": "nosniff",
     }
-    image = manager.latest_screenshot
-    if not manager.monitor_enabled or not image:
+    if not manager.monitor_enabled:
         return Response(status_code=204, headers=headers)
+    now = time.monotonic()
+    if now >= getattr(manager, '_monitor_renew_at', 0):
+        manager._monitor_until.value = now + 3.0
+        manager._monitor_renew_at = now + 0.5
+    image = manager.latest_screenshot
+    if not image:
+        return Response(status_code=204, headers=headers)
+    stamp = str(manager.latest_screenshot_time)
+    if request.query_params.get("after") == stamp:
+        return Response(status_code=204, headers=headers)
+    headers["X-Frame-Time"] = stamp
     return Response(content=image, media_type="image/jpeg", headers=headers)
 
 
@@ -106,6 +113,7 @@ def asgi_app(
     if cdn is False:
         cdn = "pywebio_static"
     routes = [
+        Route("/map-theme.css", map_theme_asset),
         Route("/inn-map/{asset:path}", inn_map_asset),
         Route("/monitor/{config_name:str}.jpg", monitor_snapshot),
         Route("/canal-map/{asset:path}", canal_map_asset),

@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宁波府地块地图</title>
+<style>
+  * { box-sizing: border-box }
+  main { width: min(1600px, 100%); margin: auto }
+  .board { min-width: 0 }
+  .map-wrap { position: relative; background: #f0f3ea }
+  canvas { width: 100%; height: 100%; display: block; touch-action: none }
+  .save, .status { display: flex; align-items: center; flex-wrap: wrap; gap: 6px }
+  .status { justify-content: space-between; padding: 6px var(--map-gutter) 8px; color: var(--muted); font-size: 12px }
+  .save button { min-height: 26px; padding: 2px 8px }
+  #notice { color: var(--map-jade) }
+  #notice.error, #save-state.error { color: var(--map-error) }
+  [hidden] { display: none !important }
+</style>
+<link rel="stylesheet" href="../../../map-theme.css">
+</head>
+<body class="map-shell">
+<main>
+  <section class="board" aria-label="地图编辑器">
+    <header id="map-heading" class="map-heading" hidden>
+      <strong id="map-title"></strong><span id="map-summary"></span>
+      <div class="map-zoom" aria-label="地图缩放">
+        <button id="minus" type="button" aria-label="缩小">−</button>
+        <button id="plus" type="button" aria-label="放大">＋</button>
+        <button id="fit" type="button">全图</button>
+      </div>
+    </header>
+    <div class="map-toolbar">
+      <button id="edit-layout" type="button" aria-pressed="false" aria-controls="layout-tools">编辑布局</button>
+      <div class="map-actions" id="views" aria-label="地图视角">
+        <button type="button" data-view="plan" aria-pressed="true">俯视</button>
+        <button type="button" data-view="iso" aria-pressed="false">斜视</button>
+      </div>
+    </div>
+    <div class="map-edit-tools" id="layout-tools" hidden>
+      <div class="map-actions" id="tools" aria-label="编辑工具">
+        <button type="button" data-tool="select" aria-pressed="false">选择／移动</button>
+        <button type="button" data-tool="plot" aria-pressed="false">加地块</button>
+        <button type="button" data-tool="road" aria-pressed="false">画小路</button>
+        <button type="button" data-tool="erase" aria-pressed="false">擦除</button>
+      </div>
+      <div class="map-actions" id="plot-actions" aria-label="地块操作">
+        <button id="mark" type="button">设为搜索起点</button>
+        <button id="rotate" type="button" hidden>旋转农田</button>
+      </div>
+      <div class="map-actions" aria-label="编辑历史">
+        <button id="undo" type="button" title="Ctrl + Z">撤销</button>
+        <button id="redo" type="button" title="Ctrl + Shift + Z">重做</button>
+      </div>
+    </div>
+    <div class="map-wrap map-canvas">
+      <canvas id="map" tabindex="0" aria-label="宁波府网格地图，紫色箭头表示生产顺序"></canvas>
+    </div>
+  </section>
+  <div class="map-feedback status">
+    <span id="notice" role="status" aria-live="polite"></span>
+    <div class="save">
+      <span id="save-state" role="status" aria-live="polite">本地自动保存</span>
+      <button id="retry-save" type="button" hidden>重试</button>
+    </div>
+  </div>
+</main>
+<script id="ningbo-map-data" type="application/json"><!--NINGBO_MAP_DATA--></script>
+<script>
+"use strict";
+
+const root = typeof mapRoot === "undefined" ? document : mapRoot;
+const byId = (id) => root.getElementById(id);
+const cellKey = (x, y) => `${x},${y}`;
+const label = (id) => "P" + String(id).padStart(2, "0");
+const validPosition = (n) => Number.isInteger(n) && n >= -1000 && n <= 998;
+const types = new Set(["plot", "building", "partial"]);
+const { original, layout, callbackId, title, key, island } = root === document
+  ? JSON.parse(byId("ningbo-map-data").textContent) : seed;
+const songjiang = key === "songjiang";
+const cropName = songjiang ? "农田" : "竹林";
+const maxPlots = songjiang ? 28 : 5000;
+const landIndex = island ? new Set(island.land.map(([x, y]) => cellKey(x, y))) : null;
+const isLand = (cell) => !landIndex || landIndex.has(cell);
+const widthOf = (plot) => plot.w ?? 2;
+const heightOf = (plot) => plot.h ?? 2;
+const fixedPlot = (plot) => songjiang && plot?.id === original.marker;
+const canEdit = typeof callbackId === "string" && callbackId.length > 0;
+const undoStack = [];
+const redoStack = [];
+const canvas = byId("map");
+const context = canvas.getContext("2d");
+const view = { mode: songjiang ? "iso" : "plan", scale: 20, fitScale: 20, x: 0, y: 0, width: 0, height: 0, dpr: 1, fitted: true };
+let map = validateLayout(layout);
+let selectedId = map.marker;
+let revision = 0;
+let saveTimer;
+let tool = "pan";
+let editing = false;
+let gesture = null;
+let hover = null;
+let spaceHeld = false;
+let paintFrame = null;
+let roadIndex = new Set();
+
+function bambooIds(layout) {
+  return new Set(layout.plots.filter(plot => plot.type === "plot").map(plot => plot.id));
+}
+
+function validateRoute(route, layout) {
+  const ids = bambooIds(layout);
+  if (!Array.isArray(route) || !ids.has(layout.marker)) {
+    throw new Error("生产顺序格式无效，搜索标记须指向农田或竹林。");
+  }
+  if (route.some(id => !ids.has(id))) throw new Error(`生产顺序包含不存在或非${cropName}的地块。`);
+  if (new Set(route).size !== route.length) throw new Error("生产顺序有重复地块。");
+  if (route.length !== ids.size) throw new Error(`生产顺序须包含全部 ${ids.size} 块${cropName}。`);
+  return route;
+}
+
+function validateLayout(layout) {
+  if (!layout || layout.version !== 1 || !Array.isArray(layout.plots) || !Array.isArray(layout.roads) ||
+      layout.plots.length < 1 || layout.plots.length > maxPlots || layout.roads.length > 20000) {
+    throw new Error("布局文件格式不正确。");
+  }
+  const cells = new Set();
+  const ids = new Set();
+  for (const plot of layout.plots) {
+    if (!plot || !Number.isInteger(plot.id) || plot.id < 1 || plot.id >= 1000000 ||
+        ids.has(plot.id) || !validPosition(plot.x) || !validPosition(plot.y) || !types.has(plot.type)) {
+      throw new Error("地块编号、类型或坐标无效。");
+    }
+    if (songjiang && (plot.type !== "plot" || !((plot.w === 2 && plot.h === 3) || (plot.w === 3 && plot.h === 2)))) {
+      throw new Error("松江农田必须是 2×3 或 3×2。");
+    }
+    if (!songjiang && ((plot.w ?? 2) !== 2 || (plot.h ?? 2) !== 2)) throw new Error("宁波地块须为 2×2。");
+    ids.add(plot.id);
+    for (const cell of plotCells(plot.x, plot.y, widthOf(plot), heightOf(plot))) {
+      if (cells.has(cell) || !isLand(cell)) throw new Error("地块重叠或超出可建范围。");
+      cells.add(cell);
+    }
+  }
+  const occupiedRoads = new Set();
+  for (const road of layout.roads) {
+    if (!Array.isArray(road) || road.length !== 2 || !road.every(validPosition)) {
+      throw new Error("小路坐标无效。");
+    }
+    const key = cellKey(...road);
+    if (cells.has(key) || occupiedRoads.has(key) || !isLand(key)) throw new Error("小路重叠或超出可建范围。");
+    occupiedRoads.add(key);
+  }
+  if (!ids.has(layout.marker)) throw new Error("文件需要指定一个有效的特殊标记。");
+  if (songjiang) {
+    const anchor = original.plots.find(plot => plot.id === original.marker);
+    const marker = layout.plots.find(plot => plot.id === layout.marker);
+    if (["id", "x", "y", "w", "h"].some(field => anchor[field] !== marker[field])) {
+      throw new Error("桥边搜索起点 P27 按截图校准，不能改动。");
+    }
+  }
+  if (!Number.isInteger(layout.nextId) || layout.nextId <= Math.max(...ids) || layout.nextId > 1000000) {
+    throw new Error("文件中的下一地块编号无效。");
+  }
+  const route = layout.route === undefined ? [] : layout.route;
+  if (!Array.isArray(route) || route.length) validateRoute(route, layout);
+  return { ...layout, route };
+}
+
+function showSaveState(message, error = false, retry = false) {
+  const state = byId("save-state");
+  state.textContent = message;
+  state.classList.toggle("error", error);
+  byId("retry-save").hidden = !retry;
+}
+
+function autosave() {
+  if (!canEdit) return;
+  clearTimeout(saveTimer);
+  showSaveState("正在保存…");
+  try {
+    const web = root === document ? window.parent : window;
+    web.WebIO.pushData({ revision, layout: map }, callbackId);
+    saveTimer = setTimeout(() => showSaveState("未收到保存确认", true, true), 10000);
+  } catch {
+    showSaveState("保存失败", true, true);
+  }
+}
+
+function layoutSaved(saved, status, route) {
+  if (saved !== revision) return;
+  clearTimeout(saveTimer);
+  if (status === "saved") {
+    if (Array.isArray(route)) {
+      map = { ...map, route };
+      updatePanels();
+    }
+    showSaveState("已保存到本地");
+  }
+  else if (status === "conflict") showSaveState("本地布局已更新，请重新打开地图后再编辑", true);
+  else showSaveState("保存失败", true, true);
+}
+if (root === document) window.ningboLayoutSaved = layoutSaved;
+else mapHost.layoutSaved = layoutSaved;
+byId("retry-save").onclick = autosave;
+
+function notify(message, error = false) {
+  const status = byId("notice");
+  status.textContent = message;
+  status.classList.toggle("error", error);
+}
+
+function changeLayout(next, message, selection = selectedId) {
+  if (!canEdit) return;
+  if (songjiang) {
+    try {
+      next = validateLayout({ ...next, route: [] });
+    } catch (error) {
+      notify(error.message, true);
+      return;
+    }
+  }
+  undoStack.push({ map, selection: selectedId });
+  if (undoStack.length > 80) undoStack.shift();
+  redoStack.length = 0;
+  installLayout(next, selection, message);
+}
+
+function installLayout(next, selection, message) {
+  map = { ...next, route: [] };
+  revision += 1;
+  selectedId = map.plots.some((plot) => plot.id === selection) ? selection : map.marker;
+  notify(message);
+  updatePanels();
+  autosave();
+}
+
+function restore(from, to, message) {
+  if (gesture || !from.length) return;
+  to.push({ map, selection: selectedId });
+  const last = from.pop();
+  installLayout(last.map, last.selection, message);
+}
+
+function selectedPlot() {
+  return map.plots.find((plot) => plot.id === selectedId);
+}
+
+function selectPlot(plot) {
+  selectedId = plot?.id ?? null;
+  updatePlotActions();
+  requestPaint();
+}
+
+function updatePanels() {
+  roadIndex = new Set(map.roads.map(([x, y]) => cellKey(x, y)));
+  if (songjiang) {
+    const summary = `${map.plots.length} / 28 块一级改良农田 · 紫线为生产顺序`;
+    byId("map-summary").textContent = map.plots.length === 28 ? summary : `${summary} · 补齐 28 块后才会运行`;
+  } else byId("map-summary").textContent = `${map.route.length || map.plots.filter(p => p.type === "plot").length} 片竹林 · 紫线为生产顺序`;
+  byId("undo").disabled = !undoStack.length;
+  byId("redo").disabled = !redoStack.length;
+  updatePlotActions();
+  requestPaint();
+}
+
+function updatePlotActions() {
+  const plot = selectedPlot();
+  byId("plot-actions").hidden = !plot;
+  byId("rotate").disabled = !canEdit || fixedPlot(plot);
+  byId("mark").disabled = !canEdit || plot?.type !== "plot" || plot.id === map.marker;
+}
+
+function plotCells(x, y, width = 2, height = 2) {
+  const cells = [];
+  for (let col = x; col < x + width; col++) {
+    for (let row = y; row < y + height; row++) cells.push(cellKey(col, row));
+  }
+  return cells;
+}
+
+function plotAt(point) {
+  return map.plots.find(plot => point.x >= plot.x && point.x < plot.x + widthOf(plot) &&
+    point.y >= plot.y && point.y < plot.y + heightOf(plot));
+}
+
+function canPlace(x, y, ignoreId, width = 2, height = 2) {
+  return validPosition(x) && validPosition(y) &&
+    !map.plots.some(plot => plot.id !== ignoreId && x < plot.x + widthOf(plot) && x + width > plot.x &&
+      y < plot.y + heightOf(plot) && y + height > plot.y) &&
+    plotCells(x, y, width, height).every(cell => !roadIndex.has(cell) && isLand(cell));
+}
+
+function movePlot(plot, x, y) {
+  if (fixedPlot(plot) || (plot.x === x && plot.y === y)) return;
+  if (!canPlace(x, y, plot.id, widthOf(plot), heightOf(plot))) {
+    notify("这个位置超出范围，或与地块、小路重叠。", true);
+    return;
+  }
+  const plots = map.plots.map((item) => item.id === plot.id ? { ...item, x, y } : item);
+  const offset = songjiang ? 0 : 1;
+  changeLayout({ ...map, plots }, `已移动 ${label(plot.id)} 到 (${x + offset}, ${y + offset})。`, plot.id);
+}
+
+function newPlotAt(x, y) {
+  const rectangle = { id: map.nextId, x, y, type: "plot" };
+  if (!songjiang) return rectangle;
+  if (canPlace(x, y, undefined, 3, 2)) return { ...rectangle, w: 3, h: 2 };
+  return { ...rectangle, w: 2, h: 3 };
+}
+
+function rotatePlot(plot) {
+  if (!songjiang || fixedPlot(plot)) return;
+  if (!canPlace(plot.x, plot.y, plot.id, plot.h, plot.w)) {
+    notify("旋转后超出可建范围或有重叠。", true);
+    return;
+  }
+  const plots = map.plots.map(item => item.id === plot.id ? { ...item, w: plot.h, h: plot.w } : item);
+  changeLayout({ ...map, plots }, `已旋转 ${label(plot.id)}。`);
+}
+
+function addPlot(x, y) {
+  if (map.plots.length >= maxPlots || map.nextId >= 1000000) {
+    notify("已达到地块数量上限。", true);
+    return;
+  }
+  const plot = newPlotAt(x, y);
+  if (!canPlace(x, y, undefined, widthOf(plot), heightOf(plot))) {
+    notify(`请选择能放下 ${songjiang ? "2×3 或 3×2" : "2×2"} 地块的空位。`, true);
+    return;
+  }
+  changeLayout({ ...map, plots: [...map.plots, plot], nextId: plot.id + 1 }, `已新增 ${label(plot.id)}。`, plot.id);
+}
+
+function removePlot(plot) {
+  if (fixedPlot(plot)) return;
+  if (plot.id === map.marker) {
+    notify("请先把特殊标记移到另一块地。", true);
+    return;
+  }
+  changeLayout({ ...map, plots: map.plots.filter(({ id }) => id !== plot.id) }, `已删除 ${label(plot.id)}。`);
+}
+
+function project(x, y) {
+  if (songjiang && view.mode === "iso") return [(x - y) * .8, (x + y) * .4];
+  return view.mode === "plan" ? [x, y] : [(x + y) * .8, (y - x) * .4];
+}
+
+function screen(x, y) {
+  const [u, v] = project(x, y);
+  return [view.x + u * view.scale, view.y + v * view.scale];
+}
+
+function world(px, py) {
+  const u = (px - view.x) / view.scale;
+  const v = (py - view.y) / view.scale;
+  if (songjiang && view.mode === "iso") return { x: u / 1.6 + v / .8, y: v / .8 - u / 1.6 };
+  return view.mode === "plan" ? { x: u, y: v } : { x: u / 1.6 - v / .8, y: u / 1.6 + v / .8 };
+}
+
+function fitView() {
+  const points = [];
+  const include = (x, y, w, h) => points.push(project(x, y), project(x + w, y + h), project(x + w, y), project(x, y + h));
+  for (const plot of map.plots) include(plot.x, plot.y, widthOf(plot), heightOf(plot));
+  for (const [x, y] of island ? [...island.land, ...island.bridges] : map.roads) include(x, y, 1, 1);
+  let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+  for (const [x, y] of points) {
+    left = Math.min(left, x);
+    right = Math.max(right, x);
+    top = Math.min(top, y);
+    bottom = Math.max(bottom, y);
+  }
+  const inset = view.width < 520 ? 12 : 27;
+  view.fitScale = Math.min((view.width - inset * 2) / (right - left), (view.height - inset * 2) / (bottom - top), 65);
+  view.scale = view.fitScale;
+  view.x = (view.width - (left + right) * view.scale) / 2;
+  view.y = (view.height - (top + bottom) * view.scale) / 2;
+  view.fitted = true;
+  requestPaint();
+}
+
+function zoomAt(factor, x = view.width / 2, y = view.height / 2) {
+  const minScale = Math.min(view.fitScale * .45, 5);
+  const scale = Math.max(minScale, Math.min(115, view.scale * factor));
+  const ratio = scale / view.scale;
+  view.x = x - (x - view.x) * ratio;
+  view.y = y - (y - view.y) * ratio;
+  view.scale = scale;
+  view.fitted = false;
+  requestPaint();
+}
+
+function resizeMap() {
+  const { width, height } = canvas.getBoundingClientRect();
+  if (width < 30 || height < 90) return;
+  view.x += (width - view.width) / 2;
+  view.y += (height - view.height) / 2;
+  view.width = width;
+  view.height = height;
+  view.dpr = Math.min(window.devicePixelRatio || 1, 3);
+  canvas.width = Math.round(width * view.dpr);
+  canvas.height = Math.round(height * view.dpr);
+  if (view.fitted) fitView();
+  else requestPaint();
+}
+
+function requestPaint() {
+  if (paintFrame !== null) return;
+  paintFrame = requestAnimationFrame(() => {
+    paintFrame = null;
+    paint();
+  });
+}
+
+function pathBox(x, y, width, height = width) {
+  context.beginPath();
+  context.moveTo(...screen(x, y));
+  context.lineTo(...screen(x + width, y));
+  context.lineTo(...screen(x + width, y + height));
+  context.lineTo(...screen(x, y + height));
+  context.closePath();
+}
+
+function line(x1, y1, x2, y2) {
+  context.moveTo(...screen(x1, y1));
+  context.lineTo(...screen(x2, y2));
+}
+
+function drawGrid() {
+  const corners = [world(0, 0), world(view.width, 0), world(0, view.height), world(view.width, view.height)];
+  const step = view.scale >= 10 ? 1 : view.scale >= 4 ? 2 : Math.max(5, 5 * Math.ceil(1 / view.scale));
+  const x0 = step * Math.floor(Math.min(...corners.map(({ x }) => x)) / step);
+  const y0 = step * Math.floor(Math.min(...corners.map(({ y }) => y)) / step);
+  const x1 = Math.max(...corners.map(({ x }) => x)) + step;
+  const y1 = Math.max(...corners.map(({ y }) => y)) + step;
+  context.lineWidth = 1;
+  context.strokeStyle = "#e1e7db";
+  context.beginPath();
+  for (let x = x0; x <= x1; x += step) line(x, y0, x, y1);
+  for (let y = y0; y <= y1; y += step) line(x0, y, x1, y);
+  context.stroke();
+}
+
+function drawIsland() {
+  context.fillStyle = "#e0eef1";
+  context.fillRect(0, 0, view.width, view.height);
+  context.fillStyle = "#fbf1d9";
+  context.strokeStyle = "#dcd1b5";
+  context.lineWidth = .75;
+  for (const [x, y] of island.land) {
+    pathBox(x, y, 1);
+    context.fill();
+    context.stroke();
+  }
+  context.fillStyle = "#74868c";
+  for (const [x, y] of island.bridges) {
+    pathBox(x, y, 1);
+    context.fill();
+  }
+}
+
+function drawRoads() {
+  context.lineWidth = .8;
+  context.strokeStyle = "#c7b38f";
+  context.fillStyle = "#e1d1b2";
+  for (const [x, y] of map.roads) {
+    const key = cellKey(x, y);
+    if (gesture?.kind === "erase-road" && gesture.cells.has(key)) continue;
+    pathBox(x, y, 1);
+    context.fill();
+  }
+  context.beginPath();
+  for (const [x, y] of map.roads) {
+    if (gesture?.kind === "erase-road" && gesture.cells.has(cellKey(x, y))) continue;
+    if (!roadIndex.has(cellKey(x - 1, y))) line(x, y, x, y + 1);
+    if (!roadIndex.has(cellKey(x + 1, y))) line(x + 1, y, x + 1, y + 1);
+    if (!roadIndex.has(cellKey(x, y - 1))) line(x, y, x + 1, y);
+    if (!roadIndex.has(cellKey(x, y + 1))) line(x, y + 1, x + 1, y + 1);
+  }
+  context.stroke();
+}
+
+function drawPlot(plot, { preview = false, valid = true, dim = false } = {}) {
+  const { x, y, id, type } = plot;
+  const marked = id === map.marker && !dim;
+  const selected = id === selectedId;
+  context.save();
+  context.globalAlpha = dim ? .36 : preview ? .76 : 1;
+  const width = widthOf(plot);
+  const height = heightOf(plot);
+  pathBox(x, y, width, height);
+  context.fillStyle = marked ? "#f5dfbd" : type === "partial" ? "#eef0e3" : type === "building" ? "#d6e7e4" : "#dce9dc";
+  if (preview && !valid) context.fillStyle = "#efbab0";
+  context.fill();
+  context.lineWidth = selected || marked ? 2 : 1;
+  context.strokeStyle = marked ? "#aa4d23" : selected ? "#2b6957" : "#839e8c";
+  if (preview && !valid) context.strokeStyle = "#9c351f";
+  if (type === "partial" || preview) context.setLineDash([4, 3]);
+  context.stroke();
+  context.setLineDash([]);
+  if (view.scale > 14) {
+    context.beginPath();
+    for (let col = 1; col < width; col++) line(x + col, y, x + col, y + height);
+    for (let row = 1; row < height; row++) line(x, y + row, x + width, y + row);
+    context.strokeStyle = marked ? "#d3a87d" : "#bed1bf";
+    context.lineWidth = .65;
+    context.stroke();
+  }
+  context.restore();
+}
+
+function drawPlotLabel(plot) {
+  const { x, y, id } = plot;
+  const marked = id === map.marker;
+  const selected = id === selectedId;
+  const [cx, cy] = screen(x + widthOf(plot) / 2, y + heightOf(plot) / 2);
+  context.save();
+  if (marked) {
+    const radius = Math.max(4, Math.min(view.scale * .21, 10));
+    context.fillStyle = "#b75226";
+    context.beginPath();
+    context.moveTo(cx, cy - radius - 4);
+    context.lineTo(cx + radius, cy - 4);
+    context.lineTo(cx, cy + radius - 4);
+    context.lineTo(cx - radius, cy - 4);
+    context.closePath();
+    context.fill();
+  }
+  if (id && view.scale > (songjiang ? 7 : 11)) {
+    const fontSize = Math.round(Math.max(9, Math.min(13, view.scale * .49)));
+    const offset = marked ? Math.max(8, fontSize * .68) : 0;
+    context.font = `${marked || selected ? 700 : 600} ${fontSize}px "Segoe UI", sans-serif`;
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.lineWidth = 2.5;
+    context.lineJoin = "round";
+    context.strokeStyle = marked ? "#f5dfbd" : "#e2eee1";
+    context.strokeText(label(id), cx, cy + offset);
+    context.fillStyle = marked ? "#75350e" : "#32574a";
+    context.fillText(label(id), cx, cy + offset);
+  }
+  context.restore();
+}
+
+function drawRoute() {
+  if (map.route.length < 2) return;
+  const byPlotId = new Map(map.plots.map(plot => [plot.id, plot]));
+  const points = map.route.map(id => {
+    const plot = byPlotId.get(id);
+    return screen(plot.x + widthOf(plot) / 2, plot.y + heightOf(plot) / 2);
+  });
+  context.save();
+  context.strokeStyle = "#6c4aaf";
+  context.lineWidth = 2;
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  context.beginPath();
+  context.moveTo(...points[0]);
+  for (const point of points.slice(1)) context.lineTo(...point);
+  for (let i = 1; i < points.length; i++) {
+    const [x, y] = points[i - 1];
+    const dx = points[i][0] - x;
+    const dy = points[i][1] - y;
+    const length = Math.hypot(dx, dy);
+    if (length < 11) continue;
+    const tx = x + dx * .66;
+    const ty = y + dy * .66;
+    const ux = dx / length;
+    const uy = dy / length;
+    context.moveTo(tx - ux * 5 - uy * 3, ty - uy * 5 + ux * 3);
+    context.lineTo(tx, ty);
+    context.lineTo(tx - ux * 5 + uy * 3, ty - uy * 5 - ux * 3);
+  }
+  context.stroke();
+  context.restore();
+}
+
+function previewCell(x, y, valid) {
+  pathBox(x, y, 1);
+  context.fillStyle = valid ? "#bda87e" : "#d78570";
+  context.globalAlpha = .66;
+  context.fill();
+  context.globalAlpha = 1;
+}
+
+function paint() {
+  context.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+  context.clearRect(0, 0, view.width, view.height);
+  if (island) drawIsland();
+  else drawGrid();
+  drawRoads();
+  const moved = gesture?.kind === "move" && gesture.active ? gesture : null;
+  for (const plot of map.plots) drawPlot(plot, { dim: moved?.plot.id === plot.id });
+  drawRoute();
+  for (const plot of map.plots) {
+    if (moved?.plot.id !== plot.id) drawPlotLabel(plot);
+  }
+  if (moved) {
+    const preview = { ...moved.plot, x: moved.x, y: moved.y };
+    drawPlot(preview, { preview: true, valid: canPlace(moved.x, moved.y, preview.id, widthOf(preview), heightOf(preview)) });
+    drawPlotLabel(preview);
+  }
+  if (gesture?.kind === "road") {
+    for (const [x, y] of gesture.cells.values()) previewCell(x, y, true);
+  }
+  if (hover && !gesture) {
+    const x = Math.floor(hover.x);
+    const y = Math.floor(hover.y);
+    if (tool === "plot") {
+      const plot = newPlotAt(x, y);
+      drawPlot(plot, { preview: true, valid: map.plots.length < maxPlots && canPlace(x, y, undefined, widthOf(plot), heightOf(plot)) });
+    }
+    if (tool === "road") previewCell(x, y, canDrawRoad(x, y));
+    if (tool === "erase" && roadIndex.has(cellKey(x, y))) previewCell(x, y, false);
+  }
+
+}
+
+function updateCursor() {
+  if (gesture?.kind === "pan" || (gesture?.kind === "move" && gesture.active)) canvas.style.cursor = "grabbing";
+  else if (tool === "pan" || spaceHeld) canvas.style.cursor = "grab";
+  else if (tool === "select") {
+    const plot = hover && plotAt(hover);
+    canvas.style.cursor = plot ? (fixedPlot(plot) ? "default" : "move") : "grab";
+  }
+  else canvas.style.cursor = "crosshair";
+}
+
+function setTool(next) {
+  if (gesture) return;
+  tool = next;
+  hover = null;
+  for (const button of root.querySelectorAll("[data-tool]")) button.setAttribute("aria-pressed", button.dataset.tool === tool);
+  notify("");
+  updateCursor();
+  requestPaint();
+}
+
+function pointerPosition(event) {
+  const rect = canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+  return { x, y, world: world(x, y) };
+}
+
+function canDrawRoad(x, y) {
+  return validPosition(x) && validPosition(y) && isLand(cellKey(x, y)) && !plotAt({ x: x + .5, y: y + .5 });
+}
+
+function paintStroke(point) {
+  const current = { x: Math.floor(point.x), y: Math.floor(point.y) };
+  const previous = gesture.lastCell ?? current;
+  let { x, y } = previous;
+  const dx = Math.abs(current.x - x);
+  const dy = Math.abs(current.y - y);
+  const sx = Math.sign(current.x - x);
+  const sy = Math.sign(current.y - y);
+  function addCell() {
+    const key = cellKey(x, y);
+    if (gesture.kind === "road" && canDrawRoad(x, y) && !roadIndex.has(key)) gesture.cells.set(key, [x, y]);
+    if (gesture.kind === "erase-road" && roadIndex.has(key)) gesture.cells.set(key, [x, y]);
+  }
+  addCell();
+  // Visit an edge-connected sequence even when the pointer moves diagonally.
+  let ix = 0, iy = 0;
+  while (ix < dx || iy < dy) {
+    if (ix < dx && (iy === dy || (ix + .5) * dy <= (iy + .5) * dx)) {
+      x += sx;
+      ix++;
+    } else {
+      y += sy;
+      iy++;
+    }
+    addCell();
+  }
+  gesture.lastCell = current;
+}
+
+canvas.addEventListener("pointerdown", (event) => {
+  if (gesture || (event.button !== 0 && event.button !== 1)) return;
+  const point = pointerPosition(event);
+  const plot = plotAt(point.world);
+  const base = { pointer: event.pointerId, start: point };
+  event.preventDefault();
+  canvas.focus({ preventScroll: true });
+  canvas.setPointerCapture(event.pointerId);
+  if (event.button === 1 || spaceHeld || tool === "pan" || (tool === "select" && !plot)) {
+    gesture = { ...base, kind: "pan", x: view.x, y: view.y };
+  } else if (tool === "select") {
+    selectPlot(plot);
+    gesture = { ...base, kind: fixedPlot(plot) ? "inspect" : "move", plot, x: plot.x, y: plot.y, active: false };
+  } else if (tool === "plot") {
+    gesture = { ...base, kind: "place" };
+  } else if (tool === "erase" && plot) {
+    gesture = { ...base, kind: "erase-plot", plot };
+  } else {
+    gesture = { ...base, kind: tool === "road" ? "road" : "erase-road", cells: new Map() };
+    paintStroke(point.world);
+  }
+  updateCursor();
+  requestPaint();
+});
+
+canvas.addEventListener("pointermove", (event) => {
+  const point = pointerPosition(event);
+  hover = point.world;
+  if (gesture?.pointer === event.pointerId) {
+    const dx = point.x - gesture.start.x;
+    const dy = point.y - gesture.start.y;
+    if (gesture.kind === "pan") {
+      view.x = gesture.x + dx;
+      view.y = gesture.y + dy;
+      view.fitted = false;
+    } else if (gesture.kind === "move") {
+      gesture.active ||= Math.hypot(dx, dy) > 4;
+      gesture.x = gesture.plot.x + Math.round(point.world.x - gesture.start.world.x);
+      gesture.y = gesture.plot.y + Math.round(point.world.y - gesture.start.world.y);
+    } else if (gesture.kind === "road" || gesture.kind === "erase-road") {
+      paintStroke(point.world);
+    }
+  }
+  updateCursor();
+  requestPaint();
+});
+
+canvas.addEventListener("pointerup", (event) => {
+  if (gesture?.pointer !== event.pointerId) return;
+  const point = pointerPosition(event);
+  const action = gesture;
+  if (action.cells) paintStroke(point.world);
+  gesture = null;
+  const click = Math.hypot(point.x - action.start.x, point.y - action.start.y) < 6;
+  if (action.kind === "move" && action.active) movePlot(action.plot, action.x, action.y);
+  if (action.kind === "pan" && click && tool === "select") selectPlot(null);
+  if (action.kind === "place" && click) addPlot(Math.floor(point.world.x), Math.floor(point.world.y));
+  if (action.kind === "erase-plot" && click) removePlot(action.plot);
+  if (action.kind === "road" && action.cells.size) {
+    if (action.cells.size + map.roads.length > 20000) notify("已达到小路数量上限。", true);
+    else changeLayout({ ...map, roads: [...map.roads, ...action.cells.values()] }, `已新增 ${action.cells.size} 格小路。`);
+  }
+  if (action.kind === "erase-road" && action.cells.size) {
+    const roads = map.roads.filter(([x, y]) => !action.cells.has(cellKey(x, y)));
+    changeLayout({ ...map, roads }, `已擦除 ${action.cells.size} 格小路。`);
+  }
+  updateCursor();
+  requestPaint();
+});
+
+function cancelPointer(event) {
+  if (gesture?.pointer !== event.pointerId) return;
+  gesture = null;
+  updateCursor();
+  requestPaint();
+}
+
+canvas.addEventListener("lostpointercapture", cancelPointer);
+canvas.addEventListener("pointercancel", cancelPointer);
+canvas.addEventListener("pointerleave", () => { hover = null; requestPaint(); });
+canvas.addEventListener("wheel", (event) => {
+  if (root !== document && !event.ctrlKey && !event.metaKey) return;
+  event.preventDefault();
+  if (gesture) return;
+  const point = pointerPosition(event);
+  zoomAt(Math.exp(-Math.sign(event.deltaY) * .17), point.x, point.y);
+}, { passive: false });
+
+byId("tools").addEventListener("click", (event) => {
+  const next = event.target.dataset.tool;
+  if (next) setTool(next);
+});
+byId("views").addEventListener("click", (event) => {
+  if (gesture || !event.target.dataset.view) return;
+  view.mode = event.target.dataset.view;
+  for (const button of root.querySelectorAll("[data-view]")) button.setAttribute("aria-pressed", button.dataset.view === view.mode);
+  fitView();
+});
+byId("plus").onclick = () => zoomAt(1.25);
+byId("minus").onclick = () => zoomAt(.8);
+byId("fit").onclick = fitView;
+byId("undo").onclick = () => restore(undoStack, redoStack, "已撤销。");
+byId("redo").onclick = () => restore(redoStack, undoStack, "已重做。");
+byId("rotate").onclick = () => {
+  const plot = selectedPlot();
+  if (plot) rotatePlot(plot);
+};
+byId("mark").onclick = () => {
+  if (songjiang) return;
+  const plot = selectedPlot();
+  if (plot?.type === "plot" && plot.id !== map.marker) {
+    changeLayout({ ...map, marker: plot.id }, `搜索起点已改为 ${label(plot.id)}。`);
+  }
+};
+
+function setEditing(enabled) {
+  if (gesture || !canEdit) return;
+  editing = enabled;
+  byId("edit-layout").setAttribute("aria-pressed", String(enabled));
+  byId("edit-layout").textContent = enabled ? "完成编辑" : "编辑布局";
+  byId("layout-tools").hidden = !enabled;
+  setTool(enabled ? "select" : "pan");
+}
+byId("edit-layout").onclick = () => setEditing(!editing);
+
+root.addEventListener("keydown", (event) => {
+  if (event.code === "Space" && event.target === canvas) {
+    event.preventDefault();
+    spaceHeld = true;
+    updateCursor();
+  }
+  if (!editing || event.target.matches("input, select, textarea")) return;
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
+    event.preventDefault();
+    if (event.shiftKey) restore(redoStack, undoStack, "已重做。");
+    else restore(undoStack, redoStack, "已撤销。");
+  }
+  if (event.key === "Escape") setEditing(false);
+});
+root.addEventListener("keyup", (event) => {
+  if (event.code === "Space") { spaceHeld = false; updateCursor(); }
+});
+canvas.addEventListener("blur", () => { spaceHeld = false; updateCursor(); });
+
+validateLayout(original);
+byId("map-heading").hidden = false;
+byId("map-title").textContent = songjiang ? `${title}地图` : "宁波竹林地图";
+byId("map").title = "拖动平移 · Ctrl／⌘ + 滚轮缩放";
+if (songjiang) {
+  canvas.setAttribute("aria-label", `${title}布局，紫色箭头表示生产顺序`);
+  byId("views").querySelector('[data-view="plan"]').setAttribute("aria-pressed", "false");
+  byId("views").querySelector('[data-view="iso"]').setAttribute("aria-pressed", "true");
+  byId("tools").querySelector('[data-tool="plot"]').textContent = "加农田";
+  byId("rotate").hidden = false;
+  byId("mark").hidden = true;
+}
+updatePanels();
+byId("edit-layout").disabled = !canEdit;
+setTool("pan");
+const viewObserver = new ResizeObserver(resizeMap);
+viewObserver.observe(canvas);
+if (root !== document) mapSignal.addEventListener("abort", () => {
+  viewObserver.disconnect();
+  clearTimeout(saveTimer);
+  if (paintFrame !== null) cancelAnimationFrame(paintFrame);
+}, {once:true});
+</script>
+</body>
+</html>

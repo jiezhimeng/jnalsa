@@ -68,59 +68,28 @@ def windows_attempt_delay(attempt: int) -> float:
     return 2 ** attempt * WINDOWS_RETRY_DELAY
 
 
-def replace_tmp(tmp: str, file: str):
+def replace_tmp(tmp: str, file: str, *, keep_temporary=False, windows_attempts=None):
     """
-    Replace temp file to file
+    Replace the temporary file, deleting it on failure unless recovery is requested.
 
     Raises:
         PermissionError: (Windows only) If another process is still reading the file and all retries failed
         FileNotFoundError: If tmp file gets deleted unexpectedly
     """
-    if IS_WINDOWS:
-        # PermissionError on Windows if another process is reading
-        last_error = None
-        for attempt in range(WINDOWS_MAX_ATTEMPT):
-            try:
-                # Atomic operation
-                os.replace(tmp, file)
-                # success
-                return
-            except PermissionError as e:
-                last_error = e
-                delay = windows_attempt_delay(attempt)
-                time.sleep(delay)
-                continue
-            except FileNotFoundError:
-                # tmp file gets deleted unexpectedly
-                raise
-            except Exception as e:
-                last_error = e
-                break
-    else:
-        # Linux and Mac allow existing reading
-        try:
-            # Atomic operation
-            os.replace(tmp, file)
-            # success
-            return
-        except FileNotFoundError:
-            raise
-        except Exception as e:
-            last_error = e
-
-    # Clean up tmp file on failure
     try:
-        os.unlink(tmp)
+        atomic_replace(tmp, file, windows_attempts=windows_attempts)
     except FileNotFoundError:
-        # tmp file already get deleted
-        pass
-    except:
-        pass
-    if last_error is not None:
-        raise last_error from None
+        raise
+    except Exception:
+        if not keep_temporary:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+        raise
 
 
-def atomic_replace(replace_from: str, replace_to: str):
+def atomic_replace(replace_from: str, replace_to: str, *, windows_attempts=None):
     """
     Replace file or directory
 
@@ -131,7 +100,8 @@ def atomic_replace(replace_from: str, replace_to: str):
     if IS_WINDOWS:
         # PermissionError on Windows if another process is reading
         last_error = None
-        for attempt in range(WINDOWS_MAX_ATTEMPT):
+        attempts = WINDOWS_MAX_ATTEMPT if windows_attempts is None else max(1, windows_attempts)
+        for attempt in range(attempts):
             try:
                 # Atomic operation
                 os.replace(replace_from, replace_to)
@@ -139,9 +109,8 @@ def atomic_replace(replace_from: str, replace_to: str):
                 return
             except PermissionError as e:
                 last_error = e
-                delay = windows_attempt_delay(attempt)
-                time.sleep(delay)
-                continue
+                if attempt + 1 < attempts:
+                    time.sleep(windows_attempt_delay(attempt))
             except FileNotFoundError:
                 raise
             except Exception as e:
@@ -261,6 +230,7 @@ def file_write_stream(file: str, data_generator):
 def atomic_write(
         file: str,
         data: Union[str, bytes],
+        *, keep_temporary=False, windows_attempts=None,
 ):
     """
     Atomic file write with minimal IO operation
@@ -272,10 +242,12 @@ def atomic_write(
     Args:
         file:
         data:
+        keep_temporary: Retain a complete temporary snapshot if replacement fails.
+        windows_attempts: Override the number of Windows replacement attempts.
     """
     temp = to_tmp_file(file)
     file_write(temp, data)
-    replace_tmp(temp, file)
+    replace_tmp(temp, file, keep_temporary=keep_temporary, windows_attempts=windows_attempts)
 
 
 def atomic_write_stream(

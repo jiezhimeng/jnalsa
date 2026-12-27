@@ -63,8 +63,7 @@ class Frame(Base):
         put_scope(
             "header",
             [
-                put_html(Icon.ALAS).style("--header-icon--"),
-                put_text("江南百景图助手").style("--header-text--"),
+                put_scope("jn-brand"),
                 put_scope("header_status"),
                 put_scope("header_title"),
             ],

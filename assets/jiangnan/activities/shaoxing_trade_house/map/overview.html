@@ -1,0 +1,199 @@
+<section id="YUEZHOU_MAP_ID" class="yuezhou-map" aria-label="越州商行地图编辑器">
+  <header class="yz-head map-heading">
+    <h2>越州商行地图</h2>
+    <div class="yz-muted" data-count></div>
+    <div class="map-zoom" aria-label="地图缩放">
+      <button type="button" data-action="out" aria-label="缩小">−</button>
+      <button type="button" data-action="in" aria-label="放大">＋</button>
+      <button type="button" data-action="fit">全图</button>
+    </div>
+  </header>
+  <div class="map-toolbar">
+    <button type="button" data-action="edit-layout" aria-pressed="false">编辑布局</button>
+    <div class="map-actions" aria-label="地图视角">
+      <button type="button" data-view="plan" aria-pressed="true">俯视</button>
+      <button type="button" data-view="iso" aria-pressed="false">斜视</button>
+    </div>
+    <div class="map-actions yz-toggles">
+      <label><input type="checkbox" data-show-products checked> 商品</label>
+      <label><input type="checkbox" data-show-route checked> 路线</label>
+    </div>
+  </div>
+
+  <div class="map-edit-tools yz-tools" aria-label="编辑工具" hidden>
+    <div class="yz-row" role="group" aria-label="摆放与路线">
+      <button type="button" data-tool="select" aria-pressed="true">选择／移动</button>
+      <button type="button" data-tool="pan" aria-pressed="false">平移</button>
+      <button type="button" data-tool="shelf" aria-pressed="false">＋货架</button>
+      <button type="button" data-tool="scenery" aria-pressed="false">＋造景</button>
+      <button type="button" data-tool="door" aria-pressed="false">＋门口</button>
+      <button type="button" data-action="edit-route" aria-pressed="false">编辑路线</button>
+    </div>
+    <details class="yz-terrain">
+      <summary>地面与障碍</summary>
+      <div class="yz-row">
+      <button type="button" data-tool="floor" aria-pressed="false">铺地板</button>
+      <button type="button" data-tool="fixed" aria-pressed="false">标固定建筑</button>
+      <button type="button" data-tool="locked" aria-pressed="false">标未解锁</button>
+      <button type="button" data-tool="erase-floor" aria-pressed="false">擦地块</button>
+      <button type="button" data-tool="erase-point" aria-pressed="false">擦对象</button>
+      </div>
+    </details>
+    <div class="yz-row" data-direction-row role="group" aria-label="摆放方向" hidden>
+      <span class="yz-muted">朝向</span>
+      <button type="button" data-direction="xp"></button>
+      <button type="button" data-direction="yp"></button>
+      <button type="button" data-direction="xn"></button>
+      <button type="button" data-direction="yn"></button>
+      <span class="yz-muted">R 旋转</span>
+    </div>
+    <div class="yz-row" data-route-tools role="group" aria-label="路线操作" hidden>
+      <button type="button" data-action="delete-route">删除已设路线</button>
+      <button type="button" data-action="undo-route">退一格</button>
+      <button type="button" data-action="clear-route">清空重画</button>
+      <button type="button" data-action="cancel-route">退出并丢弃未完成草稿</button>
+    </div>
+    <div class="map-actions" aria-label="编辑历史">
+      <button type="button" data-action="undo" disabled>撤销</button>
+      <button type="button" data-action="redo" disabled>重做</button>
+    </div>
+  </div>
+  <div class="yz-map map-canvas">
+    <canvas tabindex="0" aria-label="越州商行可编辑地图"></canvas>
+  </div>
+  <div class="yz-row yz-legend" aria-label="图例">
+    <span><i class="yz-stocked"></i>已标商品</span>
+    <span><i class="yz-shelf"></i>空货架</span>
+    <span><i class="yz-route"></i>路线 <span data-route-info></span></span>
+    <span><i class="yz-door"></i>门口</span>
+    <span><i class="yz-scenery"></i>造景</span>
+    <span><i class="yz-floor"></i>地板</span>
+    <span><i class="yz-building"></i>固定建筑</span>
+    <span><i class="yz-locked"></i>未解锁</span>
+  </div>
+
+  <div class="map-feedback yz-feedback" aria-live="polite">
+    <span class="yz-muted" data-hint></span>
+    <div class="map-actions"><span data-status role="status"></span><button type="button" data-action="retry" hidden>重试</button></div>
+  </div>
+
+  <details data-editor hidden>
+    <summary>对象设置</summary>
+    <div class="yz-row yz-find">
+      <label>当前对象 <select data-point-list></select></label>
+      <button type="button" data-action="locate" disabled>定位</button>
+    </div>
+    <form data-form hidden>
+      <label class="yz-product" hidden>货架类型
+        <select name="shelf_category"><option value="">未分类</option></select>
+        <small class="yz-muted">选商品自动归类，切换货架类型会清空原商品。</small>
+      </label>
+      <label class="yz-product" hidden>商行商品
+        <select name="product"></select>
+        <small class="yz-muted" data-warehouse-stock></small>
+      </label>
+      <label class="yz-product" hidden>造景类型
+        <select name="scenery_type">
+          <option value="">普通造景（无加成）</option>
+          <option value="legacy" disabled hidden>旧版未分类（不限品类 +10）</option>
+        </select>
+        <small class="yz-muted" data-bonus-targets></small>
+      </label>
+      <label class="yz-product" hidden>加成方向
+        <select name="bonus_axis">
+          <option value="x">左右两端（斜视左上、右下）</option>
+          <option value="y">上下两端（斜视右上、左下）</option>
+        </select>
+      </label>
+      <div class="yz-fields">
+        <label>名称 <input name="name" maxlength="48"></label>
+        <label>方向 <select name="dir"></select></label>
+      </div>
+      <div class="yz-row">
+        <span class="yz-muted">修改后自动保存。</span>
+        <button type="button" data-action="delete">删除</button>
+      </div>
+    </form>
+  </details>
+
+  <details class="yz-stats" data-stats>
+    <summary>商品统计 <span class="yz-muted" data-stats-summary></span></summary>
+    <div class="yz-muted" data-shelf-counts></div>
+    <div class="yz-row">
+      <select data-stats-floor aria-label="统计楼层">
+        <option value="1">一楼</option>
+        <option value="2">二楼</option>
+        <option value="all">两楼合计</option>
+      </select>
+      <select data-stats-category aria-label="统计货架类型"><option value="">全部货架</option></select>
+    </div>
+    <div class="yz-stats-scroll">
+      <table aria-label="商品容量及单次售卖量">
+        <thead><tr><th scope="col">商品</th><th scope="col">架数</th><th scope="col">总容量</th>
+          <th scope="col">基础</th><th scope="col">造景</th><th scope="col">单次售卖</th></tr></thead>
+        <tbody data-stats-items></tbody>
+        <tfoot data-stats-total></tfoot>
+      </table>
+    </div>
+    <div class="yz-muted" data-stats-note></div>
+  </details>
+
+</section>
+<style>
+  .yuezhou-map {
+    --foreground:var(--map-ink); --card:var(--map-paper); --button:var(--map-panel);
+    --muted:var(--map-muted); --border:var(--map-line); --primary:var(--map-jade); --primary-text:#fff;
+    --canvas:#f1eee2; --floor:#fff9e9; --building:#ccd3cc; --locked:#ded6e7;
+    --grid:#dbd5c5; --route-floor:#eae1f1; --route:var(--map-route); --door:#f9efff; --door-edge:#65438f;
+    --stocked:#b7cdb5; --stocked-edge:#4d725a; --shelf:#f2cf91; --shelf-edge:#93601f;
+    --scenery:#cdbcb0; --scenery-edge:#785e50; --error:var(--map-error);
+    display:grid; box-sizing:border-box;
+  }
+  .yuezhou-map > :is(details, .yz-legend) { margin-inline:var(--map-gutter) }
+  .yuezhou-map > :last-of-type { margin-bottom:var(--map-gutter) }
+  .yuezhou-map *, .yuezhou-map *::before, .yuezhou-map *::after{box-sizing:border-box}
+  .yuezhou-map [hidden]{display:none!important}
+  .yuezhou-map .yz-muted{color:var(--muted)}
+  .yuezhou-map .yz-row{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
+  .yuezhou-map .yz-tools{display:flex}
+  .yuezhou-map .yz-feedback{font-size:.85em;min-height:1.4em;justify-content:space-between}
+  .yuezhou-map [data-status]{color:var(--primary)}
+  .yuezhou-map .text-destructive,.yuezhou-map [data-status].text-destructive{color:var(--error)}
+  .yuezhou-map .yz-map{background:var(--canvas)}
+  .yuezhou-map canvas{display:block;width:100%;height:100%;touch-action:none}
+  .yuezhou-map .yz-toggles label,.yuezhou-map .yz-legend span{display:inline-flex;align-items:center;gap:.3rem}
+  .yuezhou-map .yz-toggles input{accent-color:var(--primary);margin:0}
+  .yuezhou-map .yz-legend{padding-top:8px;font-size:.85em;color:var(--muted);column-gap:.85rem}
+  .yuezhou-map .yz-legend i{width:.8em;height:.8em;border:1px solid var(--border);border-radius:2px}
+  .yuezhou-map .yz-stocked{background:var(--stocked)}
+  .yuezhou-map .yz-shelf{background:var(--shelf)}
+  .yuezhou-map .yz-route{background:var(--route-floor)}
+  .yuezhou-map .yz-door{background:var(--door)}
+  .yuezhou-map .yz-scenery{background:var(--scenery)}
+  .yuezhou-map .yz-floor{background:var(--floor)}
+  .yuezhou-map .yz-building{background:var(--building)}
+  .yuezhou-map .yz-locked{background:var(--locked)}
+  .yuezhou-map > details{padding:.6rem 0;border-top:1px solid var(--border)}
+  .yuezhou-map .yz-terrain{flex-basis:100%}
+  .yuezhou-map .yz-terrain > summary{width:max-content}
+  .yuezhou-map summary{font-weight:600}
+  .yuezhou-map .yz-stats summary span{font-weight:400;margin-left:.45rem}
+  .yuezhou-map .yz-stats-scroll{overflow:auto;max-height:52vh;border:1px solid var(--border);border-radius:6px}
+  .yuezhou-map .yz-stats table{display:table;overflow:visible;margin:0;border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-size:inherit;color:inherit}
+  @media(max-width:520px){.yuezhou-map .yz-stats summary span{display:block;margin:.15rem 0 0}}
+  .yuezhou-map .yz-stats :is(th,td){text-align:right;white-space:nowrap;padding:.36rem clamp(.3rem,1vw,.85rem);border:0;border-bottom:1px solid var(--border)}
+  .yuezhou-map .yz-stats th:first-child{text-align:left}
+  .yuezhou-map .yz-stats tbody th{font-weight:400;padding-left:1rem}
+  .yuezhou-map .yz-stats :is(thead th,tfoot tr > *){position:sticky;background:var(--button);font-weight:600}
+  .yuezhou-map .yz-stats thead th{top:0}
+  .yuezhou-map .yz-stats tfoot tr > *{bottom:0;border-top:1px solid var(--border);border-bottom:0}
+  .yuezhou-map .yz-stats .yz-subtotal > *{background:var(--route-floor);color:var(--route);font-weight:600;padding-left:.5rem}
+  .yuezhou-map .yz-stats td:last-child{font-weight:600;color:var(--primary)}
+  .yuezhou-map .yz-stats [data-stats-note]{font-size:.9em}
+  .yuezhou-map details > :not(summary),.yuezhou-map form > :not(:first-child){margin-top:.6rem}
+  .yuezhou-map .yz-fields{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(9rem,100%),1fr))}
+  .yuezhou-map .yz-fields label,.yuezhou-map .yz-product{display:grid;gap:.2rem;min-width:0}
+  .yuezhou-map .yz-find label{max-width:100%}
+  .yuezhou-map [data-point-list]{max-width:min(54vw,24rem)}
+  .yuezhou-map .yz-product{width:min(100%,18rem)}
+</style>

@@ -1,30 +1,20 @@
 import argparse
 import json
 import os
-import queue
-import threading
 import time
 from datetime import datetime
 from functools import partial
-from typing import Dict, List, Optional
+from typing import Dict, List
 from urllib.parse import quote
-
-# Import fake module before import pywebio to avoid importing unnecessary module PIL
-from module.webui.fake_pil_module import import_fake_pil_module
-
-import_fake_pil_module()
 
 from pywebio import config as webconfig
 from pywebio.input import file_upload, input, input_group, select
 from pywebio.output import (
-    Output,
     clear,
     close_popup,
     popup,
     put_button,
     put_buttons,
-    put_collapse,
-    put_column,
     put_error,
     put_html,
     put_link,
@@ -38,15 +28,16 @@ from pywebio.output import (
     toast,
     use_scope,
 )
-from pywebio.pin import pin, pin_on_change
-from pywebio.session import download, go_app, info, local, register_thread, run_js, set_env
+from pywebio.pin import pin
+from pywebio.session import download, go_app, info, local, run_js, set_env
 
 import module.webui.lang as lang
 from module.config.config import AzurLaneConfig, Function
 from module.config.deep import deep_get, deep_iter, deep_set
 from module.config.env import IS_ON_PHONE_CLOUD
-from module.config.server import to_server
+from module.config.profile import unpack_profile
 from module.config.utils import (
+    DEFAULT_TIME,
     alas_instance,
     alas_template,
     dict_to_kv,
@@ -55,15 +46,19 @@ from module.config.utils import (
     read_file,
 )
 from module.logger import logger
-from module.jiangnan.canal_route import load_topology, parse_custom_route
-from module.jiangnan.debug import debug_command, debug_task_names, visible_menu
-from module.jiangnan.task_priority import priority_updates, task_priority_rows
-from module.jiangnan.chaomu_drum_state import drum_next_run
+from module.jiangnan.support.auxiliary_schedule import (
+    GROUPS as AUXILIARY_SCAN_GROUPS, TASK as AUXILIARY_SCAN_TASK,
+    record_manual_scan_request, stored_time,
+)
+from module.jiangnan.logistics.canal_route import load_topology, parse_custom_route
+from module.jiangnan.support.debug import debug_command
+from module.jiangnan.support.task_priority import priority_updates, task_priority_rows
+from module.jiangnan.support.task_tiers import tier_view
+from module.jiangnan.activities.chaomu_drum_state import drum_next_run
 from module.submodule.submodule import load_config
 from module.submodule.utils import get_config_mod
 from module.webui.base import Frame
-from module.webui.fastapi import CANAL_MAP_DIR, INN_MAP_DIR, asgi_app
-from module.jiangnan.inn_map import map_instance_id
+from module.webui.fastapi import asgi_app
 from module.webui.lang import _t, t
 from module.webui.patch import fix_py37_subprocess_communicate, patch_executor, patch_mimetype
 from module.webui.pin import put_input, put_select
@@ -78,24 +73,17 @@ from module.webui.utils import (
     TaskHandler,
     add_css,
     filepath_css,
-    get_alas_config_listen_path,
     get_localstorage,
     get_window_visibility_state,
+    instance_name_error,
     login,
+    next_instance_name,
     parse_pin_value,
     raise_exception,
     re_fullmatch,
     to_pin_value,
 )
-from module.webui.widgets import (
-    BinarySwitchButton,
-    RichLog,
-    T_Output_Kwargs,
-    put_icon_buttons,
-    put_loading_text,
-    put_none,
-    put_output,
-)
+from module.webui.widgets import RichLog, put_icon_buttons, put_loading_text
 
 patch_executor()
 patch_mimetype()
@@ -104,19 +92,14 @@ task_handler = TaskHandler()
 
 
 class AlasGUI(Frame):
-    ALAS_MENU: Dict[str, Dict[str, List[str]]]
     ALAS_ARGS: Dict[str, Dict[str, Dict[str, Dict[str, str]]]]
     theme = "default"
 
     def initial(self) -> None:
-        self.ALAS_MENU = read_file(filepath_args("menu", self.alas_mod))
         self.ALAS_ARGS = read_file(filepath_args("args", self.alas_mod))
-        self._init_alas_config_watcher()
 
     def __init__(self) -> None:
         super().__init__()
-        # modified keys, return values of pin_wait_change()
-        self.modified_config_queue = queue.Queue()
         # alas config name
         self.alas_name = ""
         self.alas_mod = "alas"
@@ -241,234 +224,80 @@ class AlasGUI(Frame):
         State.theme = theme
         webconfig(theme=theme)
 
-    @use_scope("menu", clear=True)
-    def alas_set_menu(self) -> None:
-        """
-        Set menu
-        """
-        put_buttons(
-            [
-                {
-                    "label": t("Gui.MenuAlas.Overview"),
-                    "value": "Overview",
-                    "color": "menu",
-                }
-            ],
-            onclick=[self.alas_overview],
-        ).style(f"--menu-Overview--")
+    def refresh_restart_countdown(self, config=None):
+        if config is None:
+            if self.page != 'Restart' or not self.visible or not self.alas_name:
+                return
+            stat = os.stat(filepath_config(self.alas_name, self.alas_mod))
+            stamp = (stat.st_mtime_ns, stat.st_size, stat.st_ino)
+            if stamp != self._restart_stamp:
+                config = self.alas_config.read_file(self.alas_name)
+                self._restart_stamp = stamp
+        if config is not None:
+            self._restart_due = config['Restart']['Scheduler']['NextRun']
+        due = self._restart_due
+        seconds = int((due - datetime.now().replace(microsecond=0)).total_seconds())
+        remaining = (f'{seconds // 3600:02d}:{seconds // 60 % 60:02d}:{seconds % 60:02d}'
+                     if seconds > 0 else t('Gui.Restart.Due'))
+        with use_scope('restart-countdown', clear=True):
+            put_text(t('Gui.Restart.Next'), due if due != DEFAULT_TIME else '', remaining)
 
-        menus = visible_menu(self.ALAS_MENU) if self.alas_mod == 'alas' else self.ALAS_MENU
-        for menu, task_data in menus.items():
-            if task_data.get("page") == "tool":
-                _onclick = self.alas_daemon_overview
-            else:
-                _onclick = self.alas_set_group
-
-            if task_data.get("menu") == "collapse":
-                task_btn_list = [
-                    put_buttons(
-                        [
-                            {
-                                "label": (t('Gui.JiangnanDebug.RuntimeSettings')
-                                          if self.alas_mod == 'alas' and task == 'Alas'
-                                          else t(f"Task.{task}.name")),
-                                "value": task,
-                                "color": "menu",
-                            }
-                        ],
-                        onclick=_onclick,
-                    ).style(f"--menu-{task}--")
-                    for task in task_data.get("tasks", [])
-                ]
-                title = (t('Gui.JiangnanDebug.RuntimeSettings')
-                         if self.alas_mod == 'alas' and menu == 'Alas'
-                         else t(f'Menu.{menu}.name'))
-                put_collapse(title=title, content=task_btn_list)
-            else:
-                title = t(f"Menu.{menu}.name")
-                put_html(
-                    '<div class="hr-task-group-box">'
-                    '<span class="hr-task-group-line"></span>'
-                    f'<span class="hr-task-group-text">{title}</span>'
-                    '<span class="hr-task-group-line"></span>'
-                    '</div>'
-                )
-                for task in task_data.get("tasks", []):
-                    put_buttons(
-                        [
-                            {
-                                "label": t(f"Task.{task}.name"),
-                                "value": task,
-                                "color": "menu",
-                            }
-                        ],
-                        onclick=_onclick,
-                    ).style(f"--menu-{task}--").style(f"padding-left: 0.75rem")
-
-        self.alas_overview()
-
-    @use_scope("content", clear=True)
-    def alas_set_group(self, task: str) -> None:
-        """
-        Set arg groups from dict
-        """
-        self.init_menu(name=task)
-        self.set_title(t('Gui.JiangnanDebug.RuntimeSettings')
-                       if self.alas_mod == 'alas' and task == 'Alas'
-                       else t(f"Task.{task}.name"))
-
-        put_scope("_groups", [put_none(), put_scope("groups"), put_scope("navigator")])
-
-        task_help: str = t(f"Task.{task}.help")
-        if task_help:
-            put_scope(
-                "group__info",
-                scope="groups",
-                content=[put_text(task_help).style("font-size: 1rem")],
-            )
-
-        config = self.alas_config.read_file(self.alas_name)
-        if task == 'JiangnanCornDryingMat':
-            put_scope('corn-production-countdowns', scope='groups')
-            self.refresh_corn_countdowns(config)
-        if task == 'JiangnanTaskPriority':
-            put_scope('task-priority-current', scope='groups')
-            self._task_priority_signature = None
-            self.refresh_task_priority(config)
-            return
-        is_city_production = (
-            task.startswith('Jiangnan')
-            and (
-                task.endswith('fuProduction')
-                or task in {
-                    'JiangnanJimingshanProduction',
-                    'JiangnanJiangningxianProduction',
-                    'JiangnanBaixuezhenProduction',
-                    'JiangnanZongyingdaoProduction',
-                    'JiangnanLonggongProduction',
-                }
-            )
-        )
-        production_labels = []
-        if is_city_production:
-            city_key = task[len('Jiangnan'):-len('Production')].lower()
-            layout_text = deep_get(
-                config,
-                [
-                    'JiangnanAuxiliaryProductionLayout',
-                    f'production_layout_{city_key}',
-                    'Distribution',
-                ],
-                '',
-            )
-            for line in str(layout_text or '').splitlines():
-                values = line.split(':', 1)[-1].replace('，', ',')
-                production_labels.extend(
-                    value.strip() for value in values.split(',') if value.strip()
-                )
-        for group, arg_dict in deep_iter(self.ALAS_ARGS[task], depth=1):
-            group_name = group[0]
-            if (self.alas_mod == 'alas' and task == 'Alas'
-                    and group_name not in {'Emulator', 'EmulatorInfo', 'Error', 'Optimization'}):
-                continue
-            # 城市生产共有 65 种设施，但每座城市实际只拥有其中一小
-            # 部分。页面每次打开都重新读取该城生产辅助信息，只渲染
-            # 当前城市实际存在的模块，显著缩短首屏加载时间。
-            if is_city_production and group_name.startswith('city_facility_'):
-                facility = _t(f'{group_name}._info.name', 'zh-CN')
-                if facility == '农田':
-                    visible = any(
-                        '农田' in label and '改良农田' not in label
-                        for label in production_labels
-                    )
-                else:
-                    visible = any(
-                        facility in label for label in production_labels
-                    )
-                enable_path = f'{task}.{group_name}.Enable'
-                current = bool(deep_get(config, enable_path, False))
-                if current != visible:
-                    # 辅助信息是城市设施开关的唯一事实来源。每次打开
-                    # 页面都同步一次；识别按钮和城市生产运行时也会用
-                    # 同一规则更新，因此不会保留过期的手工开关状态。
-                    deep_set(config, enable_path, visible)
-                    self.modified_config_queue.put({
-                        'name': enable_path,
-                        'value': visible,
-                    })
-                if not visible:
-                    continue
-            if self.set_group(group, arg_dict, config, task):
-                self.set_navigator(group)
-
-        if task == 'JiangnanYingtianInn':
-            with use_scope('groups'):
-                if all((INN_MAP_DIR / name).is_file() for name in (
-                        'overview.html', 'viewer.js', 'viewer.css', 'panorama.png')):
-                    instance = map_instance_id(self.alas_name)
-                    put_html(
-                        '<div class="canal-map-panel inn-map-panel">'
-                        '<p>应天府客栈全景地图 · 点击取坐标，滚轮缩放，拖动平移</p>'
-                        f'<iframe src="/inn-map/overview.html?instance={instance}" '
-                        'title="应天府客栈全景定位" loading="lazy"></iframe>'
-                        '</div>'
-                    )
-                else:
-                    put_warning('客栈全景地图文件不完整，请检查 assets/jiangnan/inn/map。')
-
-        if task == 'JiangnanYangzhouGrandCanal':
-            with use_scope('groups'):
-                map_ready = (
-                    (CANAL_MAP_DIR / 'overview.html').is_file()
-                    and (CANAL_MAP_DIR / 'overview_preview.jpg').is_file()
-                    and (CANAL_MAP_DIR / 'map_tiles.js').is_file()
-                    and (CANAL_MAP_DIR / 'custom_route.js').is_file()
-                )
-                if map_ready:
-                    preview_route = quote(str(deep_get(
-                        config, [task, 'yangzhou_grand_canal', 'CustomRoute'], ''
-                    ) or ''), safe='')
-                    current_point = quote(str(deep_get(
-                        config, [task, 'yangzhou_grand_canal', 'LastPoint'], ''
-                    ) or ''), safe='')
-                    put_html(
-                        '<div class="canal-map-panel">'
-                        '<p>大运河地图 · 紫色：自定义路线 · 橙色：当前位置</p>'
-                        f'<iframe src="/canal-map/overview.html?route={preview_route}&amp;point={current_point}" '
-                        'title="扬州大运河地图" loading="lazy"></iframe>'
-                        '</div>'
-                    )
-                else:
-                    put_warning(
-                        '未找到地图。请将 overview.html、overview_preview.jpg、map_tiles.js、custom_route.js 和 tiles 文件夹 '
-                        '放在 assets/jiangnan/grand_canal/map 文件夹中。'
-                    )
-
-    def refresh_corn_countdowns(self, config=None) -> None:
-        """Show each event city's own persisted wake without modifying either clock."""
-        if not self.visible or self.page != 'JiangnanCornDryingMat' or not self.alas_name:
+    def refresh_auxiliary_scan_times(self, config=None) -> None:
+        if self.page != AUXILIARY_SCAN_TASK or not self.alas_name:
             return
         if config is None:
-            config = read_file(filepath_config(self.alas_name, self.alas_mod))
-        now = datetime.now().replace(microsecond=0)
-        rows = []
-        for key in ('yingtianfu', 'suzhoufu'):
-            group = f'production_{key}'
-            data = deep_get(config, ['JiangnanCornDryingMat', group], {})
-            try:
-                finish = datetime.fromisoformat(str(data.get('NextRun')))
-            except (TypeError, ValueError):
-                finish = now
-            if not data.get('Enable', True):
-                remaining = t('Gui.CornDryingMat.Disabled')
-            elif finish <= now:
-                remaining = t('Gui.CornDryingMat.Due')
-            else:
-                seconds = int((finish - now).total_seconds())
-                remaining = f'{seconds // 3600:02d}:{seconds // 60 % 60:02d}:{seconds % 60:02d}'
-            rows.append([t(f'{group}._info.name'), remaining])
-        with use_scope('corn-production-countdowns', clear=True):
-            put_table(rows, header=[t('Gui.CornDryingMat.City'), t('Gui.CornDryingMat.Countdown')])
+            if not self.visible:
+                return
+            stat = os.stat(filepath_config(self.alas_name, self.alas_mod))
+            signature = (self.alas_name, stat.st_mtime_ns, stat.st_size, stat.st_ino)
+            if signature == self._auxiliary_scan_signature:
+                return
+            config = self.alas_config.read_file(self.alas_name)
+            self._auxiliary_scan_signature = signature
+
+        fields = {}
+        for group in AUXILIARY_SCAN_GROUPS.values():
+            deadline = deep_get(config, [AUXILIARY_SCAN_TASK, group, 'NextRun'], DEFAULT_TIME)
+            enabled = deep_get(config, [AUXILIARY_SCAN_TASK, group, 'AutoScan'], True)
+            value = '' if deadline == DEFAULT_TIME else deadline.strftime('%Y-%m-%d %H:%M:%S')
+            label = 'FirstScanPending' if enabled else 'Disabled'
+            fields[f'{AUXILIARY_SCAN_TASK}_{group}_NextRun'] = [value, t(f'Gui.AuxiliaryScan.{label}')]
+        if fields != self._auxiliary_scan_times:
+            run_js(
+                """
+                for (const [name, [value, placeholder]] of Object.entries(fields)) {
+                    const field = document.querySelector('input[name="' + name + '"]');
+                    if (!field) continue;
+                    field.placeholder = placeholder;
+                    if (document.activeElement !== field && field.value !== value) {
+                        field.value = value;
+                    }
+                }
+                """,
+                fields=fields,
+            )
+            self._auxiliary_scan_times = fields
+
+    def refresh_tier_order(self):
+        if not self.visible or self.page != 'JiangnanTaskTiers' or not self.alas_name:
+            return
+        path = filepath_config(self.alas_name, self.alas_mod)
+        stat = os.stat(path)
+        stamp = (stat.st_mtime_ns, stat.st_size, stat.st_ino)
+        if stamp == self._tier_file_stamp:
+            return
+        config = read_file(path)
+        from module.jiangnan.support.task_tiers import configured_limits
+        settings = config.get('JiangnanTaskTiers', {})
+        tiers = settings.get('TaskTier', {})
+        bands = dict(settings.get('ProductionBands', {}))
+        bands['Limits'] = ','.join(map(str, configured_limits(bands)))
+        # Send the independent tie-break order so a local tier change can
+        # move immediately, before the debounced configuration write.
+        rows = task_priority_rows(config, self.alas_config.SCHEDULER_PRIORITY, by_tier=False)
+        run_js("document.getElementById('jn-tier-filter')?.syncOrder?.(order,tiers,bands)",
+               order=[r[0] for r in rows], tiers=tiers, bands=bands)
+        self._tier_file_stamp = stamp
 
     def refresh_task_priority(self, config=None) -> None:
         """Show the saved order as a draggable list."""
@@ -476,8 +305,10 @@ class AlasGUI(Frame):
             return
         if config is None:
             config = read_file(filepath_config(self.alas_name, self.alas_mod))
+        config, _ = tier_view(config)
         rows = task_priority_rows(config, self.alas_config.SCHEDULER_PRIORITY)
-        signature = (self.alas_name, tuple(rows), lang.LANG)
+        tiers = config.get('JiangnanTaskTiers', {}).get('TaskTier', {})
+        signature = (self.alas_name, tuple(rows), tuple(tiers.items()), lang.LANG)
         if signature == getattr(self, '_task_priority_signature', None):
             return
         self._task_priority_signature = signature
@@ -488,18 +319,19 @@ class AlasGUI(Frame):
             return self.save_task_priority(order, config_name, config_updater)
 
         with use_scope('task-priority-current', clear=True):
-            put_task_priority_list(rows, save_order)
+            put_task_priority_list(rows, save_order, tiers)
 
     def save_task_priority(self, order, config_name, config_updater):
         """Save a complete order together, bound to the instance that rendered it."""
-        config = config_updater.read_file(config_name)
+        config, _ = tier_view(config_updater.read_file(config_name))
         try:
             modified = priority_updates(order, config, config_updater.SCHEDULER_PRIORITY)
         except ValueError as exc:
             logger.warning(f'Invalid task order: {exc}')
             return False, [row[0] for row in task_priority_rows(config, config_updater.SCHEDULER_PRIORITY)]
-        self._save_config(modified.copy(), config_name, config_updater)
-        saved = config_updater.read_file(config_name)
+        with config_updater.file_lock(config_name):
+            self._save_config(modified.copy(), config_name, config_updater)
+        saved, _ = tier_view(config_updater.read_file(config_name))
         success = all(deep_get(saved, key) == value for key, value in modified.items())
         return success, [row[0] for row in task_priority_rows(saved, config_updater.SCHEDULER_PRIORITY)]
 
@@ -532,259 +364,66 @@ class AlasGUI(Frame):
                 if (field && document.activeElement !== field && field.value !== point) {
                     field.value = point;
                 }
-                const frame = document.querySelector('.canal-map-panel iframe');
+                const viewer = document.getElementById('canal-map-viewer');
                 const routeField = document.querySelector(
                     '[name="JiangnanYangzhouGrandCanal_yangzhou_grand_canal_CustomRoute"]'
                 );
-                if (frame && frame.contentWindow) {
-                    frame.contentWindow.postMessage({
-                        type: 'canal-map-state',
-                        route: routeField ? routeField.value : route,
-                        point: field ? field.value : point,
-                    }, location.origin);
-                }
+                const editor = document.querySelector(
+                    '#pywebio-scope-arg_contianer-textarea-JiangnanYangzhouGrandCanal_yangzhou_grand_canal_CustomRoute .CodeMirror'
+                )?.CodeMirror;
+                viewer?.updateCanalMap?.({
+                    route: editor?.getValue() ?? routeField?.value ?? route,
+                    point: field ? field.value : point,
+                });
             })();
             """,
             point=point,
             route=route,
         )
 
-    @use_scope("groups")
-    def set_group(self, group, arg_dict, config, task):
-        group_name = group[0]
-        server = to_server(deep_get(config, "Alas.Emulator.PackageName", "cn"))
-
-        output_list: List[Output] = []
-        for arg, arg_dict in deep_iter(arg_dict, depth=1):
-            if task == 'Alas' and group_name == 'Optimization' and arg[0] == 'CombatScreenshotInterval':
-                continue
-            output_kwargs: T_Output_Kwargs = arg_dict.copy()
-
-            # Skip hide
-            display: Optional[str] = output_kwargs.pop("display", None)
-            if display == "hide":
-                continue
-            # Disable
-            elif display == "disabled":
-                output_kwargs["disabled"] = True
-            # Output type
-            output_kwargs["widget_type"] = output_kwargs.pop("type")
-
-            arg_name = arg[0]  # [arg_name,]
-            # Internal pin widget name
-            output_kwargs["name"] = f"{task}_{group_name}_{arg_name}"
-            # Display title
-            output_kwargs["title"] = t(f"{group_name}.{arg_name}.name")
-
-            # Get value from config
-            value = deep_get(
-                config, [task, group_name, arg_name], output_kwargs["value"]
-            )
-            # idk
-            value = str(value) if isinstance(value, datetime) else value
-            # Default value
-            output_kwargs["value"] = value
-            # Options
-            options = output_kwargs.pop("option", [])
-            server_options = output_kwargs.get(f"option_{server}")
-            if output_kwargs["widget_type"] == "select" and isinstance(server_options, list) and server_options:
-                options = server_options
-            output_kwargs["options"] = options
-            if (
-                task == "GemsFarming"
-                and group_name == "Campaign"
-                and arg_name == "Event"
-                and output_kwargs["widget_type"] == "select"
-                and len(options) == 1
-            ):
-                continue
-            if output_kwargs["widget_type"] == "select" and len(options) == 1:
-                only_option = options[0]
-                if only_option in output_kwargs.get("option_bold", []):
-                    output_kwargs["widget_type"] = "state"
-            # Options label
-            options_label = []
-            for opt in options:
-                options_label.append(t(f"{group_name}.{arg_name}.{opt}"))
-            output_kwargs["options_label"] = options_label
-            # Help
-            arg_help = t(f"{group_name}.{arg_name}.help")
-            if arg_help == "" or not arg_help:
-                arg_help = None
-            output_kwargs["help"] = arg_help
-            # Invalid feedback
-            output_kwargs["invalid_feedback"] = t("Gui.Text.InvalidFeedBack", value)
-
-            o = put_output(output_kwargs)
-            if o is not None:
-                # output will inherit current scope when created, override here
-                o.spec["scope"] = f"#pywebio-scope-group_{group_name}"
-                output_list.append(o)
-
-        if not output_list:
-            return 0
-
-        with use_scope(f"group_{group_name}"):
-            put_text(t(f"{group_name}._info.name"))
-            group_help = t(f"{group_name}._info.help")
-            if group_help != "":
-                put_text(group_help)
-            put_html('<hr class="hr-group">')
-            for output in output_list:
-                output.show()
-
-        return len(output_list)
-
-    @use_scope("navigator")
-    def set_navigator(self, group):
-        js = f"""
-            $("#pywebio-scope-groups").scrollTop(
-                $("#pywebio-scope-group_{group[0]}").position().top
-                + $("#pywebio-scope-groups").scrollTop() - 59
-            )
-        """
-        put_button(
-            label=t(f"{group[0]}._info.name"),
-            onclick=lambda: run_js(js),
-            color="navigator",
-        )
-
     @use_scope("content", clear=True)
     def alas_overview(self) -> None:
+        from module.webui.jiangnan_preview import mount_jiangnan
+
         self.init_menu(name="Overview")
-        self.set_title(t(f"Gui.MenuAlas.Overview"))
+        self.set_title('江南巡抚')
         self._overview_config_signature = None
         self._overview_task_snapshot = None
 
-        put_scope("overview", [put_scope("schedulers"), put_scope("logs")])
-
-        with use_scope("schedulers"):
-            put_scope(
-                "scheduler-bar",
-                [
-                    put_text(t("Gui.Overview.Scheduler")).style(
-                        "font-size: 1.25rem; margin: auto .5rem auto;"
-                    ),
-                    self.put_scheduler_actions(),
-                ],
-            )
-            put_scope(
-                "running",
-                [
-                    put_text(t("Gui.Overview.Running")),
-                    put_html('<hr class="hr-group">'),
-                    put_scope("running_tasks"),
-                ],
-            )
-            put_scope(
-                "pending",
-                [
-                    put_text(t("Gui.Overview.Pending")),
-                    put_html('<hr class="hr-group">'),
-                    put_scope("pending_tasks"),
-                ],
-            )
-            put_scope(
-                "waiting",
-                [
-                    put_text(t("Gui.Overview.Waiting")),
-                    put_html('<hr class="hr-group">'),
-                    put_scope("waiting_tasks"),
-                ],
-            )
-
-        switch_scheduler = BinarySwitchButton(
-            label_on=t("Gui.Button.Stop"),
-            label_off=t("Gui.Button.Start"),
-            onclick_on=lambda: self.alas.stop(),
-            onclick_off=lambda: self.alas.start(None, updater.event),
-            get_state=lambda: self.alas.alive,
-            color_on="off",
-            color_off="on",
-            scope="scheduler_btn",
-        )
-
+        # PyWebIO still supplies the authenticated frame stream and formatted logs.
+        # No scheduler widgets, legacy navigation or dashboard are rendered.
+        put_scope("overview", [
+            put_scope("logs", [
+                put_scope("monitor", [put_html('<div class="monitor-frame"><img id="alas-monitor-screenshot" alt=""></div>')]),
+                put_scope("log", [put_html("")]),
+            ]),
+        ])
         log = RichLog("log")
+        log.set_scroll(False)
+        log.console.width = 120
 
-        with use_scope("logs"):
-            put_scope(
-                "monitor",
-                [
-                    put_scope(
-                        "monitor-bar",
-                        [
-                            put_text(t("Gui.Overview.Monitor")).style(
-                                "font-size: 1.25rem; margin: auto .5rem auto;"
-                            ),
-                            put_scope("monitor_btn"),
-                        ],
-                    ),
-                    put_html(
-                        '<div class="monitor-frame">'
-                        '<img id="alas-monitor-screenshot" alt="monitor screenshot">'
-                        '<span id="alas-monitor-empty">'
-                        f'{t("Gui.Overview.NoScreenshot")}'
-                        '</span></div>'
-                    ),
-                ],
-            )
-            put_scope(
-                "log-bar",
-                [
-                    put_text(t("Gui.Overview.Log")).style(
-                        "font-size: 1.25rem; margin: auto .5rem auto;"
-                    ),
-                    put_scope(
-                        "log-bar-btns",
-                        [
-                            put_scope("log_scroll_btn"),
-                        ],
-                    ),
-                ],
-            )
-            put_scope("log", [put_html("")])
+        # Let rendering overlap the storage round trip on a remote connection.
+        self.alas_update_overview_task()
+        manager = self.alas
+        self._monitor_edit = None
+        inspecting = mount_jiangnan(self, updater.event)
+        stored_monitor_state = get_localstorage(f"alas.monitor.{self.alas_name}")
+        if self.alas is not manager or self.page != "Overview":
+            return
+        if self._monitor_edit is None:
+            enabled = manager.monitor_enabled if stored_monitor_state is None else stored_monitor_state != "false"
+            self.set_screenshot_monitor_enabled(enabled, persist=False)
 
-        monitor_storage_key = f"alas.monitor.{self.alas_name}"
-        stored_monitor_state = get_localstorage(monitor_storage_key)
-        if stored_monitor_state is not None:
-            self.alas.set_monitor_enabled(stored_monitor_state != "false")
-        self.set_screenshot_monitor_enabled(self.alas.monitor_enabled, persist=False)
-
-        log.console.width = log.get_width()
-
-        switch_log_scroll = BinarySwitchButton(
-            label_on=t("Gui.Button.ScrollON"),
-            label_off=t("Gui.Button.ScrollOFF"),
-            onclick_on=lambda: log.set_scroll(False),
-            onclick_off=lambda: log.set_scroll(True),
-            get_state=lambda: log.keep_bottom,
-            color_on="on",
-            color_off="off",
-            scope="log_scroll_btn",
-        )
-
-        switch_monitor = BinarySwitchButton(
-            label_on=t("Gui.Button.MonitorON"),
-            label_off=t("Gui.Button.MonitorOFF"),
-            onclick_on=lambda: self.set_screenshot_monitor_enabled(False),
-            onclick_off=lambda: self.set_screenshot_monitor_enabled(True),
-            get_state=lambda: self.alas.monitor_enabled,
-            color_on="on",
-            color_off="off",
-            scope="monitor_btn",
-        )
-
-        self.task_handler.add(switch_scheduler.g(), 1, True)
-        self.task_handler.add(switch_log_scroll.g(), 1, True)
-        self.task_handler.add(switch_monitor.g(), 1, True)
         self.task_handler.add(self.alas_update_overview_task, 1, True)
-        self.task_handler.add(log.put_log(self.alas), 0.25, True)
+        self.task_handler.add(log.put_log(self.alas, inspecting), 0.25, True)
 
     def set_screenshot_monitor_enabled(
         self, enabled: bool, persist: bool = True
     ) -> None:
         """切换监控视窗，同时停止/恢复子进程中的截图编码。"""
         enabled = bool(enabled)
+        if persist:
+            self._monitor_edit = enabled
         self.alas.set_monitor_enabled(enabled)
         if persist:
             run_js(
@@ -811,22 +450,43 @@ class AlasGUI(Frame):
                 window[timerKey] = null;
             }
             window[requestKey] = false;
+            let lastFrame = "";
+            const fps = document.getElementById('jn-fps');
+            let samples = [];
+            const measure = () => {
+                const now = performance.now();
+                samples = samples.filter(at => now - at < 5000);
+                if (fps) fps.textContent = samples.length < 2 ? '' :
+                    ((samples.length-1)*1000/(samples[samples.length-1]-samples[0])).toFixed(1) + ' FPS';
+            };
             const refresh = () => {
-                if (!enabled || !screenshot || window[requestKey]) return;
+                if (!frame || !frame.isConnected) {
+                    clearInterval(window[timerKey]);
+                    if (screenshot.dataset.objectUrl) URL.revokeObjectURL(screenshot.dataset.objectUrl);
+                    return;
+                }
+                // 首帧加载前图片本身是隐藏的，用外层容器判断监控页是否可见。
+                if (document.hidden || !enabled || !screenshot || screenshot.dataset.watching !== "true" ||
+                    !frame.getClientRects().length || window[requestKey]) return;
+                measure();
                 window[requestKey] = true;
-                fetch(snapshotUrl + '&_=' + Date.now(), {
+                fetch(snapshotUrl + '&after=' + lastFrame, {
                     cache: 'no-store'
                 }).then((response) => {
                     if (!response.ok || response.status === 204) return null;
+                    lastFrame = response.headers.get('X-Frame-Time') || '';
                     return response.blob();
                 }).then((blob) => {
-                    if (!blob || !enabled || !screenshot) return;
+                    if (!blob || !screenshot.isConnected || screenshot.dataset.watching !== "true" ||
+                        !frame.getClientRects().length) return;
                     const oldUrl = screenshot.dataset.objectUrl;
                     const nextUrl = URL.createObjectURL(blob);
                     screenshot.onload = () => {
+                        samples.push(performance.now());
                         if (oldUrl) URL.revokeObjectURL(oldUrl);
                     };
                     screenshot.dataset.objectUrl = nextUrl;
+                    screenshot.dataset.captureTime = lastFrame;
                     screenshot.src = nextUrl;
                     screenshot.style.display = 'block';
                     if (empty) empty.style.display = 'none';
@@ -837,10 +497,16 @@ class AlasGUI(Frame):
                 });
             };
             if (screenshot) {
-                if (enabled) {
-                    refresh();
-                    window[timerKey] = setInterval(refresh, 1000);
-                } else {
+                screenshot.syncWatch = () => {
+                    clearInterval(window[timerKey]);
+                    window[timerKey] = null;
+                    if (enabled && screenshot.dataset.watching === 'true') {
+                        refresh();
+                        window[timerKey] = setInterval(refresh, 1000);
+                    }
+                };
+                screenshot.syncWatch();
+                if (!enabled) {
                     screenshot.style.display = 'none';
                     const oldUrl = screenshot.dataset.objectUrl;
                     if (oldUrl) URL.revokeObjectURL(oldUrl);
@@ -857,66 +523,52 @@ class AlasGUI(Frame):
             ),
         )
 
-    def _init_alas_config_watcher(self) -> None:
-        def put_queue(path, value):
-            if (path.split('.')[0].endswith('PostStation')
-                    and path.endswith('.IntervalRations')):
-                from module.jiangnan.post_station_rules import interval_label
-
-                try:
-                    label = interval_label(value)
-                except (ValueError, TypeError):
-                    label = '请输入大于0的粮草量'
-                pin[path.rsplit('.',1)[0].replace('.','_')+'_Interval'] = label
-            if path == 'JiangnanYangzhouGrandCanal.yangzhou_grand_canal.LastPoint':
-                self._last_canal_point_edit_at = time.monotonic()
-            self.modified_config_queue.put({"name": path, "value": value})
-
-        for path in get_alas_config_listen_path(self.ALAS_ARGS):
-            pin_on_change(
-                name="_".join(path), onchange=partial(put_queue, ".".join(path))
-            )
-        logger.info("Init config watcher done.")
-
-    def _alas_thread_update_config(self) -> None:
-        modified = {}
-        while self.alive:
-            try:
-                d = self.modified_config_queue.get(timeout=10)
-                config_name = self.alas_name
-                config_updater = self.alas_config
-            except queue.Empty:
-                continue
-            modified[d["name"]] = d["value"]
-            while True:
-                try:
-                    d = self.modified_config_queue.get(timeout=1)
-                    modified[d["name"]] = d["value"]
-                except queue.Empty:
-                    self._save_config(modified, config_name, config_updater)
-                    modified.clear()
-                    break
-
     def _save_config(
             self,
             modified: Dict[str, str],
             config_name: str,
             config_updater: AzurLaneConfig = State.config_updater,
-    ) -> None:
+            *, live=False,
+    ):
         try:
             valid = []
             invalid = []
             reschedule_tasks = set()
             config = config_updater.read_file(config_name)
             n = datetime.now()
-            for p, v in deep_iter(config, depth=3):
+            for p, v in (() if live else deep_iter(config, depth=3)):
                 if p[-1].endswith('un') and not isinstance(v, bool):
                     if (v - n).days >= 31:
                         deep_set(config, p, '')
             for k, v in modified.copy().items():
                 valuetype = deep_get(self.ALAS_ARGS, k + ".valuetype")
-                v = parse_pin_value(v, valuetype)
+                if not live or isinstance(v, str) and valuetype:
+                    v = parse_pin_value(v, valuetype)
                 validate = deep_get(self.ALAS_ARGS, k + ".validate")
+                if k.startswith('Restart.RestartSettings.') and v not in deep_get(self.ALAS_ARGS, k + ".option", []):
+                    modified.pop(k)
+                    invalid.append(k)
+                    continue
+                if validate == 'scan_datetime':
+                    next_run = stored_time(v)
+                    if next_run > DEFAULT_TIME:
+                        group = k.split('.')[1]
+                        kind = next(name for name, section in AUXILIARY_SCAN_GROUPS.items() if section == group)
+                        record_manual_scan_request(config, kind, n, next_run)
+                        modified[k] = str(next_run)
+                        valid.append(k)
+                    else:
+                        modified.pop(k)
+                        invalid.append(k)
+                    continue
+                if k == 'JiangnanTaskTiers.ProductionBands.Limits':
+                    from module.jiangnan.support.task_tiers import parse_limits
+                    try:
+                        v = ','.join(map(str, parse_limits(v)))
+                    except ValueError:
+                        modified.pop(k)
+                        invalid.append(k)
+                        continue
                 if k == 'JiangnanYangzhouGrandCanal.yangzhou_grand_canal.CustomRoute':
                     try:
                         parse_custom_route(v)
@@ -938,17 +590,30 @@ class AlasGUI(Frame):
                     deep_set(config, previous_key, '')
                     modified[source_key] = 'manual'
                     modified[previous_key] = ''
-                    pin['_'.join(k.split('.'))] = v
-                reservation_names = (
-                    k.startswith('JiangnanSpecialResidentReservation.reserved_')
-                    and k.endswith('.Names')
-                )
-                if not len(str(v)) and not reservation_names:
+                    if not live:
+                        pin['_'.join(k.split('.'))] = v
+                resident_settings = k.startswith('JiangnanSpecialResidentReservation.reserved_')
+                if resident_settings:
+                    if not k.endswith('.Rules') or deep_get(self.ALAS_ARGS, k) is None:
+                        modified.pop(k)
+                        invalid.append(k)
+                        continue
+                    from module.jiangnan.residents.resident_reservation import parse_resident_rules
+
+                    try:
+                        parse_resident_rules(v)
+                    except ValueError as exc:
+                        modified.pop(k)
+                        invalid.append(k)
+                        logger.warning(str(exc))
+                        continue
+                if not len(str(v)) and not resident_settings:
                     default = deep_get(self.ALAS_ARGS, k + ".value")
                     modified[k] = default
                     deep_set(config, k, default)
                     valid.append(k)
-                    pin["_".join(k.split("."))] = default
+                    if not live:
+                        pin["_".join(k.split("."))] = default
 
                 elif not validate or re_fullmatch(validate, v):
                     deep_set(config, k, v)
@@ -970,7 +635,8 @@ class AlasGUI(Frame):
                         modified[set_key] = set_value
                         deep_set(config, set_key, set_value)
                         valid.append(set_key)
-                        pin["_".join(set_key.split("."))] = to_pin_value(set_value)
+                        if not live:
+                            pin["_".join(set_key.split("."))] = to_pin_value(set_value)
                 else:
                     modified.pop(k)
                     invalid.append(k)
@@ -980,6 +646,8 @@ class AlasGUI(Frame):
             # sync immediately so the scheduler wakes at the earliest enabled
             # city instead of waiting for the task's previous total time.
             for task in reschedule_tasks:
+                if task == 'JiangnanYingtianInn':
+                    continue  # save_callback combines the shared dining clock and keeper slots.
                 if task == 'JiangnanHuizhouMerchantSale':
                     # Reevaluate edited settings once. The merchant workflow
                     # decides its next wake from stock and busy hall clocks.
@@ -988,7 +656,8 @@ class AlasGUI(Frame):
                     deep_set(config, total_key, total)
                     modified[total_key] = total
                     valid.append(total_key)
-                    pin['_'.join(total_key.split('.'))] = to_pin_value(total)
+                    if not live:
+                        pin['_'.join(total_key.split('.'))] = to_pin_value(total)
                     continue
                 city_times = []
                 for group, group_data in config.get(task, {}).items():
@@ -1023,7 +692,8 @@ class AlasGUI(Frame):
                         deep_set(config, city_key, next_run)
                         modified[city_key] = next_run
                         valid.append(city_key)
-                        pin['_'.join(city_key.split('.'))] = to_pin_value(next_run)
+                        if not live:
+                            pin['_'.join(city_key.split('.'))] = to_pin_value(next_run)
                     city_times.append(next_run.replace(microsecond=0))
                 if city_times:
                     total_key = f'{task}.Scheduler.NextRun'
@@ -1031,7 +701,13 @@ class AlasGUI(Frame):
                     deep_set(config, total_key, total)
                     modified[total_key] = total
                     valid.append(total_key)
-                    pin['_'.join(total_key.split('.'))] = to_pin_value(total)
+                    if not live:
+                        pin['_'.join(total_key.split('.'))] = to_pin_value(total)
+            if live:
+                if invalid or not modified:
+                    raise ValueError('Invalid setting')
+                config_updater.write_file(config_name, config)
+                return config
             self.pin_remove_invalid_mark(valid)
             self.pin_set_invalid_mark(invalid)
             if modified:
@@ -1046,6 +722,8 @@ class AlasGUI(Frame):
                 )
                 config_updater.write_file(config_name, config)
         except Exception as e:
+            if live:
+                raise
             logger.exception(e)
 
     def alas_update_overview_task(self) -> None:
@@ -1074,166 +752,27 @@ class AlasGUI(Frame):
             pending = [task for task in pending if task.command != command]
             waiting = [task for task in waiting if task.command != command]
         if self.alas_mod == 'alas':
-            pending = [task for task in pending if task.command.startswith('Jiangnan')]
-            waiting = [task for task in waiting if task.command.startswith('Jiangnan')]
-        snapshot = (lang.LANG, tuple(tuple((task.command, task.next_run) for task in tasks)
-                                     for tasks in (running, pending, waiting)))
+            pending = [task for task in pending if task.command.startswith('Jiangnan') or task.command == 'Restart']
+            waiting = [task for task in waiting if task.command.startswith('Jiangnan') or task.command == 'Restart']
+        columns = dict(running_tasks=running, pending_tasks=pending, waiting_tasks=waiting)
+        from module.webui.visit_queue import visit_queue
+        visit = visit_queue(self.alas_config, current, getattr(self.alas, 'current_visit', {}), pending)
+        snapshot = (lang.LANG, visit, tuple(tuple((task.command, task.next_run, task.command in self.alas_config.data)
+                                         for task in tasks) for tasks in columns.values()))
         if snapshot == getattr(self, '_overview_task_snapshot', None):
             return
-        def put_task(func: Function):
-            with use_scope(f"overview-task_{func.command}"):
-                title_key = f"Task.{func.command}.name"
-                title = t(title_key)
-                if title == title_key:
-                    title = func.command
-                put_column(
-                    [
-                        put_text(title).style("--arg-title--"),
-                        put_text(
-                            t('Gui.Overview.TaskRewardWaiting')
-                            if func.command == 'JiangnanTaskReward' and func.next_run.year == 2099
-                            else str(func.next_run)
-                        ).style("--arg-help--"),
-                    ],
-                    size="auto auto",
-                )
-                if func.command in self.alas_config.data:
-                    put_button(
-                        label=t("Gui.Button.Setting"),
-                        onclick=lambda: self.alas_set_group(func.command),
-                        color="off",
-                    )
 
-        clear("running_tasks")
-        clear("pending_tasks")
-        clear("waiting_tasks")
-        with use_scope("running_tasks"):
-            if running:
-                for task in running:
-                    put_task(task)
-            else:
-                put_text(t("Gui.Overview.NoTask")).style("--overview-notask-text--")
-        with use_scope("pending_tasks"):
-            if pending:
-                for task in pending:
-                    put_task(task)
-            else:
-                put_text(t("Gui.Overview.NoTask")).style("--overview-notask-text--")
-        with use_scope("waiting_tasks"):
-            if waiting:
-                for task in waiting:
-                    put_task(task)
-            else:
-                put_text(t("Gui.Overview.NoTask")).style("--overview-notask-text--")
+        def describe(task):
+            key = f"Task.{task.command}.name"
+            title = t(key)
+            reward = task.command == 'JiangnanTaskReward' and task.next_run.year == 2099
+            return dict(command=task.command, title=task.command if title == key else title,
+                        time=t('Gui.Overview.TaskRewardWaiting') if reward else str(task.next_run),
+                        settings=task.command in self.alas_config.data)
+
+        self.jn_columns = dict(visit=visit, **{name: [describe(task) for task in tasks]
+                                             for name, tasks in columns.items()})
         self._overview_task_snapshot = snapshot
-
-    @use_scope("content", clear=True)
-    def alas_daemon_overview(self, task: str) -> None:
-        if task == 'JiangnanDebug':
-            self.jiangnan_debug()
-            return
-        self.init_menu(name=task)
-        self.set_title(t(f"Task.{task}.name"))
-
-        log = RichLog("log")
-
-        if self.is_mobile:
-            put_scope(
-                "daemon-overview",
-                [
-                    put_scope("scheduler-bar"),
-                    put_scope("groups"),
-                    put_scope("log-bar"),
-                    put_scope("log", [put_html("")]),
-                ],
-            )
-        else:
-            put_scope(
-                "daemon-overview",
-                [
-                    put_none(),
-                    put_scope(
-                        "_daemon",
-                        [
-                            put_scope(
-                                "_daemon_upper",
-                                [put_scope("scheduler-bar"), put_scope("log-bar")],
-                            ),
-                            put_scope("groups"),
-                            put_scope("log", [put_html("")]),
-                        ],
-                    ),
-                    put_none(),
-                ],
-            )
-
-        log.console.width = log.get_width()
-
-        with use_scope("scheduler-bar"):
-            put_text(t("Gui.Overview.Scheduler")).style(
-                "font-size: 1.25rem; margin: auto .5rem auto;"
-            )
-            self.put_scheduler_actions()
-
-        switch_scheduler = BinarySwitchButton(
-            label_on=t("Gui.Button.Stop"),
-            label_off=t("Gui.Button.Start"),
-            onclick_on=lambda: self.alas.stop(),
-            onclick_off=lambda: self.alas.start(task),
-            get_state=lambda: self.alas.alive,
-            color_on="off",
-            color_off="on",
-            scope="scheduler_btn",
-        )
-
-        with use_scope("log-bar"):
-            put_text(t("Gui.Overview.Log")).style(
-                "font-size: 1.25rem; margin: auto .5rem auto;"
-            )
-            put_scope(
-                "log-bar-btns",
-                [
-                    put_scope("log_scroll_btn"),
-                ],
-            )
-
-        switch_log_scroll = BinarySwitchButton(
-            label_on=t("Gui.Button.ScrollON"),
-            label_off=t("Gui.Button.ScrollOFF"),
-            onclick_on=lambda: log.set_scroll(False),
-            onclick_off=lambda: log.set_scroll(True),
-            get_state=lambda: log.keep_bottom,
-            color_on="on",
-            color_off="off",
-            scope="log_scroll_btn",
-        )
-
-        config = self.alas_config.read_file(self.alas_name)
-        for group, arg_dict in deep_iter(self.ALAS_ARGS[task], depth=1):
-            if group[0] == "Storage":
-                continue
-            self.set_group(group, arg_dict, config, task)
-
-        run_js(
-            """
-            $("#pywebio-scope-log").css(
-                "grid-row-start",
-                -2 - $("#pywebio-scope-_daemon").children().filter(
-                    function(){
-                        return $(this).css("display") === "none";
-                    }
-                ).length
-            );
-            $("#pywebio-scope-log").css(
-                "grid-row-end",
-                -1
-            );
-        """
-        )
-
-        self.task_handler.add(switch_scheduler.g(), 1, True)
-        self.task_handler.add(switch_log_scroll.g(), 1, True)
-        self.task_handler.add(log.put_log(self.alas), 0.25, True)
 
     def put_scheduler_actions(self):
         manager = self.alas
@@ -1249,8 +788,29 @@ class AlasGUI(Frame):
         else:
             toast(t('Gui.JiangnanLogout.Busy'), color='warn')
 
+    def start_auxiliary_scan(self, kind):
+        manager = self.alas
+        updater = self.alas_config
+        requested_at = datetime.now()
+        result = manager.start_auxiliary_scan(kind)
+        if result in ('started', 'queued'):
+            with updater.file_lock(manager.config_name):
+                config = updater.read_file(manager.config_name)
+                record_manual_scan_request(config, kind, requested_at)
+                updater.write_file(manager.config_name, config)
+            if self.alas_name == manager.config_name:
+                self.refresh_auxiliary_scan_times(config)
+        feedback = {
+            'started': ('Started', 'success'),
+            'queued': ('Queued', 'success'),
+            'busy': ('Busy', 'warn'),
+        }
+        key, color = feedback[result]
+        toast(t(f'Gui.AuxiliaryScan.{key}'), color=color)
+        return result
+
     def start_jiangnan_debug(self, task, manager, config_updater):
-        if manager.alive:
+        if manager.active:
             toast(t('Gui.JiangnanDebug.Busy'), color='warn')
             return False
         try:
@@ -1263,64 +823,6 @@ class AlasGUI(Frame):
             return False
         toast(t('Gui.JiangnanDebug.Started', t(f'Task.{task}.name')), color='success')
         return True
-
-    @use_scope('content', clear=True)
-    def jiangnan_debug(self):
-        self.init_menu(name='JiangnanDebug')
-        self.set_title(t('Task.JiangnanDebug.name'))
-        manager = self.alas
-        config_updater = self.alas_config
-        config = config_updater.read_file(manager.config_name)
-        tasks = debug_task_names(config)
-        ordered = [row[0] for row in task_priority_rows(config, config_updater.SCHEDULER_PRIORITY)]
-        tasks = [task for task in ordered if task in tasks]
-        selected = getattr(self, '_jiangnan_debug_task', None)
-        if selected not in tasks:
-            selected = tasks[0] if tasks else None
-        put_scope('jiangnan-debug', [
-            put_scope('jiangnan-debug-controls'), put_scope('log', [put_html('')]),
-        ])
-        with use_scope('jiangnan-debug-controls'):
-            put_text(t('Task.JiangnanDebug.help')).style('--arg-help--')
-            if not tasks:
-                put_warning(t('Gui.JiangnanDebug.InvalidTask'))
-                return
-            put_select('jiangnan_debug_task', label=t('Gui.JiangnanDebug.SelectTask'),
-                       options=[{'label': t(f'Task.{task}.name'), 'value': task} for task in tasks],
-                       value=selected)
-            put_scope('jiangnan-debug-actions')
-
-        def remember_task(value):
-            self._jiangnan_debug_task = value
-
-        pin_on_change('jiangnan_debug_task', onchange=remember_task, clear=True)
-
-        def run_selected():
-            task = pin['jiangnan_debug_task']
-            if self.start_jiangnan_debug(task, manager, config_updater):
-                self._jiangnan_debug_task = task
-            refresh_actions()
-
-        last_state = [None]
-
-        def refresh_actions():
-            state = manager.state
-            if state == last_state[0]:
-                return
-            last_state[0] = state
-            with use_scope('jiangnan-debug-actions', clear=True):
-                put_buttons([
-                    {'label': t('Gui.JiangnanDebug.RunOnce'), 'value': 'run', 'disabled': manager.alive},
-                    {'label': t('Gui.JiangnanDebug.Stop'), 'value': 'stop', 'disabled': not manager.alive},
-                ], onclick=[run_selected, manager.stop], serial_mode=True)
-                key = 'Running' if state == 1 else ('Failed' if state == 3 else 'Idle')
-                put_text(t(f'Gui.JiangnanDebug.{key}')).style('--arg-help--')
-
-        refresh_actions()
-        log = RichLog('log')
-        log.console.width = log.get_width()
-        self.task_handler.add(refresh_actions, 1, True)
-        self.task_handler.add(log.put_log(manager), 0.25, True)
 
     @use_scope("menu", clear=True)
     def dev_set_menu(self) -> None:
@@ -1539,7 +1041,7 @@ class AlasGUI(Frame):
 
         def _force_restart():
             if State.restart_event is not None:
-                toast("Alas will restart in 3 seconds", duration=0, color="error")
+                toast("jnalsa will restart in 3 seconds", duration=0, color="error")
                 clearup()
                 State.restart_event.set()
             else:
@@ -1634,35 +1136,21 @@ class AlasGUI(Frame):
         self.alas_config = load_config(config_name)
         self.state_switch.switch()
         self.initial()
-        self.alas_set_menu()
+        self.alas_overview()
 
     def ui_add_alas(self) -> None:
         with popup(t("Gui.AddAlas.PopupTitle")) as s:
-
-            def get_unused_name():
-                all_name = alas_instance()
-                for i in range(2, 100):
-                    if f"alas{i}" not in all_name:
-                        return f"alas{i}"
-                else:
-                    return ""
 
             def add():
                 name = pin["AddAlas_name"]
                 origin = pin["AddAlas_copyfrom"]
 
-                if name in alas_instance():
-                    err = "Gui.AddAlas.FileExist"
-                elif set(name) & set(".\\/:*?\"'<>|"):
-                    err = "Gui.AddAlas.InvalidChar"
-                elif name.lower().startswith("template"):
-                    err = "Gui.AddAlas.InvalidPrefixTemplate"
-                else:
-                    err = ""
+                err = instance_name_error(name, alas_instance())
                 if err:
                     clear(s)
                     put(name, origin)
-                    put_error(t(err), scope=s)
+                    label = 'FileExist' if err == 'NameExist' else err
+                    put_error(t(f'Gui.AddAlas.{label}'), scope=s)
                     return
 
                 r = load_config(origin).read_file(origin)
@@ -1675,7 +1163,7 @@ class AlasGUI(Frame):
                 put_input(
                     name="AddAlas_name",
                     label=t("Gui.AddAlas.NewName"),
-                    value=name or get_unused_name(),
+                    value=name or next_instance_name(alas_instance()),
                     scope=s,
                 )
                 put_select(
@@ -1701,6 +1189,10 @@ class AlasGUI(Frame):
 
     def show(self) -> None:
         self._show()
+        put_html(f'<button type="button" class="jn-home" aria-label="jnalsa"><i class="jn-art" data-art="州府" aria-hidden="true"></i><span>jnalsa</span></button>',
+                 scope='jn-brand').onclick(self.expand_menu if self.is_mobile else self.alas_overview)
+        if alas_instance():
+            return
         self.load_home = True
         self.set_aside()
         self.init_aside(name="Home")
@@ -1742,9 +1234,10 @@ class AlasGUI(Frame):
             # show something
             put_markdown(
                 """
-            Alas is a free open source software, if you paid for Alas from any channel, please refund.
-            Alas 是一款免费开源软件，如果你在任何渠道付费购买了Alas，请退款。
-            Project repository 项目地址：`https://github.com/LmeSzinc/AzurLaneAutoScript`
+            jnalsa is free and open source. If you paid for jnalsa, please request a refund.
+            jnalsa 是一款免费开源软件，如果你在任何渠道付费购买了 jnalsa，请退款。
+            Project repository 项目地址：`https://github.com/jiezhimeng/jnalsa`
+            Based on 基于 [AzurLaneAutoScript](https://github.com/LmeSzinc/AzurLaneAutoScript) · GPLv3
             """
             ).style("text-align: center")
 
@@ -1764,7 +1257,7 @@ class AlasGUI(Frame):
 
     def run(self) -> None:
         # setup gui
-        set_env(title="Alas", output_animation=False)
+        set_env(title="jnalsa · 运行看板", output_animation=False)
         add_css(filepath_css("alas"))
         if self.is_mobile:
             add_css(filepath_css("alas-mobile"))
@@ -1775,6 +1268,11 @@ class AlasGUI(Frame):
             add_css(filepath_css("dark-alas"))
         else:
             add_css(filepath_css("light-alas"))
+
+        # The dashboard has its own artwork. The landing page uses the legacy sprite.
+        if not alas_instance():
+            add_css(filepath_css("jiangnan-art"))
+        add_css(filepath_css("jiangnan"))
 
         # Auto refresh when lost connection
         # [For develop] Disable by run `reload=0` in console
@@ -1795,16 +1293,13 @@ class AlasGUI(Frame):
         """
         )
 
-        aside = get_localstorage("aside")
+        # A single instance has no choice to restore. Avoid blocking UI startup on a WebSocket reply.
+        aside = get_localstorage("aside") if len(alas_instance()) > 1 else None
         self.show()
-
-        # init config watcher
-        self._init_alas_config_watcher()
-
-        # save config
-        _thread_save_config = threading.Thread(target=self._alas_thread_update_config)
-        register_thread(_thread_save_config)
-        _thread_save_config.start()
+        if alas_instance():
+            run_js("""const cover=document.createElement('style');
+            cover.textContent='body:has(#pywebio-scope-overview) #pywebio-scope-ROOT{visibility:hidden}body:has(#jn-host){overflow:hidden}';
+            document.head.append(cover);""")
 
         visibility_state_switch = Switch(
             status={
@@ -1843,17 +1338,17 @@ class AlasGUI(Frame):
         )
 
         self.task_handler.add(self.state_switch.g(), 2)
-        self.task_handler.add(self.set_aside_status, 2)
-        self.task_handler.add(self.refresh_canal_point, 3)
-        self.task_handler.add(self.refresh_corn_countdowns, 1)
+        if not alas_instance():
+            self.task_handler.add(self.set_aside_status, 2)
         self.task_handler.add(visibility_state_switch.g(), 15)
         if State.deploy_config.AutoUpdate:
             self.task_handler.add(update_switch.g(), 1)
         self.task_handler.start()
 
         # Return to previous page
-        if aside not in ["Home", None]:
-            self.ui_alas(aside)
+        instances = alas_instance()
+        if instances:
+            self.ui_alas(aside if aside in instances else instances[0])
 
 
 def app_manage():
@@ -1881,7 +1376,7 @@ def app_manage():
         else:
             config_name, mod_name, _ = file_name.rsplit(".", maxsplit=2)
 
-        config = json.loads(file.decode(encoding="utf-8"))
+        config = unpack_profile(json.loads(file.decode(encoding="utf-8-sig")))
         State.config_updater.write_file(config_name, config, mod_name)
         toast(t("Gui.AppManage.ImportSuccess"), color="success")
 
@@ -1893,26 +1388,13 @@ def app_manage():
             filename = f"{config_name}.json"
         else:
             filename = f"{config_name}.{mod_name}.json"
-        with open(filepath_config(config_name, mod_name), "rb") as f:
-            download(filename, f.read())
+        profile = read_file(filepath_config(config_name, mod_name))
+        download(filename, json.dumps(profile, ensure_ascii=False, indent=2).encode("utf8"))
 
     def _new():
-        def get_unused_name():
-            all_name = alas_instance()
-            for i in range(2, 100):
-                if f"alas{i}" not in all_name:
-                    return f"alas{i}"
-            else:
-                return ""
-
         def validate(s: str):
-            if s in alas_instance():
-                return t("Gui.AppManage.NameExist")
-            if set(s) & set(".\\/:*?\"'<>|"):
-                return t("Gui.AppManage.InvalidChar")
-            if s.lower().startswith("template"):
-                return t("Gui.AppManage.InvalidPrefixTemplate")
-            return None
+            err = instance_name_error(s, alas_instance())
+            return t(f'Gui.AppManage.{err}') if err else None
 
         resp = input_group(
             label=t("Gui.AppManage.TitleNew"),
@@ -1920,7 +1402,7 @@ def app_manage():
                 input(
                     label=t("Gui.AppManage.NewName"),
                     name="config_name",
-                    value=get_unused_name(),
+                    value=next_instance_name(alas_instance()),
                     validate=validate,
                 ),
                 select(
@@ -1979,7 +1461,7 @@ def app_manage():
             scope="config_table",
         )
 
-    set_env(title="Alas", output_animation=False)
+    set_env(title="jnalsa", output_animation=False)
     run_js("$('head').append('<style>.footer{display:none}</style>')")
 
     put_html(f"<h2>{t('Gui.AppManage.PageTitle')}</h2>")
@@ -2038,7 +1520,7 @@ def clearup():
     logger.info("Start clearup")
     RemoteAccess.kill_ssh_process()
     for alas in ProcessManager._processes.values():
-        alas.stop()
+        alas.stop(reason='webui_shutdown')
     State.clearup()
     task_handler.stop()
     logger.info("Alas closed.")

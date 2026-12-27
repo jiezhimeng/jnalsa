@@ -1,7 +1,7 @@
 {
   "Menu": {
     "Alas": {
-      "name": "Alas",
+      "name": "jnalsa",
       "help": ""
     },
     "Tool": {
@@ -16,9 +16,9 @@
       "name": "Menu.JiangnanAuxiliaryInformation.name",
       "help": "Menu.JiangnanAuxiliaryInformation.help"
     },
-    "JiangnanActivity": {
-      "name": "活動",
-      "help": ""
+    "JiangnanGlobalConfig": {
+      "name": "全域設定",
+      "help": "設定多種玩法共用的規則"
     },
     "JiangnanProductionFacility": {
       "name": "Menu.JiangnanProductionFacility.name",
@@ -39,24 +39,36 @@
   },
   "Task": {
     "Alas": {
-      "name": "Alas設定",
+      "name": "jnalsa設定",
       "help": ""
     },
     "Restart": {
-      "name": "重啟設定",
-      "help": ""
+      "name": "定時重啟",
+      "help": "目前任務結束後重啟遊戲。每日與間隔重啟以先到的為準，同時到期只重啟一次。"
     },
     "JiangnanDebug": {
       "name": "任務除錯",
       "help": "直接執行一次所選任務，不等待全域排程，也不自動啟動排程。任務內的城市、設施開關及等待時間仍依現有設定執行。"
     },
+    "JiangnanDispatchSettings": {
+      "name": "调度策略",
+      "help": "这里设置同城停留和跨城支援。库存分界线在「任务分档」设置，收发数量在「物资调配」设置。"
+    },
+    "JiangnanTaskTiers": {
+      "name": "任务分档",
+      "help": "先完成高档位已到期任务，再执行低档位任务。"
+    },
     "JiangnanTaskPriority": {
-      "name": "任務優先級",
-      "help": "拖曳清單調整所有任務的執行優先順序，放開後自動儲存。"
+      "name": "档内优先级",
+      "help": "拖动调整同一档位内的任务顺序。"
     },
     "JiangnanSignin": {
       "name": "Task.JiangnanSignin.name",
       "help": "Task.JiangnanSignin.help"
+    },
+    "JiangnanBagScan": {
+      "name": "行囊掃描",
+      "help": "每天掃描任務和道具，保留 7 天記錄。點擊 ☆ 置頂，拖入長期趨勢可保留 120 天的數量。"
     },
     "JiangnanTaskReward": {
       "name": "任務獎勵領取",
@@ -78,6 +90,10 @@
       "name": "Task.JiangnanTaxHarvest.name",
       "help": "Task.JiangnanTaxHarvest.help"
     },
+    "JiangnanAuxiliaryScan": {
+      "name": "定時掃描",
+      "help": "各項預設開啟，每 7 天掃描一次。點擊立即掃描後，從點擊時間重新計算下次執行時間。物資調配和生產設施按城市逐一掃描。"
+    },
     "JiangnanAuxiliaryCityLayout": {
       "name": "Task.JiangnanAuxiliaryCityLayout.name",
       "help": "Task.JiangnanAuxiliaryCityLayout.help"
@@ -94,13 +110,9 @@
       "name": "Task.JiangnanAuxiliaryProductionLayout.name",
       "help": "Task.JiangnanAuxiliaryProductionLayout.help"
     },
-    "JiangnanCornDryingMat": {
-      "name": "玉米曬簟",
-      "help": "僅應天府和蘇州府。預設按第3、4、2、1檔生產；各城獨立倒數計時。"
-    },
     "JiangnanSpecialResidentReservation": {
-      "name": "生产人物禁用",
-      "help": "按城市填写生产禁用人物。生产（含农田、餐馆及各类设施）和物资调配会跳过名单中的人物；无法确认姓名时使用直接开始，没有直接开始则跳过。不会召回已经派出的居民。所有城市默认留空，可按需填写或清空。"
+      "name": "全域人物篩選",
+      "help": "所有城市共用一份允許清單。禁用優先於所有允許項目。"
     },
     "JiangnanFarmProduction": {
       "name": "Task.JiangnanFarmProduction.name",
@@ -286,6 +298,14 @@
       "name": "Task.JiangnanQuarryProduction.name",
       "help": "Task.JiangnanQuarryProduction.help"
     },
+    "JiangnanSeaMoonPondProduction": {
+      "name": "海月池塘",
+      "help": "挑揀海月殼，並記錄漁獲消耗。"
+    },
+    "JiangnanMingTileWorkshopProduction": {
+      "name": "明瓦製坊",
+      "help": "生產明瓦，並記錄海月殼和竹子消耗。"
+    },
     "JiangnanCopperMirrorFactoryProduction": {
       "name": "Task.JiangnanCopperMirrorFactoryProduction.name",
       "help": "Task.JiangnanCopperMirrorFactoryProduction.help"
@@ -399,16 +419,24 @@
       "help": "Task.JiangnanJimingshanProduction.help"
     },
     "JiangnanHuizhoufuProduction": {
-      "name": "Task.JiangnanHuizhoufuProduction.name",
-      "help": "Task.JiangnanHuizhoufuProduction.help"
+      "name": "徽州府生產",
+      "help": "進入徽州府，處理茶園等已啟用的一般生產設施。"
+    },
+    "JiangnanHuizhouSpecialtyProduction": {
+      "name": "徽州特產生產",
+      "help": "收穫並安排徽州府特產鋪和雕刻行的生產。產物和派工可在「生產設施設定」中調整。"
     },
     "JiangnanYangzhoufuProduction": {
       "name": "Task.JiangnanYangzhoufuProduction.name",
       "help": "Task.JiangnanYangzhoufuProduction.help"
     },
     "JiangnanShaoxingfuProduction": {
-      "name": "Task.JiangnanShaoxingfuProduction.name",
-      "help": "Task.JiangnanShaoxingfuProduction.help"
+      "name": "紹興府生產",
+      "help": "進入紹興府，處理銅鏡廠等已啟用的一般生產設施。"
+    },
+    "JiangnanShaoxingTradeGoodsProduction": {
+      "name": "紹興商品生產",
+      "help": "收穫並安排琥珀酒坊、珍饈食肆、琳瑯商鋪、錦繡飾坊、綾羅鞋行、玉冠帽坊和子衿衣閣的生產。產物和派工設定沿用「生產設施」頁面。"
     },
     "JiangnanNingbofuProduction": {
       "name": "Task.JiangnanNingbofuProduction.name",
@@ -430,9 +458,33 @@
       "name": "Task.JiangnanLonggongProduction.name",
       "help": "Task.JiangnanLonggongProduction.help"
     },
+    "JiangnanYezidaoProduction": {
+      "name": "椰子岛生產",
+      "help": "一次進入椰子岛並處理該城全部已啟用生產設施"
+    },
+    "JiangnanHuizhouBamboo": {
+      "name": "徽州竹笋",
+      "help": "每4小时进入徽州府，按1/4至4/4定位检查。保留定位界面先找“完成”，没有就直接下一个；有则双击第一个“完成”，其余逐个单击，溢出时强制收获。当前画面清空后再定位下一个。"
+    },
     "JiangnanYingtianInn": {
       "name": "應天府客棧",
       "help": "应天府客栈：烹饪、食客及每日10、16、21点点击老板娘头上的领取气泡"
+    },
+    "JiangnanYingtianTimeHonoredShops": {
+      "name": "應天老字號",
+      "help": "為已啟用的老字號供貨並領取獎勵，每家按遊戲內倒數獨立運行。"
+    },
+    "JiangnanHangzhouTradePost": {
+      "name": "杭州商棧",
+      "help": "杭州府五種商棧分別執行"
+    },
+    "JiangnanShaoxingTradeHouse": {
+      "name": "紹興商行一樓",
+      "help": "在紹興府越州商行迎客領取收益，或巡查缺貨貨架並安排補貨。"
+    },
+    "JiangnanShaoxingTradeHouseUpstairs": {
+      "name": "紹興商行二樓",
+      "help": "從上樓牌進入二樓，獨立迎客、結算和補貨。請在二樓地圖標註實際貨架與商品。"
     },
     "JiangnanShaoxingFurnitureShop": {
       "name": "绍兴家具铺",
@@ -449,6 +501,18 @@
     "JiangnanNingboMerchantShip": {
       "name": "Task.JiangnanNingboMerchantShip.name",
       "help": "Task.JiangnanNingboMerchantShip.help"
+    },
+    "JiangnanNingboBamboo": {
+      "name": "寧波竹林",
+      "help": "進入寧波府，在一級竹林選擇少量竹片並直接開始。"
+    },
+    "JiangnanSongjiangCrabField": {
+      "name": "松江蟹田",
+      "help": "一級改良農田先由下往上收穫，丟棄溢出產物，再由上往下開工。"
+    },
+    "JiangnanBaixuezhenHotSpring": {
+      "name": "白雪鎮溫泉",
+      "help": "定位湯泉山莊，收取可收穫獎勵，未開放時按配方調湯營業，並依開放倒數排程。"
     },
     "JiangnanYingtianPostStation": {
       "name": "应天府驿站",
@@ -477,6 +541,70 @@
     "JiangnanNingboPostStation": {
       "name": "宁波府驿站",
       "help": "宁波府驿站：循环游戏内置顶资源，独立保存粮草、间隔、队长和地图选择。"
+    }
+  },
+  "huizhou_bamboo": {
+    "_info": {
+      "name": "竹笋收取设置",
+      "help": "需在徽州府放置四座同名定位建筑，覆盖需要检查的区域。"
+    },
+    "Landmark": {
+      "name": "定位建筑",
+      "help": "默认“小花园”，可改为其他四座同名建筑的游戏内名称。建筑只用于搜索定位，不会点击打开。"
+    },
+    "Status": {
+      "name": "运行状态",
+      "help": "记录检查结果和收获操作次数（含强制收获）。"
+    },
+    "LastRun": {
+      "name": "上次检查",
+      "help": ""
+    }
+  },
+  "RestartSettings": {
+    "_info": {
+      "name": "重啟計畫",
+      "help": ""
+    },
+    "Interval": {
+      "name": "重啟間隔",
+      "help": "重啟成功或修改計畫後重新計時。",
+      "1h": "1h",
+      "2h": "2h",
+      "3h": "3h",
+      "4h": "4h",
+      "6h": "6h",
+      "8h": "8h",
+      "12h": "12h",
+      "24h": "24h"
+    },
+    "DailyTime": {
+      "name": "每日自動重啟",
+      "help": "按北京時間執行。",
+      "00:00": "00:00",
+      "01:00": "01:00",
+      "02:00": "02:00",
+      "03:00": "03:00",
+      "04:00": "04:00",
+      "05:00": "05:00",
+      "06:00": "06:00",
+      "07:00": "07:00",
+      "08:00": "08:00",
+      "09:00": "09:00",
+      "10:00": "10:00",
+      "11:00": "11:00",
+      "12:00": "12:00",
+      "13:00": "13:00",
+      "14:00": "14:00",
+      "15:00": "15:00",
+      "16:00": "16:00",
+      "17:00": "17:00",
+      "18:00": "18:00",
+      "19:00": "19:00",
+      "20:00": "20:00",
+      "21:00": "21:00",
+      "22:00": "22:00",
+      "23:00": "23:00"
     }
   },
   "Scheduler": {
@@ -653,7 +781,7 @@
     },
     "PreferredCaptains": {
       "name": "优先队长名单",
-      "help": "逐行或用逗号填写，按填写顺序检查第一页；只选满体力人物。无可用优先人物时选第一页满体力且体力最多的人，并列按页面顺序。"
+      "help": "姓名用逗号或换行分隔。只查第一页，按名单优先选满体力者，再选其他满体力者。无人满体力时选体力最多者，同分按页面顺序。"
     },
     "MapQinhuai": {
       "name": "秦淮河畔",
@@ -704,14 +832,26 @@
   },
   "ProductionFacilitySettings": {
     "_info": {
-      "name": "ProductionFacilitySettings._info.name",
-      "help": "ProductionFacilitySettings._info.help"
+      "name": "生產開關",
+      "help": "控制各城市是否自動處理這種設施。"
     },
     "Enable": {
       "name": "ProductionFacilitySettings.Enable.name",
-      "help": "ProductionFacilitySettings.Enable.help",
+      "help": "",
       "True": "True",
       "False": "False"
+    }
+  },
+  "FactoryMaterialSettings": {
+    "_info": {
+      "name": "職工宿舍",
+      "help": ""
+    },
+    "ContinueMaterials": {
+      "name": "持續生產原料",
+      "help": "巡廠時，宿舍空閒且庫存未滿就自動派工。香粉廠收集花瓣，印刷廠製作雕版。關閉後仍核對庫存，不中斷已開始的工作。",
+      "True": "開啟",
+      "False": "關閉"
     }
   },
   "ChaomuDrumSettings": {
@@ -745,7 +885,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -781,7 +921,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -817,7 +957,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -853,7 +993,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -889,7 +1029,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -925,7 +1065,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -961,7 +1101,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -997,7 +1137,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -1033,7 +1173,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -1069,7 +1209,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -1105,7 +1245,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -1141,7 +1281,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -1177,7 +1317,7 @@
     },
     "UsedCount": {
       "name": "已用次數",
-      "help": "按計數日期獨立儲存，包含待核實預記；銅錢1000/2000/3000/4000/5000分別表示已用5/6/7/8/9次。顯示補天石費用時表示已用10次，嚴禁擊鼓。"
+      "help": "含待核实次数。铜钱 1000–5000 对应已用 5–9 次。出现补天石费用即满 10 次，停止击鼓。"
     },
     "CountDate": {
       "name": "計數日期",
@@ -1192,10 +1332,46 @@
       "help": ""
     }
   },
+  "chaomu_drum_yezidao": {
+    "_info": {
+      "name": "椰子岛",
+      "help": ""
+    },
+    "Enable": {
+      "name": "启用本城朝暮鼓",
+      "help": "到期后自动击鼓，每城每天最多 10 次。确认没有朝暮鼓后自动关闭。",
+      "True": "True",
+      "False": "False"
+    },
+    "Status": {
+      "name": "运行状态",
+      "help": "显示执行结果；结果不确定时保留预记次数和2小时间隔，避免重复敲鼓。"
+    },
+    "NextRun": {
+      "name": "下次运行时间",
+      "help": "本城独立计时；可调整复查时间，但不会绕过2小时间隔和每日10次上限。"
+    },
+    "UsedCount": {
+      "name": "已用次数",
+      "help": "按计数日期独立保存，包含待核实预记；铜钱1000/2000/3000/4000/5000分别表示已用5/6/7/8/9次。显示补天石费用时表示已用10次，严禁击鼓。"
+    },
+    "CountDate": {
+      "name": "计数日期",
+      "help": "每日00:00后重新读取游戏次数，确认后更新本城日期与计数。"
+    },
+    "LastAttempt": {
+      "name": "最近敲鼓尝试时间",
+      "help": "点击前保存，重启后仍按此时间保持至少2小时间隔。"
+    },
+    "Pending": {
+      "name": "结果待核实",
+      "help": ""
+    }
+  },
   "CityProductionStatus": {
     "_info": {
       "name": "CityProductionStatus._info.name",
-      "help": "CityProductionStatus._info.help"
+      "help": "各城市共用生產設施設定，詳細執行記錄見下方。"
     },
     "Status": {
       "name": "CityProductionStatus.Status.name",
@@ -1204,10 +1380,6 @@
     "LastRun": {
       "name": "CityProductionStatus.LastRun.name",
       "help": "CityProductionStatus.LastRun.help"
-    },
-    "LastLayoutScan": {
-      "name": "CityProductionStatus.LastLayoutScan.name",
-      "help": "CityProductionStatus.LastLayoutScan.help"
     }
   },
   "city_facility_JiangnanFarmProduction": {
@@ -1217,9 +1389,7 @@
     },
     "Enable": {
       "name": "farm_yingtianfu.Enable.name",
-      "help": "farm_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "farm_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "farm_yingtianfu.Status.name",
@@ -1237,9 +1407,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1257,9 +1425,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1277,9 +1443,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1297,9 +1461,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1317,9 +1479,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1337,9 +1497,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1357,9 +1515,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1377,9 +1533,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1397,9 +1551,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1417,9 +1569,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1437,9 +1587,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1457,9 +1605,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1477,9 +1623,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1497,9 +1641,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1517,9 +1659,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1537,9 +1677,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1557,9 +1695,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1577,9 +1713,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1597,9 +1731,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1617,9 +1749,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1637,9 +1767,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1657,9 +1785,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1677,9 +1803,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1697,9 +1821,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1717,9 +1839,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1737,9 +1857,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1757,9 +1875,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1777,9 +1893,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1797,9 +1911,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1817,9 +1929,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1837,9 +1947,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1857,9 +1965,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1877,9 +1983,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1897,9 +2001,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1917,9 +2019,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1937,9 +2037,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1957,9 +2055,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1977,9 +2073,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -1997,9 +2091,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2017,9 +2109,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2037,9 +2127,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2057,9 +2145,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2077,9 +2163,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2097,9 +2181,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2117,9 +2199,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2137,9 +2217,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2150,24 +2228,40 @@
       "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
     }
   },
-  "city_facility_JiangnanSeaMoonPondPlaceholder": {
+  "city_facility_JiangnanSeaMoonPondProduction": {
     "_info": {
-      "name": "city_facility_JiangnanSeaMoonPondPlaceholder._info.name",
-      "help": "city_facility_JiangnanSeaMoonPondPlaceholder._info.help"
+      "name": "海月池塘",
+      "help": "挑揀海月殼，並記錄漁獲消耗。"
+    },
+    "Enable": {
+      "name": "production_yingtianfu.Enable.name",
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
       "help": "production_yingtianfu.Status.help"
+    },
+    "NextRun": {
+      "name": "下一次執行時間",
+      "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
     }
   },
-  "city_facility_JiangnanMingTileWorkshopPlaceholder": {
+  "city_facility_JiangnanMingTileWorkshopProduction": {
     "_info": {
-      "name": "city_facility_JiangnanMingTileWorkshopPlaceholder._info.name",
-      "help": "city_facility_JiangnanMingTileWorkshopPlaceholder._info.help"
+      "name": "明瓦製坊",
+      "help": "生產明瓦，並記錄海月殼和竹子消耗。"
+    },
+    "Enable": {
+      "name": "production_yingtianfu.Enable.name",
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
       "help": "production_yingtianfu.Status.help"
+    },
+    "NextRun": {
+      "name": "下一次執行時間",
+      "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
     }
   },
   "city_facility_JiangnanCopperMirrorFactoryProduction": {
@@ -2177,9 +2271,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2197,9 +2289,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2217,9 +2307,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2237,9 +2325,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2257,9 +2343,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2277,9 +2361,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2297,9 +2379,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2317,9 +2397,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2337,9 +2415,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2357,9 +2433,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2377,9 +2451,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2397,9 +2469,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2417,9 +2487,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2437,9 +2505,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2457,9 +2523,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2477,9 +2541,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2497,9 +2559,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2517,9 +2577,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2537,9 +2595,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2557,9 +2613,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2577,9 +2631,7 @@
     },
     "Enable": {
       "name": "production_yingtianfu.Enable.name",
-      "help": "production_yingtianfu.Enable.help",
-      "True": "True",
-      "False": "False"
+      "help": "production_yingtianfu.Enable.help"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -2590,10 +2642,89 @@
       "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
     }
   },
+  "ProductionBands": {
+    "_info": {
+      "name": "普通生产",
+      "help": "普通生产和调配共用分界线。外城缺货时，供货城可提档。库存未知排第 5 档，达到 97% 暂停生产。"
+    },
+    "Limits": {
+      "name": "库存分界线（%）",
+      "help": "填两个递增整数（1–96），如 25,50。低于 25% 为低库存，25% 至 50% 为中库存，超过 50% 为高库存。"
+    },
+    "Low": {
+      "name": "库存区间 1",
+      "help": "",
+      "1": "第 1 档",
+      "2": "第 2 档",
+      "3": "第 3 档",
+      "4": "第 4 档",
+      "5": "第 5 档"
+    },
+    "Medium": {
+      "name": "库存区间 2",
+      "help": "",
+      "1": "第 1 档",
+      "2": "第 2 档",
+      "3": "第 3 档",
+      "4": "第 4 档",
+      "5": "第 5 档"
+    },
+    "High": {
+      "name": "库存区间 3",
+      "help": "",
+      "1": "第 1 档",
+      "2": "第 2 档",
+      "3": "第 3 档",
+      "4": "第 4 档",
+      "5": "第 5 档"
+    }
+  },
+  "VisitPolicy": {
+    "_info": {
+      "name": "同城任务安排",
+      "help": "同档任务尽量在同城连做。达到项数或时间上限后，做完当前任务再重新选城。"
+    },
+    "TaskLimit": {
+      "name": "连续任务上限（项）",
+      "help": "1–12 项，默认 6。收税、查仓、生产各算一项。填 1 则每项结束后重新选城。"
+    },
+    "VisitMinutes": {
+      "name": "同城停留上限（分钟）",
+      "help": "1–30 分钟，默认 10。从第一项开始计时，时间越短，越早重新选城。"
+    },
+    "ProductionSeconds": {
+      "name": "单轮生产时限（秒）",
+      "help": "60–900 秒，默认 300。每处理完一类设施再检查时间。第 1 档最多按 90 秒安排。"
+    },
+    "MergeSeconds": {
+      "name": "合并收货等待时间（秒）",
+      "help": "0–300 秒，默认 90。相隔 1 分钟完工的两批货可一起收，少进城一次。填 0 关闭。"
+    }
+  },
+  "SupplyPolicy": {
+    "_info": {
+      "name": "跨城生产支援",
+      "help": "现货、在途和在产仍不够时，供货城可提前生产。例如鸡鸣山缺苎麻，宁波的苎麻田可提档。"
+    },
+    "RotationInterval": {
+      "name": "其他任务执行几次后优先生产",
+      "help": "1–12 次，默认 4。只提升已到期的生产任务，码头等紧急事项仍优先。"
+    },
+    "ForecastHours": {
+      "name": "产量预测时长（小时）",
+      "help": "1–48 小时，默认 24。只算期间内能完工且产量已知的批次。时间越短，越早补产。"
+    },
+    "CapacityWeight": {
+      "name": "优先选择能更快开工的城市",
+      "help": "开启后优先选可用建筑多、居民等待短的城市。关闭后主要看库存。两者都保留本城所需物资。",
+      "True": "启用",
+      "False": "关闭"
+    }
+  },
   "AllocationSettings": {
     "_info": {
       "name": "AllocationSettings._info.name",
-      "help": "AllocationSettings._info.help"
+      "help": "按「任务分档」先补低库存，计入在途。默认全城达 60% 后，先给非生产城补到 90%，再补其他城。双方用默认规则时，救急可留 60%。"
     },
     "UseSpecialTask": {
       "name": "AllocationSettings.UseSpecialTask.name",
@@ -2621,14 +2752,14 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
     },
     "Filter": {
       "name": "yingtianfu.Filter.name",
-      "help": "yingtianfu.Filter.help"
+      "help": "默认低于 60% 补货，超过 70% 可送出。每行可单设一种物资，如 100 < 蔬菜 < 500。"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -2654,7 +2785,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -2687,7 +2818,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -2720,7 +2851,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -2753,7 +2884,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -2786,7 +2917,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -2819,7 +2950,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -2852,7 +2983,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -2885,7 +3016,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -2918,7 +3049,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -2951,7 +3082,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -2984,7 +3115,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -3017,7 +3148,7 @@
     },
     "Strategy": {
       "name": "調配策略",
-      "help": "優先接收會讓該城市的補貨訂單先執行；優先送出會優先使用該城市可輸出的庫存；無策略按庫存缺口和餘量排序。",
+      "help": "同一库存区间内，可优先给本城送货或优先从本城发货。无策略时按缺口和余量排序。",
       "receive_first": "優先接收",
       "send_first": "優先送出",
       "none": "無策略"
@@ -3031,10 +3162,47 @@
       "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
     }
   },
+  "yezidao": {
+    "_info": {
+      "name": "椰子岛",
+      "help": "设置椰子岛是否参与调配及各物资的库存范围"
+    },
+    "Export": {
+      "name": "允许运出",
+      "help": "关闭后该城市不会作为物资运输的出发地；检测到码头未修复时会自动关闭",
+      "True": "True",
+      "False": "False"
+    },
+    "Import": {
+      "name": "允许运入",
+      "help": "关闭后该城市不会作为物资运输的目的地",
+      "True": "True",
+      "False": "False"
+    },
+    "Strategy": {
+      "name": "调配策略",
+      "help": "优先接收会让该城市的补货订单先执行；优先送出会优先使用该城市的可输出库存；无策略按库存缺口和余量排序。",
+      "receive_first": "优先接收",
+      "send_first": "优先送出",
+      "none": "无策略"
+    },
+    "Filter": {
+      "name": "目标库存范围",
+      "help": "默认普通区间为库存上限的 60%~70%；所有城市都达到 60% 后，非生产城市优先进入 90%~95% 溢出区间，随后全部城市进入溢出区间。也可按行覆盖单项物资，例如：100 < 蔬菜 < 500"
+    },
+    "NextRun": {
+      "name": "下次运行时间",
+      "help": "该城市最近运输完成时间；没有运输时跟随下次库存扫描"
+    }
+  },
   "WarehouseScan": {
     "_info": {
       "name": "WarehouseScan._info.name",
       "help": "WarehouseScan._info.help"
+    },
+    "UnknownRetryMinutes": {
+      "name": "未知庫存補掃間隔（分鐘）",
+      "help": "默认 60 分钟，最多 1440 分钟，填 0 关闭。开启该城仓库扫描后，进城时顺便补查未知物资。"
     },
     "Interval": {
       "name": "WarehouseScan.Interval.name",
@@ -3066,7 +3234,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_yingtianfu.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_yingtianfu.Inventory.name",
@@ -3094,7 +3262,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_suzhoufu.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_suzhoufu.Inventory.name",
@@ -3122,7 +3290,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_hangzhoufu.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_hangzhoufu.Inventory.name",
@@ -3150,7 +3318,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_songjiangfu.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_songjiangfu.Inventory.name",
@@ -3178,7 +3346,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_huizhoufu.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_huizhoufu.Inventory.name",
@@ -3206,7 +3374,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_yangzhoufu.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_yangzhoufu.Inventory.name",
@@ -3234,7 +3402,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_shaoxingfu.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_shaoxingfu.Inventory.name",
@@ -3270,7 +3438,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_ningbofu.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_ningbofu.Inventory.name",
@@ -3298,7 +3466,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_jimingshan.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_jimingshan.Inventory.name",
@@ -3326,7 +3494,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_jiangningxian.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_jiangningxian.Inventory.name",
@@ -3354,7 +3522,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_baixuezhen.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_baixuezhen.Inventory.name",
@@ -3382,7 +3550,7 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_zongyingdao.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_zongyingdao.Inventory.name",
@@ -3410,11 +3578,39 @@
     },
     "ScheduledChanges": {
       "name": "warehouse_longgong.ScheduledChanges.name",
-      "help": "每行格式：[物資][+數量][YYYY-MM-DD HH:MM:SS][原因]；不包含生產設施的預計產出。"
+      "help": "每行填 [物资][+数量][YYYY-MM-DD HH:MM:SS][原因]。不含在产物资。"
     },
     "Inventory": {
       "name": "warehouse_longgong.Inventory.name",
       "help": "warehouse_longgong.Inventory.help"
+    }
+  },
+  "warehouse_yezidao": {
+    "_info": {
+      "name": "椰子岛库存",
+      "help": "椰子岛当前估算库存"
+    },
+    "Scan": {
+      "name": "参与库存扫描",
+      "help": "只控制独立仓库任务是否实扫该城市，不影响该城市的运入和运出设置",
+      "True": "True",
+      "False": "False"
+    },
+    "NextRun": {
+      "name": "下一次运行时间",
+      "help": "自动计算的数值，不需要手动修改。清空后将立即运行"
+    },
+    "Capacity": {
+      "name": "库存上限",
+      "help": "该城市统一仓库上限；徽州特产每四种共享这个数值"
+    },
+    "ScheduledChanges": {
+      "name": "计划增加",
+      "help": "每行格式：[物资][+数量][YYYY-MM-DD HH:MM:SS][原因]；不包含生产设施的预计产出。"
+    },
+    "Inventory": {
+      "name": "全部物资",
+      "help": "每行格式为 物资: 数量；可以人工修改"
     }
   },
   "dock_yingtianfu": {
@@ -3677,6 +3873,26 @@
       "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
     }
   },
+  "dock_yezidao": {
+    "_info": {
+      "name": "椰子岛",
+      "help": "椰子岛的全部待收获运输节点"
+    },
+    "Enable": {
+      "name": "启用码头收获",
+      "help": "是否自动处理运往椰子岛的已抵达物资",
+      "True": "True",
+      "False": "False"
+    },
+    "Pending": {
+      "name": "待收获节点",
+      "help": "每次发船追加一行，不会只保留最早的一笔"
+    },
+    "NextRun": {
+      "name": "下次检查时间",
+      "help": "该城市下一笔运输预计抵达时间"
+    }
+  },
   "tax_yingtianfu": {
     "_info": {
       "name": "tax_yingtianfu._info.name",
@@ -3885,6 +4101,22 @@
       "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
     }
   },
+  "tax_yezidao": {
+    "_info": {
+      "name": "椰子岛",
+      "help": "椰子岛税课司独立计时"
+    },
+    "Enable": {
+      "name": "启用税课司收获",
+      "help": "是否自动处理椰子岛税课司",
+      "True": "True",
+      "False": "False"
+    },
+    "NextRun": {
+      "name": "下次收获时间",
+      "help": "一级税课司开始工作后设置为四小时"
+    }
+  },
   "CityLayout": {
     "_info": {
       "name": "CityLayout._info.name",
@@ -3911,6 +4143,94 @@
     "Distribution": {
       "name": "WarehouseLayout.Distribution.name",
       "help": "WarehouseLayout.Distribution.help"
+    }
+  },
+  "AuxiliaryCityScan": {
+    "_info": {
+      "name": "城鎮分布",
+      "help": ""
+    },
+    "NextRun": {
+      "name": "下次執行時間",
+      "help": "設定本項目下一輪掃描的時間，格式為 YYYY-MM-DD HH:MM:SS。"
+    },
+    "AutoScan": {
+      "name": "開啟定時掃描",
+      "help": ""
+    },
+    "IntervalDays": {
+      "name": "掃描間隔（天）",
+      "help": "輸入 1 至 9999 的整數。"
+    },
+    "ScanNow": {
+      "name": "立即掃描",
+      "help": ""
+    }
+  },
+  "AuxiliaryWarehouseScan": {
+    "_info": {
+      "name": "倉庫貨物分布",
+      "help": ""
+    },
+    "NextRun": {
+      "name": "下次執行時間",
+      "help": "設定本項目下一輪掃描的時間，格式為 YYYY-MM-DD HH:MM:SS。"
+    },
+    "AutoScan": {
+      "name": "開啟定時掃描",
+      "help": ""
+    },
+    "IntervalDays": {
+      "name": "掃描間隔（天）",
+      "help": "輸入 1 至 9999 的整數。"
+    },
+    "ScanNow": {
+      "name": "立即掃描",
+      "help": ""
+    }
+  },
+  "AuxiliaryAllocationScan": {
+    "_info": {
+      "name": "物資調配貨物分布",
+      "help": ""
+    },
+    "NextRun": {
+      "name": "下次執行時間",
+      "help": "設定本項目下一輪掃描的時間，格式為 YYYY-MM-DD HH:MM:SS。"
+    },
+    "AutoScan": {
+      "name": "開啟定時掃描",
+      "help": ""
+    },
+    "IntervalDays": {
+      "name": "掃描間隔（天）",
+      "help": "輸入 1 至 9999 的整數。"
+    },
+    "ScanNow": {
+      "name": "立即掃描",
+      "help": ""
+    }
+  },
+  "AuxiliaryProductionScan": {
+    "_info": {
+      "name": "生產設施分布",
+      "help": ""
+    },
+    "NextRun": {
+      "name": "下次執行時間",
+      "help": "設定本項目下一輪掃描的時間，格式為 YYYY-MM-DD HH:MM:SS。"
+    },
+    "AutoScan": {
+      "name": "開啟定時掃描",
+      "help": ""
+    },
+    "IntervalDays": {
+      "name": "掃描間隔（天）",
+      "help": "輸入 1 至 9999 的整數。"
+    },
+    "ScanNow": {
+      "name": "立即掃描",
+      "help": ""
     }
   },
   "allocation_yingtianfu": {
@@ -4095,6 +4415,20 @@
       "help": "allocation_longgong.Distribution.help"
     }
   },
+  "allocation_yezidao": {
+    "_info": {
+      "name": "椰子岛出发",
+      "help": "从椰子岛发起物资调配时的货物顺序"
+    },
+    "Recognize": {
+      "name": "allocation_yezidao.Recognize.name",
+      "help": "allocation_yezidao.Recognize.help"
+    },
+    "Distribution": {
+      "name": "货物位置分布",
+      "help": "格式为 行号: 从左到右四个货物；自动纠错只更新椰子岛的分布"
+    }
+  },
   "production_layout_yingtianfu": {
     "_info": {
       "name": "production_layout_yingtianfu._info.name",
@@ -4107,10 +4441,6 @@
     "Distribution": {
       "name": "production_layout_yingtianfu.Distribution.name",
       "help": "production_layout_yingtianfu.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_suzhoufu": {
@@ -4125,10 +4455,6 @@
     "Distribution": {
       "name": "production_layout_suzhoufu.Distribution.name",
       "help": "production_layout_suzhoufu.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_hangzhoufu": {
@@ -4143,10 +4469,6 @@
     "Distribution": {
       "name": "production_layout_hangzhoufu.Distribution.name",
       "help": "production_layout_hangzhoufu.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_songjiangfu": {
@@ -4161,10 +4483,6 @@
     "Distribution": {
       "name": "production_layout_songjiangfu.Distribution.name",
       "help": "production_layout_songjiangfu.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_jimingshan": {
@@ -4179,10 +4497,6 @@
     "Distribution": {
       "name": "production_layout_jimingshan.Distribution.name",
       "help": "production_layout_jimingshan.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_huizhoufu": {
@@ -4197,10 +4511,6 @@
     "Distribution": {
       "name": "production_layout_huizhoufu.Distribution.name",
       "help": "production_layout_huizhoufu.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_yangzhoufu": {
@@ -4215,10 +4525,6 @@
     "Distribution": {
       "name": "production_layout_yangzhoufu.Distribution.name",
       "help": "production_layout_yangzhoufu.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_shaoxingfu": {
@@ -4233,10 +4539,6 @@
     "Distribution": {
       "name": "production_layout_shaoxingfu.Distribution.name",
       "help": "production_layout_shaoxingfu.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_ningbofu": {
@@ -4251,10 +4553,6 @@
     "Distribution": {
       "name": "production_layout_ningbofu.Distribution.name",
       "help": "production_layout_ningbofu.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_jiangningxian": {
@@ -4269,10 +4567,6 @@
     "Distribution": {
       "name": "production_layout_jiangningxian.Distribution.name",
       "help": "production_layout_jiangningxian.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_baixuezhen": {
@@ -4287,10 +4581,6 @@
     "Distribution": {
       "name": "production_layout_baixuezhen.Distribution.name",
       "help": "production_layout_baixuezhen.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_zongyingdao": {
@@ -4305,10 +4595,6 @@
     "Distribution": {
       "name": "production_layout_zongyingdao.Distribution.name",
       "help": "production_layout_zongyingdao.Distribution.help"
-    },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
     }
   },
   "production_layout_longgong": {
@@ -4323,10 +4609,20 @@
     "Distribution": {
       "name": "production_layout_longgong.Distribution.name",
       "help": "production_layout_longgong.Distribution.help"
+    }
+  },
+  "production_layout_yezidao": {
+    "_info": {
+      "name": "椰子岛生产设施",
+      "help": "椰子岛生产筛选结果中的设施顺序"
     },
-    "NextScan": {
-      "name": "下次掃描時間",
-      "help": "每次成功掃描後自動設為三天後；可手動修改，提前或延後該城市生產設施列表的掃描。"
+    "Recognize": {
+      "name": "production_layout_yezidao.Recognize.name",
+      "help": "production_layout_yezidao.Recognize.help"
+    },
+    "Distribution": {
+      "name": "生产设施位置分布",
+      "help": "每行五个设施，按该城市实际筛选结果独立保存"
     }
   },
   "LayoutLearning": {
@@ -4341,8 +4637,8 @@
   },
   "FarmBatchSettings": {
     "_info": {
-      "name": "FarmBatchSettings._info.name",
-      "help": "FarmBatchSettings._info.help"
+      "name": "生產設定",
+      "help": "適用於該設施所在的所有城市。"
     },
     "UseSpecialTask": {
       "name": "使用特殊人物",
@@ -5199,10 +5495,72 @@
       "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
     }
   },
+  "farm_yezidao": {
+    "_info": {
+      "name": "椰子岛农田",
+      "help": "椰子岛全部农田状态"
+    },
+    "Enable": {
+      "name": "启用农田",
+      "help": "是否扫描并操作该城市的农田",
+      "True": "True",
+      "False": "False"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾选后优先使用第一行第二列的特殊人物；无人可用时自动直接开始",
+      "True": "使用特殊人物",
+      "False": "直接开始"
+    },
+    "Priority1": {
+      "name": "第一优先级",
+      "help": "优先尝试的生产挡位",
+      "none": "无",
+      "some": "一些蔬菜",
+      "little": "少许蔬菜",
+      "many": "许多蔬菜",
+      "rich": "丰厚蔬菜"
+    },
+    "Priority2": {
+      "name": "第二优先级",
+      "help": "第一项不可用时尝试",
+      "none": "无",
+      "some": "一些蔬菜",
+      "little": "少许蔬菜",
+      "many": "许多蔬菜",
+      "rich": "丰厚蔬菜"
+    },
+    "Priority3": {
+      "name": "第三优先级",
+      "help": "前两项不可用时尝试",
+      "none": "无",
+      "some": "一些蔬菜",
+      "little": "少许蔬菜",
+      "many": "许多蔬菜",
+      "rich": "丰厚蔬菜"
+    },
+    "Priority4": {
+      "name": "第四优先级",
+      "help": "最后尝试的生产挡位",
+      "none": "无",
+      "some": "一些蔬菜",
+      "little": "少许蔬菜",
+      "many": "许多蔬菜",
+      "rich": "丰厚蔬菜"
+    },
+    "Status": {
+      "name": "农田状态",
+      "help": "格式：[农田等级与序号][+产量][时间][生产/溢出]"
+    },
+    "NextRun": {
+      "name": "下次运行时间",
+      "help": "该城市最近一块农田的到期或复查时间"
+    }
+  },
   "ProductionBatchSettings": {
     "_info": {
-      "name": "ProductionBatchSettings._info.name",
-      "help": "ProductionBatchSettings._info.help"
+      "name": "生產設定",
+      "help": "適用於該設施所在的所有城市。"
     },
     "UseSpecialTask": {
       "name": "使用特殊人物",
@@ -5255,8 +5613,8 @@
   },
   "ImprovedFarmBatchSettings": {
     "_info": {
-      "name": "ProductionBatchSettings._info.name",
-      "help": "ProductionBatchSettings._info.help"
+      "name": "生產設定",
+      "help": "適用於該設施所在的所有城市。"
     },
     "UseSpecialTask": {
       "name": "使用特殊人物",
@@ -5265,76 +5623,94 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "ImprovedFarmBatchSettings.VegetablePriority1.name",
-      "help": "ImprovedFarmBatchSettings.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "ImprovedFarmBatchSettings.VegetablePriority2.name",
-      "help": "ImprovedFarmBatchSettings.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "ImprovedFarmBatchSettings.VegetablePriority3.name",
-      "help": "ImprovedFarmBatchSettings.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "ImprovedFarmBatchSettings.VegetablePriority4.name",
-      "help": "ImprovedFarmBatchSettings.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "ImprovedFarmBatchSettings.CottonPriority1.name",
-      "help": "ImprovedFarmBatchSettings.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "ImprovedFarmBatchSettings.CottonPriority2.name",
-      "help": "ImprovedFarmBatchSettings.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "ImprovedFarmBatchSettings.CottonPriority3.name",
-      "help": "ImprovedFarmBatchSettings.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "ImprovedFarmBatchSettings.CottonPriority4.name",
-      "help": "ImprovedFarmBatchSettings.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
+    },
+    "Apply": {
+      "name": "ProductionBatchSettings.Apply.name",
+      "help": "ProductionBatchSettings.Apply.help",
+      "True": "True",
+      "False": "False"
+    }
+  },
+  "ProductionResidentBatchSettings": {
+    "_info": {
+      "name": "生產設定",
+      "help": "適用於該設施所在的所有城市。"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Apply": {
       "name": "ProductionBatchSettings.Apply.name",
@@ -6149,230 +6525,394 @@
       "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
     }
   },
+  "production_yezidao": {
+    "_info": {
+      "name": "椰子岛",
+      "help": "该任务在椰子岛的建筑实例状态"
+    },
+    "Enable": {
+      "name": "启用该城市",
+      "help": "是否在椰子岛扫描并操作当前生产建筑",
+      "True": "True",
+      "False": "False"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾选后优先使用第一行第二列的特殊人物；无人可用时自动直接开始",
+      "True": "使用特殊人物",
+      "False": "直接开始"
+    },
+    "Priority1": {
+      "name": "第一优先级",
+      "help": "优先尝试的生产挡位",
+      "none": "无",
+      "rich": "丰厚",
+      "many": "许多",
+      "some": "一些",
+      "little": "少许"
+    },
+    "Priority2": {
+      "name": "第二优先级",
+      "help": "第一项不可用时尝试",
+      "none": "无",
+      "rich": "丰厚",
+      "many": "许多",
+      "some": "一些",
+      "little": "少许"
+    },
+    "Priority3": {
+      "name": "第三优先级",
+      "help": "前两项不可用时尝试",
+      "none": "无",
+      "rich": "丰厚",
+      "many": "许多",
+      "some": "一些",
+      "little": "少许"
+    },
+    "Priority4": {
+      "name": "第四优先级",
+      "help": "前三项不可用时尝试",
+      "none": "无",
+      "rich": "丰厚",
+      "many": "许多",
+      "some": "一些",
+      "little": "少许"
+    },
+    "Status": {
+      "name": "状态",
+      "help": "格式：[建筑等级、名称和序号][+产量][完成时间][生产/溢出]"
+    },
+    "NextRun": {
+      "name": "下次运行时间",
+      "help": "该城市最近一个生产完成或复查时间"
+    }
+  },
   "amber_winery_products": {
     "_info": {
-      "name": "琥珀酒坊产物",
-      "help": "分别选择允许自动生产的货物；未达到对应建筑等级的货物仍不会生产"
+      "name": "產物選擇",
+      "help": "勾選允許自動生產的產物。"
     },
     "Product1": {
       "name": "白醪酒",
-      "help": "1级解锁；关闭后自动生产将跳过白醪酒",
+      "help": "建築 1 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product2": {
       "name": "元红酒",
-      "help": "2级解锁；关闭后自动生产将跳过元红酒",
+      "help": "建築 2 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product3": {
       "name": "加饭酒",
-      "help": "3级解锁；关闭后自动生产将跳过加饭酒",
+      "help": "建築 3 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product4": {
       "name": "善酿酒",
-      "help": "4级解锁；关闭后自动生产将跳过善酿酒",
+      "help": "建築 4 級解鎖",
       "True": "启用",
       "False": "关闭"
     }
   },
   "gourmet_restaurant_products": {
     "_info": {
-      "name": "珍馐食肆产物",
-      "help": "分别选择允许自动生产的货物；未达到对应建筑等级的货物仍不会生产"
+      "name": "產物選擇",
+      "help": "勾選允許自動生產的產物。"
     },
     "Product1": {
       "name": "梅干菜",
-      "help": "1级解锁；关闭后自动生产将跳过梅干菜",
+      "help": "建築 1 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product2": {
       "name": "茴香豆",
-      "help": "2级解锁；关闭后自动生产将跳过茴香豆",
+      "help": "建築 2 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product3": {
       "name": "腐乳",
-      "help": "3级解锁；关闭后自动生产将跳过腐乳",
+      "help": "建築 3 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product4": {
       "name": "酱油",
-      "help": "4级解锁；关闭后自动生产将跳过酱油",
+      "help": "建築 4 級解鎖",
       "True": "启用",
       "False": "关闭"
     }
   },
+  "specialty_shop_products": {
+    "_info": {
+      "name": "產物選擇",
+      "help": "勾選允許自動生產的產物。"
+    },
+    "Product1": {
+      "name": "茶油",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    },
+    "Product2": {
+      "name": "竹編",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    },
+    "Product3": {
+      "name": "甲酒",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    },
+    "Product4": {
+      "name": "盆景",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    }
+  },
+  "carving_workshop_products": {
+    "_info": {
+      "name": "產物選擇",
+      "help": "勾選允許自動生產的產物。"
+    },
+    "Product1": {
+      "name": "木雕",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    },
+    "Product2": {
+      "name": "竹雕",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    },
+    "Product3": {
+      "name": "磚雕",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    },
+    "Product4": {
+      "name": "石雕",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    }
+  },
+  "improved_farm_products": {
+    "_info": {
+      "name": "產物選擇",
+      "help": "勾選允許自動生產的產物。"
+    },
+    "Product1": {
+      "name": "水稻",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    },
+    "Product2": {
+      "name": "黑棉桃",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    }
+  },
+  "printing_factory_products": {
+    "_info": {
+      "name": "產物選擇",
+      "help": "勾選允許自動生產的產物。"
+    },
+    "Product1": {
+      "name": "年曆",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    },
+    "Product2": {
+      "name": "經書",
+      "help": "",
+      "True": "True",
+      "False": "False"
+    }
+  },
   "exquisite_goods_products": {
     "_info": {
-      "name": "琳琅商铺产物",
-      "help": "分别选择允许自动生产的货物；未达到对应建筑等级的货物仍不会生产"
+      "name": "產物選擇",
+      "help": "勾選允許自動生產的產物。"
     },
     "Product1": {
       "name": "油灯",
-      "help": "1级解锁；关闭后自动生产将跳过油灯",
+      "help": "建築 1 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product2": {
       "name": "磨喝乐",
-      "help": "2级解锁；关闭后自动生产将跳过磨喝乐",
+      "help": "建築 2 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product3": {
       "name": "胭脂",
-      "help": "3级解锁；关闭后自动生产将跳过胭脂",
+      "help": "建築 3 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product4": {
       "name": "铁锅",
-      "help": "4级解锁；关闭后自动生产将跳过铁锅",
+      "help": "建築 4 級解鎖",
       "True": "启用",
       "False": "关闭"
     }
   },
   "embroidery_accessories_products": {
     "_info": {
-      "name": "锦绣饰坊产物",
-      "help": "分别选择允许自动生产的货物；未达到对应建筑等级的货物仍不会生产"
+      "name": "產物選擇",
+      "help": "勾選允許自動生產的產物。"
     },
     "Product1": {
       "name": "香囊",
-      "help": "1级解锁；关闭后自动生产将跳过香囊",
+      "help": "建築 1 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product2": {
       "name": "玉佩",
-      "help": "2级解锁；关闭后自动生产将跳过玉佩",
+      "help": "建築 2 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product3": {
       "name": "发簪",
-      "help": "3级解锁；关闭后自动生产将跳过发簪",
+      "help": "建築 3 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product4": {
       "name": "璎珞",
-      "help": "4级解锁；关闭后自动生产将跳过璎珞",
+      "help": "建築 4 級解鎖",
       "True": "启用",
       "False": "关闭"
     }
   },
   "luo_shoes_products": {
     "_info": {
-      "name": "绫罗鞋行产物",
-      "help": "分别选择允许自动生产的货物；未达到对应建筑等级的货物仍不会生产"
+      "name": "產物選擇",
+      "help": "勾選允許自動生產的產物。"
     },
     "Product1": {
       "name": "木板鞋",
-      "help": "1级解锁；关闭后自动生产将跳过木板鞋",
+      "help": "建築 1 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product2": {
       "name": "翘头履",
-      "help": "2级解锁；关闭后自动生产将跳过翘头履",
+      "help": "建築 2 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product3": {
       "name": "马靴",
-      "help": "3级解锁；关闭后自动生产将跳过马靴",
+      "help": "建築 3 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product4": {
       "name": "羊毛靴",
-      "help": "4级解锁；关闭后自动生产将跳过羊毛靴",
+      "help": "建築 4 級解鎖",
       "True": "启用",
       "False": "关闭"
     }
   },
   "jade_crown_products": {
     "_info": {
-      "name": "玉冠帽坊产物",
-      "help": "分别选择允许自动生产的货物；未达到对应建筑等级的货物仍不会生产"
+      "name": "產物選擇",
+      "help": "勾選允許自動生產的產物。"
     },
     "Product1": {
       "name": "斗笠",
-      "help": "1级解锁；关闭后自动生产将跳过斗笠",
+      "help": "建築 1 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product2": {
       "name": "幞头",
-      "help": "2级解锁；关闭后自动生产将跳过幞头",
+      "help": "建築 2 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product3": {
       "name": "云巾",
-      "help": "3级解锁；关闭后自动生产将跳过云巾",
+      "help": "建築 3 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product4": {
-      "name": "䯼髻",
-      "help": "4级解锁；关闭后自动生产将跳过䯼髻",
+      "name": "金边髻",
+      "help": "建築 4 級解鎖",
       "True": "启用",
       "False": "关闭"
     }
   },
   "zijin_clothing_products": {
     "_info": {
-      "name": "子衿衣阁产物",
-      "help": "分别选择允许自动生产的货物；未达到对应建筑等级的货物仍不会生产"
+      "name": "產物選擇",
+      "help": "勾選允許自動生產的產物。"
     },
     "Product1": {
       "name": "深衣",
-      "help": "1级解锁；关闭后自动生产将跳过深衣",
+      "help": "建築 1 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product2": {
       "name": "胡服",
-      "help": "2级解锁；关闭后自动生产将跳过胡服",
+      "help": "建築 2 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product3": {
       "name": "戏服",
-      "help": "3级解锁；关闭后自动生产将跳过戏服",
+      "help": "建築 3 級解鎖",
       "True": "启用",
       "False": "关闭"
     },
     "Product4": {
       "name": "礼服",
-      "help": "4级解锁；关闭后自动生产将跳过礼服",
+      "help": "建築 4 級解鎖",
       "True": "启用",
       "False": "关闭"
     }
   },
   "multi_product_yingtianfu": {
     "_info": {
-      "name": "multi_product_yingtianfu._info.name",
-      "help": "multi_product_yingtianfu._info.help"
+      "name": "production_yingtianfu._info.name",
+      "help": "production_yingtianfu._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_yingtianfu.Enable.name",
-      "help": "multi_product_yingtianfu.Enable.help",
+      "name": "production_yingtianfu.Enable.name",
+      "help": "production_yingtianfu.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_yingtianfu.Status.name",
-      "help": "multi_product_yingtianfu.Status.help"
+      "name": "production_yingtianfu.Status.name",
+      "help": "production_yingtianfu.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6381,18 +6921,24 @@
   },
   "multi_product_suzhoufu": {
     "_info": {
-      "name": "multi_product_suzhoufu._info.name",
-      "help": "multi_product_suzhoufu._info.help"
+      "name": "production_suzhoufu._info.name",
+      "help": "production_suzhoufu._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_suzhoufu.Enable.name",
-      "help": "multi_product_suzhoufu.Enable.help",
+      "name": "production_suzhoufu.Enable.name",
+      "help": "production_suzhoufu.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_suzhoufu.Status.name",
-      "help": "multi_product_suzhoufu.Status.help"
+      "name": "production_suzhoufu.Status.name",
+      "help": "production_suzhoufu.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6401,18 +6947,24 @@
   },
   "multi_product_hangzhoufu": {
     "_info": {
-      "name": "multi_product_hangzhoufu._info.name",
-      "help": "multi_product_hangzhoufu._info.help"
+      "name": "production_hangzhoufu._info.name",
+      "help": "production_hangzhoufu._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_hangzhoufu.Enable.name",
-      "help": "multi_product_hangzhoufu.Enable.help",
+      "name": "production_hangzhoufu.Enable.name",
+      "help": "production_hangzhoufu.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_hangzhoufu.Status.name",
-      "help": "multi_product_hangzhoufu.Status.help"
+      "name": "production_hangzhoufu.Status.name",
+      "help": "production_hangzhoufu.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6421,18 +6973,24 @@
   },
   "multi_product_songjiangfu": {
     "_info": {
-      "name": "multi_product_songjiangfu._info.name",
-      "help": "multi_product_songjiangfu._info.help"
+      "name": "production_songjiangfu._info.name",
+      "help": "production_songjiangfu._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_songjiangfu.Enable.name",
-      "help": "multi_product_songjiangfu.Enable.help",
+      "name": "production_songjiangfu.Enable.name",
+      "help": "production_songjiangfu.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_songjiangfu.Status.name",
-      "help": "multi_product_songjiangfu.Status.help"
+      "name": "production_songjiangfu.Status.name",
+      "help": "production_songjiangfu.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6441,18 +6999,24 @@
   },
   "multi_product_huizhoufu": {
     "_info": {
-      "name": "multi_product_huizhoufu._info.name",
-      "help": "multi_product_huizhoufu._info.help"
+      "name": "production_huizhoufu._info.name",
+      "help": "production_huizhoufu._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_huizhoufu.Enable.name",
-      "help": "multi_product_huizhoufu.Enable.help",
+      "name": "production_huizhoufu.Enable.name",
+      "help": "production_huizhoufu.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_huizhoufu.Status.name",
-      "help": "multi_product_huizhoufu.Status.help"
+      "name": "production_huizhoufu.Status.name",
+      "help": "production_huizhoufu.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6461,18 +7025,24 @@
   },
   "multi_product_yangzhoufu": {
     "_info": {
-      "name": "multi_product_yangzhoufu._info.name",
-      "help": "multi_product_yangzhoufu._info.help"
+      "name": "production_yangzhoufu._info.name",
+      "help": "production_yangzhoufu._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_yangzhoufu.Enable.name",
-      "help": "multi_product_yangzhoufu.Enable.help",
+      "name": "production_yangzhoufu.Enable.name",
+      "help": "production_yangzhoufu.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_yangzhoufu.Status.name",
-      "help": "multi_product_yangzhoufu.Status.help"
+      "name": "production_yangzhoufu.Status.name",
+      "help": "production_yangzhoufu.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6481,18 +7051,24 @@
   },
   "multi_product_shaoxingfu": {
     "_info": {
-      "name": "multi_product_shaoxingfu._info.name",
-      "help": "multi_product_shaoxingfu._info.help"
+      "name": "production_shaoxingfu._info.name",
+      "help": "production_shaoxingfu._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_shaoxingfu.Enable.name",
-      "help": "multi_product_shaoxingfu.Enable.help",
+      "name": "production_shaoxingfu.Enable.name",
+      "help": "production_shaoxingfu.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_shaoxingfu.Status.name",
-      "help": "multi_product_shaoxingfu.Status.help"
+      "name": "production_shaoxingfu.Status.name",
+      "help": "production_shaoxingfu.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6501,18 +7077,24 @@
   },
   "multi_product_ningbofu": {
     "_info": {
-      "name": "multi_product_ningbofu._info.name",
-      "help": "multi_product_ningbofu._info.help"
+      "name": "production_ningbofu._info.name",
+      "help": "production_ningbofu._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_ningbofu.Enable.name",
-      "help": "multi_product_ningbofu.Enable.help",
+      "name": "production_ningbofu.Enable.name",
+      "help": "production_ningbofu.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_ningbofu.Status.name",
-      "help": "multi_product_ningbofu.Status.help"
+      "name": "production_ningbofu.Status.name",
+      "help": "production_ningbofu.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6521,18 +7103,24 @@
   },
   "multi_product_jimingshan": {
     "_info": {
-      "name": "multi_product_jimingshan._info.name",
-      "help": "multi_product_jimingshan._info.help"
+      "name": "production_jimingshan._info.name",
+      "help": "production_jimingshan._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_jimingshan.Enable.name",
-      "help": "multi_product_jimingshan.Enable.help",
+      "name": "production_jimingshan.Enable.name",
+      "help": "production_jimingshan.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_jimingshan.Status.name",
-      "help": "multi_product_jimingshan.Status.help"
+      "name": "production_jimingshan.Status.name",
+      "help": "production_jimingshan.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6541,18 +7129,24 @@
   },
   "multi_product_jiangningxian": {
     "_info": {
-      "name": "multi_product_jiangningxian._info.name",
-      "help": "multi_product_jiangningxian._info.help"
+      "name": "production_jiangningxian._info.name",
+      "help": "production_jiangningxian._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_jiangningxian.Enable.name",
-      "help": "multi_product_jiangningxian.Enable.help",
+      "name": "production_jiangningxian.Enable.name",
+      "help": "production_jiangningxian.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_jiangningxian.Status.name",
-      "help": "multi_product_jiangningxian.Status.help"
+      "name": "production_jiangningxian.Status.name",
+      "help": "production_jiangningxian.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6561,18 +7155,24 @@
   },
   "multi_product_baixuezhen": {
     "_info": {
-      "name": "multi_product_baixuezhen._info.name",
-      "help": "multi_product_baixuezhen._info.help"
+      "name": "production_baixuezhen._info.name",
+      "help": "production_baixuezhen._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_baixuezhen.Enable.name",
-      "help": "multi_product_baixuezhen.Enable.help",
+      "name": "production_baixuezhen.Enable.name",
+      "help": "production_baixuezhen.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_baixuezhen.Status.name",
-      "help": "multi_product_baixuezhen.Status.help"
+      "name": "production_baixuezhen.Status.name",
+      "help": "production_baixuezhen.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6581,18 +7181,24 @@
   },
   "multi_product_zongyingdao": {
     "_info": {
-      "name": "multi_product_zongyingdao._info.name",
-      "help": "multi_product_zongyingdao._info.help"
+      "name": "production_zongyingdao._info.name",
+      "help": "production_zongyingdao._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_zongyingdao.Enable.name",
-      "help": "multi_product_zongyingdao.Enable.help",
+      "name": "production_zongyingdao.Enable.name",
+      "help": "production_zongyingdao.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_zongyingdao.Status.name",
-      "help": "multi_product_zongyingdao.Status.help"
+      "name": "production_zongyingdao.Status.name",
+      "help": "production_zongyingdao.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
@@ -6601,22 +7207,54 @@
   },
   "multi_product_longgong": {
     "_info": {
-      "name": "multi_product_longgong._info.name",
-      "help": "multi_product_longgong._info.help"
+      "name": "production_longgong._info.name",
+      "help": "production_longgong._info.help"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾選後優先使用第一行第二列的特殊人物；無人可用時自動直接開始",
+      "True": "使用特殊人物",
+      "False": "直接開始"
     },
     "Enable": {
-      "name": "multi_product_longgong.Enable.name",
-      "help": "multi_product_longgong.Enable.help",
+      "name": "production_longgong.Enable.name",
+      "help": "production_longgong.Enable.help",
       "True": "True",
       "False": "False"
     },
     "Status": {
-      "name": "multi_product_longgong.Status.name",
-      "help": "multi_product_longgong.Status.help"
+      "name": "production_longgong.Status.name",
+      "help": "production_longgong.Status.help"
     },
     "NextRun": {
       "name": "下一次執行時間",
       "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
+    }
+  },
+  "multi_product_yezidao": {
+    "_info": {
+      "name": "椰子岛",
+      "help": "椰子岛的多产物设施运行状态"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾选后优先使用第一行第二列的特殊人物；无人可用时自动直接开始",
+      "True": "使用特殊人物",
+      "False": "直接开始"
+    },
+    "Enable": {
+      "name": "启用该城市",
+      "help": "是否在椰子岛运行此设施",
+      "True": "启用",
+      "False": "关闭"
+    },
+    "Status": {
+      "name": "状态",
+      "help": "生产状态与完成时间"
+    },
+    "NextRun": {
+      "name": "下一次运行时间",
+      "help": "任务根据当前状态和倒计时自动计算的下次运行时间"
     }
   },
   "restaurant_huizhoufu": {
@@ -6640,7 +7278,6 @@
       "name": "ProductionPriority.Priority1.name",
       "help": "ProductionPriority.Priority1.help",
       "none": "none",
-      "rich": "rich",
       "many": "many",
       "some": "some",
       "little": "little"
@@ -6649,7 +7286,6 @@
       "name": "ProductionPriority.Priority2.name",
       "help": "ProductionPriority.Priority2.help",
       "none": "none",
-      "rich": "rich",
       "many": "many",
       "some": "some",
       "little": "little"
@@ -6658,7 +7294,6 @@
       "name": "ProductionPriority.Priority3.name",
       "help": "ProductionPriority.Priority3.help",
       "none": "none",
-      "rich": "rich",
       "many": "many",
       "some": "some",
       "little": "little"
@@ -6667,7 +7302,6 @@
       "name": "ProductionPriority.Priority4.name",
       "help": "ProductionPriority.Priority4.help",
       "none": "none",
-      "rich": "rich",
       "many": "many",
       "some": "some",
       "little": "little"
@@ -6699,76 +7333,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_yingtianfu.VegetablePriority1.name",
-      "help": "improved_farm_yingtianfu.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_yingtianfu.VegetablePriority2.name",
-      "help": "improved_farm_yingtianfu.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_yingtianfu.VegetablePriority3.name",
-      "help": "improved_farm_yingtianfu.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_yingtianfu.VegetablePriority4.name",
-      "help": "improved_farm_yingtianfu.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_yingtianfu.CottonPriority1.name",
-      "help": "improved_farm_yingtianfu.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_yingtianfu.CottonPriority2.name",
-      "help": "improved_farm_yingtianfu.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_yingtianfu.CottonPriority3.name",
-      "help": "improved_farm_yingtianfu.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_yingtianfu.CottonPriority4.name",
-      "help": "improved_farm_yingtianfu.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_yingtianfu.Status.name",
@@ -6797,76 +7431,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_suzhoufu.VegetablePriority1.name",
-      "help": "improved_farm_suzhoufu.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_suzhoufu.VegetablePriority2.name",
-      "help": "improved_farm_suzhoufu.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_suzhoufu.VegetablePriority3.name",
-      "help": "improved_farm_suzhoufu.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_suzhoufu.VegetablePriority4.name",
-      "help": "improved_farm_suzhoufu.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_suzhoufu.CottonPriority1.name",
-      "help": "improved_farm_suzhoufu.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_suzhoufu.CottonPriority2.name",
-      "help": "improved_farm_suzhoufu.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_suzhoufu.CottonPriority3.name",
-      "help": "improved_farm_suzhoufu.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_suzhoufu.CottonPriority4.name",
-      "help": "improved_farm_suzhoufu.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_suzhoufu.Status.name",
@@ -6895,76 +7529,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_hangzhoufu.VegetablePriority1.name",
-      "help": "improved_farm_hangzhoufu.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_hangzhoufu.VegetablePriority2.name",
-      "help": "improved_farm_hangzhoufu.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_hangzhoufu.VegetablePriority3.name",
-      "help": "improved_farm_hangzhoufu.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_hangzhoufu.VegetablePriority4.name",
-      "help": "improved_farm_hangzhoufu.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_hangzhoufu.CottonPriority1.name",
-      "help": "improved_farm_hangzhoufu.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_hangzhoufu.CottonPriority2.name",
-      "help": "improved_farm_hangzhoufu.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_hangzhoufu.CottonPriority3.name",
-      "help": "improved_farm_hangzhoufu.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_hangzhoufu.CottonPriority4.name",
-      "help": "improved_farm_hangzhoufu.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_hangzhoufu.Status.name",
@@ -6993,76 +7627,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_songjiangfu.VegetablePriority1.name",
-      "help": "improved_farm_songjiangfu.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_songjiangfu.VegetablePriority2.name",
-      "help": "improved_farm_songjiangfu.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_songjiangfu.VegetablePriority3.name",
-      "help": "improved_farm_songjiangfu.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_songjiangfu.VegetablePriority4.name",
-      "help": "improved_farm_songjiangfu.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_songjiangfu.CottonPriority1.name",
-      "help": "improved_farm_songjiangfu.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_songjiangfu.CottonPriority2.name",
-      "help": "improved_farm_songjiangfu.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_songjiangfu.CottonPriority3.name",
-      "help": "improved_farm_songjiangfu.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_songjiangfu.CottonPriority4.name",
-      "help": "improved_farm_songjiangfu.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_songjiangfu.Status.name",
@@ -7091,76 +7725,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_huizhoufu.VegetablePriority1.name",
-      "help": "improved_farm_huizhoufu.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_huizhoufu.VegetablePriority2.name",
-      "help": "improved_farm_huizhoufu.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_huizhoufu.VegetablePriority3.name",
-      "help": "improved_farm_huizhoufu.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_huizhoufu.VegetablePriority4.name",
-      "help": "improved_farm_huizhoufu.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_huizhoufu.CottonPriority1.name",
-      "help": "improved_farm_huizhoufu.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_huizhoufu.CottonPriority2.name",
-      "help": "improved_farm_huizhoufu.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_huizhoufu.CottonPriority3.name",
-      "help": "improved_farm_huizhoufu.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_huizhoufu.CottonPriority4.name",
-      "help": "improved_farm_huizhoufu.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_huizhoufu.Status.name",
@@ -7189,76 +7823,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_yangzhoufu.VegetablePriority1.name",
-      "help": "improved_farm_yangzhoufu.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_yangzhoufu.VegetablePriority2.name",
-      "help": "improved_farm_yangzhoufu.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_yangzhoufu.VegetablePriority3.name",
-      "help": "improved_farm_yangzhoufu.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_yangzhoufu.VegetablePriority4.name",
-      "help": "improved_farm_yangzhoufu.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_yangzhoufu.CottonPriority1.name",
-      "help": "improved_farm_yangzhoufu.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_yangzhoufu.CottonPriority2.name",
-      "help": "improved_farm_yangzhoufu.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_yangzhoufu.CottonPriority3.name",
-      "help": "improved_farm_yangzhoufu.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_yangzhoufu.CottonPriority4.name",
-      "help": "improved_farm_yangzhoufu.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_yangzhoufu.Status.name",
@@ -7287,76 +7921,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_shaoxingfu.VegetablePriority1.name",
-      "help": "improved_farm_shaoxingfu.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_shaoxingfu.VegetablePriority2.name",
-      "help": "improved_farm_shaoxingfu.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_shaoxingfu.VegetablePriority3.name",
-      "help": "improved_farm_shaoxingfu.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_shaoxingfu.VegetablePriority4.name",
-      "help": "improved_farm_shaoxingfu.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_shaoxingfu.CottonPriority1.name",
-      "help": "improved_farm_shaoxingfu.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_shaoxingfu.CottonPriority2.name",
-      "help": "improved_farm_shaoxingfu.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_shaoxingfu.CottonPriority3.name",
-      "help": "improved_farm_shaoxingfu.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_shaoxingfu.CottonPriority4.name",
-      "help": "improved_farm_shaoxingfu.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_shaoxingfu.Status.name",
@@ -7385,76 +8019,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_ningbofu.VegetablePriority1.name",
-      "help": "improved_farm_ningbofu.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_ningbofu.VegetablePriority2.name",
-      "help": "improved_farm_ningbofu.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_ningbofu.VegetablePriority3.name",
-      "help": "improved_farm_ningbofu.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_ningbofu.VegetablePriority4.name",
-      "help": "improved_farm_ningbofu.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_ningbofu.CottonPriority1.name",
-      "help": "improved_farm_ningbofu.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_ningbofu.CottonPriority2.name",
-      "help": "improved_farm_ningbofu.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_ningbofu.CottonPriority3.name",
-      "help": "improved_farm_ningbofu.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_ningbofu.CottonPriority4.name",
-      "help": "improved_farm_ningbofu.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_ningbofu.Status.name",
@@ -7483,76 +8117,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_jimingshan.VegetablePriority1.name",
-      "help": "improved_farm_jimingshan.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_jimingshan.VegetablePriority2.name",
-      "help": "improved_farm_jimingshan.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_jimingshan.VegetablePriority3.name",
-      "help": "improved_farm_jimingshan.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_jimingshan.VegetablePriority4.name",
-      "help": "improved_farm_jimingshan.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_jimingshan.CottonPriority1.name",
-      "help": "improved_farm_jimingshan.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_jimingshan.CottonPriority2.name",
-      "help": "improved_farm_jimingshan.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_jimingshan.CottonPriority3.name",
-      "help": "improved_farm_jimingshan.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_jimingshan.CottonPriority4.name",
-      "help": "improved_farm_jimingshan.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_jimingshan.Status.name",
@@ -7581,76 +8215,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_jiangningxian.VegetablePriority1.name",
-      "help": "improved_farm_jiangningxian.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_jiangningxian.VegetablePriority2.name",
-      "help": "improved_farm_jiangningxian.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_jiangningxian.VegetablePriority3.name",
-      "help": "improved_farm_jiangningxian.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_jiangningxian.VegetablePriority4.name",
-      "help": "improved_farm_jiangningxian.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_jiangningxian.CottonPriority1.name",
-      "help": "improved_farm_jiangningxian.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_jiangningxian.CottonPriority2.name",
-      "help": "improved_farm_jiangningxian.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_jiangningxian.CottonPriority3.name",
-      "help": "improved_farm_jiangningxian.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_jiangningxian.CottonPriority4.name",
-      "help": "improved_farm_jiangningxian.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_jiangningxian.Status.name",
@@ -7679,76 +8313,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_baixuezhen.VegetablePriority1.name",
-      "help": "improved_farm_baixuezhen.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_baixuezhen.VegetablePriority2.name",
-      "help": "improved_farm_baixuezhen.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_baixuezhen.VegetablePriority3.name",
-      "help": "improved_farm_baixuezhen.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_baixuezhen.VegetablePriority4.name",
-      "help": "improved_farm_baixuezhen.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_baixuezhen.CottonPriority1.name",
-      "help": "improved_farm_baixuezhen.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_baixuezhen.CottonPriority2.name",
-      "help": "improved_farm_baixuezhen.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_baixuezhen.CottonPriority3.name",
-      "help": "improved_farm_baixuezhen.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_baixuezhen.CottonPriority4.name",
-      "help": "improved_farm_baixuezhen.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_baixuezhen.Status.name",
@@ -7777,76 +8411,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_zongyingdao.VegetablePriority1.name",
-      "help": "improved_farm_zongyingdao.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_zongyingdao.VegetablePriority2.name",
-      "help": "improved_farm_zongyingdao.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_zongyingdao.VegetablePriority3.name",
-      "help": "improved_farm_zongyingdao.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_zongyingdao.VegetablePriority4.name",
-      "help": "improved_farm_zongyingdao.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_zongyingdao.CottonPriority1.name",
-      "help": "improved_farm_zongyingdao.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_zongyingdao.CottonPriority2.name",
-      "help": "improved_farm_zongyingdao.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_zongyingdao.CottonPriority3.name",
-      "help": "improved_farm_zongyingdao.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_zongyingdao.CottonPriority4.name",
-      "help": "improved_farm_zongyingdao.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_zongyingdao.Status.name",
@@ -7875,76 +8509,76 @@
       "False": "直接開始"
     },
     "VegetablePriority1": {
-      "name": "improved_farm_longgong.VegetablePriority1.name",
-      "help": "improved_farm_longgong.VegetablePriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority2": {
-      "name": "improved_farm_longgong.VegetablePriority2.name",
-      "help": "improved_farm_longgong.VegetablePriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority3": {
-      "name": "improved_farm_longgong.VegetablePriority3.name",
-      "help": "improved_farm_longgong.VegetablePriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "VegetablePriority4": {
-      "name": "improved_farm_longgong.VegetablePriority4.name",
-      "help": "improved_farm_longgong.VegetablePriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority1": {
-      "name": "improved_farm_longgong.CottonPriority1.name",
-      "help": "improved_farm_longgong.CottonPriority1.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority2": {
-      "name": "improved_farm_longgong.CottonPriority2.name",
-      "help": "improved_farm_longgong.CottonPriority2.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority3": {
-      "name": "improved_farm_longgong.CottonPriority3.name",
-      "help": "improved_farm_longgong.CottonPriority3.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "CottonPriority4": {
-      "name": "improved_farm_longgong.CottonPriority4.name",
-      "help": "improved_farm_longgong.CottonPriority4.help",
-      "none": "none",
-      "rich": "rich",
-      "many": "many",
-      "some": "some",
-      "little": "little"
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
     },
     "Status": {
       "name": "production_longgong.Status.name",
@@ -7953,6 +8587,104 @@
     "NextRun": {
       "name": "下一次執行時間",
       "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
+    }
+  },
+  "improved_farm_yezidao": {
+    "_info": {
+      "name": "椰子岛",
+      "help": "该任务在椰子岛的建筑实例状态"
+    },
+    "Enable": {
+      "name": "启用该城市",
+      "help": "是否在椰子岛扫描并操作当前生产建筑",
+      "True": "True",
+      "False": "False"
+    },
+    "UseSpecialTask": {
+      "name": "使用特殊人物",
+      "help": "勾选后优先使用第一行第二列的特殊人物；无人可用时自动直接开始",
+      "True": "使用特殊人物",
+      "False": "直接开始"
+    },
+    "VegetablePriority1": {
+      "name": "水稻第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
+    },
+    "VegetablePriority2": {
+      "name": "水稻第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
+    },
+    "VegetablePriority3": {
+      "name": "水稻第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
+    },
+    "VegetablePriority4": {
+      "name": "水稻第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
+    },
+    "CottonPriority1": {
+      "name": "黑棉桃第1順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
+    },
+    "CottonPriority2": {
+      "name": "黑棉桃第2順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
+    },
+    "CottonPriority3": {
+      "name": "黑棉桃第3順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
+    },
+    "CottonPriority4": {
+      "name": "黑棉桃第4順位",
+      "help": "",
+      "none": "不選",
+      "rich": "豐厚",
+      "many": "許多",
+      "some": "一些",
+      "little": "少許"
+    },
+    "Status": {
+      "name": "状态",
+      "help": "格式：[建筑等级、名称和序号][+产量][完成时间][生产/溢出]"
+    },
+    "NextRun": {
+      "name": "下一次运行时间",
+      "help": "页面总时间，由四个议事堂中最近的下一次运行时间自动计算"
     }
   },
   "huizhou_merchant_settings": {
@@ -7982,7 +8714,7 @@
     },
     "NextRun": {
       "name": "预计收获时间",
-      "help": "销售中按倒计时安排收获；空闲时按货物数量达到交易阈值开始销售，此时间不控制开始销售。異常时用于安排复查。"
+      "help": "达到交易数量即开卖，倒计时结束后收货。此时间仅用于異常复查。"
     },
     "SaleTier": {
       "name": "huizhou_merchant_hall_1.SaleTier.name",
@@ -8082,7 +8814,7 @@
     },
     "NextRun": {
       "name": "预计收获时间",
-      "help": "销售中按倒计时安排收获；空闲时按货物数量达到交易阈值开始销售，此时间不控制开始销售。異常时用于安排复查。"
+      "help": "达到交易数量即开卖，倒计时结束后收货。此时间仅用于異常复查。"
     },
     "SaleTier": {
       "name": "huizhou_merchant_hall_1.SaleTier.name",
@@ -8182,7 +8914,7 @@
     },
     "NextRun": {
       "name": "预计收获时间",
-      "help": "销售中按倒计时安排收获；空闲时按货物数量达到交易阈值开始销售，此时间不控制开始销售。異常时用于安排复查。"
+      "help": "达到交易数量即开卖，倒计时结束后收货。此时间仅用于異常复查。"
     },
     "SaleTier": {
       "name": "huizhou_merchant_hall_1.SaleTier.name",
@@ -8282,7 +9014,7 @@
     },
     "NextRun": {
       "name": "预计收获时间",
-      "help": "销售中按倒计时安排收获；空闲时按货物数量达到交易阈值开始销售，此时间不控制开始销售。異常时用于安排复查。"
+      "help": "达到交易数量即开卖，倒计时结束后收货。此时间仅用于異常复查。"
     },
     "SaleTier": {
       "name": "huizhou_merchant_hall_1.SaleTier.name",
@@ -8505,134 +9237,328 @@
       "help": "自動計算的數值，不需要手動修改。清空後將立刻執行"
     }
   },
-  "reserved_yingtianfu": {
+  "yingtian_shop_products": {
     "_info": {
-      "name": "tax_yingtianfu._info.name",
-      "help": ""
+      "name": "可販售清單",
+      "help": "只向商賈供應已勾選的徽州特產。"
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "TeaOil": {
+      "name": "茶油",
+      "help": "",
+      "True": "販售",
+      "False": "略過"
+    },
+    "BambooWeaving": {
+      "name": "竹編",
+      "help": "",
+      "True": "販售",
+      "False": "略過"
+    },
+    "JiaWine": {
+      "name": "甲酒",
+      "help": "",
+      "True": "販售",
+      "False": "略過"
+    },
+    "Bonsai": {
+      "name": "盆景",
+      "help": "",
+      "True": "販售",
+      "False": "略過"
+    },
+    "WoodCarving": {
+      "name": "木雕",
+      "help": "",
+      "True": "販售",
+      "False": "略過"
+    },
+    "BambooCarving": {
+      "name": "竹雕",
+      "help": "",
+      "True": "販售",
+      "False": "略過"
+    },
+    "BrickCarving": {
+      "name": "磚雕",
+      "help": "",
+      "True": "販售",
+      "False": "略過"
+    },
+    "StoneCarving": {
+      "name": "石雕",
+      "help": "",
+      "True": "販售",
+      "False": "略過"
     }
   },
-  "reserved_suzhoufu": {
+  "yingtian_shop_yabizhai": {
     "_info": {
-      "name": "tax_suzhoufu._info.name",
+      "name": "雅筆齋",
       "help": ""
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "Enable": {
+      "name": "啟用",
+      "help": "運行這家老字號",
+      "True": "開啟",
+      "False": "關閉"
+    },
+    "Status": {
+      "name": "狀態",
+      "help": "上次檢查結果"
+    },
+    "NextRun": {
+      "name": "下次運行時間",
+      "help": "這家老字號的下次檢查時間，可手動修改"
     }
   },
-  "reserved_hangzhoufu": {
+  "yingtian_shop_dianmohang": {
     "_info": {
-      "name": "tax_hangzhoufu._info.name",
+      "name": "點墨行",
       "help": ""
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "Enable": {
+      "name": "啟用",
+      "help": "運行這家老字號",
+      "True": "開啟",
+      "False": "關閉"
+    },
+    "Status": {
+      "name": "狀態",
+      "help": "上次檢查結果"
+    },
+    "NextRun": {
+      "name": "下次運行時間",
+      "help": "這家老字號的下次檢查時間，可手動修改"
     }
   },
-  "reserved_songjiangfu": {
+  "yingtian_shop_chengxinzhige": {
     "_info": {
-      "name": "tax_songjiangfu._info.name",
+      "name": "澄心紙閣",
       "help": ""
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "Enable": {
+      "name": "啟用",
+      "help": "運行這家老字號",
+      "True": "開啟",
+      "False": "關閉"
+    },
+    "Status": {
+      "name": "狀態",
+      "help": "上次檢查結果"
+    },
+    "NextRun": {
+      "name": "下次運行時間",
+      "help": "這家老字號的下次檢查時間，可手動修改"
     }
   },
-  "reserved_huizhoufu": {
+  "yingtian_shop_zhenyantang": {
     "_info": {
-      "name": "tax_huizhoufu._info.name",
+      "name": "枕硯堂",
       "help": ""
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "Enable": {
+      "name": "啟用",
+      "help": "運行這家老字號",
+      "True": "開啟",
+      "False": "關閉"
+    },
+    "Status": {
+      "name": "狀態",
+      "help": "上次檢查結果"
+    },
+    "NextRun": {
+      "name": "下次運行時間",
+      "help": "這家老字號的下次檢查時間，可手動修改"
     }
   },
-  "reserved_yangzhoufu": {
+  "hangzhou_trade_post_settings": {
     "_info": {
-      "name": "tax_yangzhoufu._info.name",
-      "help": ""
+      "name": "負責人設定",
+      "help": "所有商棧共用這份名單"
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "PreferredResidents": {
+      "name": "優先使用的特殊人物",
+      "help": "按優先順序填寫名字，以換行、空格或逗號分隔。目前畫面沒有可用的指定人物時，選第一位可用負責人。"
     }
   },
-  "reserved_shaoxingfu": {
+  "hangzhou_trade_post_ordinary": {
     "_info": {
-      "name": "tax_shaoxingfu._info.name",
+      "name": "普通商棧",
       "help": ""
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "Enable": {
+      "name": "啟用",
+      "help": "執行本商棧",
+      "True": "開啟",
+      "False": "關閉"
+    },
+    "Tier": {
+      "name": "販售檔位",
+      "help": "選擇本商棧的交易項目",
+      "1": "1 · 小額投資",
+      "2": "2 · 中額投資",
+      "3": "3 · 大額投資",
+      "4": "4 · 茶葉貿易"
+    },
+    "Status": {
+      "name": "狀態",
+      "help": "上次檢查結果"
+    },
+    "NextRun": {
+      "name": "下次執行時間",
+      "help": "交易預計完成或複查的時間，可手動修改"
     }
   },
-  "reserved_ningbofu": {
+  "hangzhou_trade_post_building": {
     "_info": {
-      "name": "tax_ningbofu._info.name",
+      "name": "建材商棧",
       "help": ""
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "Enable": {
+      "name": "啟用",
+      "help": "執行本商棧",
+      "True": "開啟",
+      "False": "關閉"
+    },
+    "Tier": {
+      "name": "販售檔位",
+      "help": "選擇本商棧的交易項目",
+      "1": "1 · 木板貿易",
+      "2": "2 · 黏土貿易",
+      "3": "3 · 木炭貿易",
+      "4": "4 · 油紙貿易"
+    },
+    "Status": {
+      "name": "狀態",
+      "help": "上次檢查結果"
+    },
+    "NextRun": {
+      "name": "下次執行時間",
+      "help": "交易預計完成或複查的時間，可手動修改"
     }
   },
-  "reserved_jimingshan": {
+  "hangzhou_trade_post_specialty": {
     "_info": {
-      "name": "tax_jimingshan._info.name",
+      "name": "特產商棧",
       "help": ""
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "Enable": {
+      "name": "啟用",
+      "help": "執行本商棧",
+      "True": "開啟",
+      "False": "關閉"
+    },
+    "Tier": {
+      "name": "販售檔位",
+      "help": "選擇本商棧的交易項目",
+      "1": "1 · 竹子貿易",
+      "2": "2 · 刺繡貿易",
+      "3": "3 · 摺扇貿易",
+      "4": "4 · 團扇貿易"
+    },
+    "Status": {
+      "name": "狀態",
+      "help": "上次檢查結果"
+    },
+    "NextRun": {
+      "name": "下次執行時間",
+      "help": "交易預計完成或複查的時間，可手動修改"
     }
   },
-  "reserved_jiangningxian": {
+  "hangzhou_trade_post_convenience": {
     "_info": {
-      "name": "tax_jiangningxian._info.name",
+      "name": "便民商棧",
       "help": ""
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "Enable": {
+      "name": "啟用",
+      "help": "執行本商棧",
+      "True": "開啟",
+      "False": "關閉"
+    },
+    "Tier": {
+      "name": "販售檔位",
+      "help": "選擇本商棧的交易項目",
+      "1": "1 · 食品貿易",
+      "2": "2 · 成衣貿易",
+      "3": "3 · 草藥貿易",
+      "4": "4 · 桐油貿易"
+    },
+    "Status": {
+      "name": "狀態",
+      "help": "上次檢查結果"
+    },
+    "NextRun": {
+      "name": "下次執行時間",
+      "help": "交易預計完成或複查的時間，可手動修改"
     }
   },
-  "reserved_baixuezhen": {
+  "hangzhou_trade_post_culture": {
     "_info": {
-      "name": "tax_baixuezhen._info.name",
+      "name": "文化商棧",
       "help": ""
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "Enable": {
+      "name": "啟用",
+      "help": "執行本商棧",
+      "True": "開啟",
+      "False": "關閉"
+    },
+    "Tier": {
+      "name": "販售檔位",
+      "help": "選擇本商棧的交易項目",
+      "1": "1 · 紙貿易",
+      "2": "2 · 瓷器貿易",
+      "3": "3 · 丹丸貿易",
+      "4": "4 · 傘貿易"
+    },
+    "Status": {
+      "name": "狀態",
+      "help": "上次檢查結果"
+    },
+    "NextRun": {
+      "name": "下次執行時間",
+      "help": "交易預計完成或複查的時間，可手動修改"
     }
   },
-  "reserved_zongyingdao": {
+  "reserved_global": {
     "_info": {
-      "name": "tax_zongyingdao._info.name",
+      "name": "全域人物篩選",
       "help": ""
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "Rules": {
+      "name": "全域人物篩選",
+      "help": "所有城市共用一份允許清單。禁用優先於所有允許項目。"
     }
   },
-  "reserved_longgong": {
+  "shaoxing_trade_house": {
     "_info": {
-      "name": "tax_longgong._info.name",
+      "name": "商行玩法",
       "help": ""
     },
-    "Names": {
-      "name": "禁用人物",
-      "help": "多个名字可换行，或用逗号、顿号分隔。留空表示该城市不禁用任何人物。"
+    "Mode": {
+      "name": "執行模式",
+      "help": "僅補貨會先結算已開始的一輪。僅補貨模式通常每小時巡查一次。",
+      "serve_and_restock": "迎客並補貨",
+      "serve_only": "僅迎客",
+      "restock_only": "僅補貨",
+      "rich_only": "僅補貨富商"
+    },
+    "OnlyWhenReady": {
+      "name": "備齊後再開門",
+      "help": "遊戲提示已為完美接待備齊貨物時才開門。選擇迎客並補貨時，貨物未齊會先巡查補貨，再擇時檢查。",
+      "True": "開啟",
+      "False": "關閉"
+    },
+    "GlobalRestock": {
+      "name": "全域補貨",
+      "help": "先按數量補齊下一批缺少的商品。有餘裕時繼續補其他已標商品的未滿貨架。關閉時只補下一批所需商品。",
+      "True": "True",
+      "False": "False"
+    },
+    "Status": {
+      "name": "上次執行結果",
+      "help": "顯示迎客、補貨及需要複查的情況。"
     }
   },
   "shaoxing_furniture_shop": {
@@ -8651,18 +9577,55 @@
       "help": "按建筑等级列出每座家具铺的生产状态和完成时间"
     }
   },
+  "CrabFieldProduction": {
+    "_info": {
+      "name": "蟹田生產",
+      "help": ""
+    },
+    "Mode": {
+      "name": "生產選擇",
+      "help": "每輪種植一種，輪換按上次成功開工的品種切換。每塊黑核棉消耗 25 份菜餚。",
+      "vegetables": "少量蔬菜（水稻） · 15 分鐘",
+      "cotton": "少量黑核棉 · 30 分鐘",
+      "alternate": "按輪交替 · 蔬菜 / 黑核棉"
+    }
+  },
+  "baixuezhen_hot_spring": {
+    "_info": {
+      "name": "白雪鎮溫泉",
+      "help": ""
+    },
+    "Recipe": {
+      "name": "調色浴藥包配方",
+      "help": "填入1至5個藥包名，可連寫，或用逗號、頓號、空格分隔。可用草本、薄荷、生姜、枸杞、多彩，依序投入。預設生姜，單次上限依遊戲顯示。"
+    },
+    "Status": {
+      "name": "溫泉狀態",
+      "help": ""
+    },
+    "LastRun": {
+      "name": "上次檢查",
+      "help": ""
+    }
+  },
   "yingtian_inn": {
     "_info": {
       "name": "應天府客棧",
-      "help": "客栈进出、固定场景地图定位、烹饪、食客及每日老板娘点击。食客为预备逻辑，默认关闭；烹饪仍待接入。"
+      "help": "設定自動執行策略，查看食神完成紀錄和恢復時間。"
     },
-    "Action": {
-      "name": "Action",
-      "help": "自动模式按各项功能独立计时；也可选择仅进入、仅退出或进出检查。",
-      "auto": "Run enabled features",
-      "enter_exit": "Enter and return",
-      "enter": "Enter only",
-      "exit": "Exit only"
+    "Strategy": {
+      "name": "整體策略",
+      "help": "经典模式持续接客做菜。食神模式领完最终奖励后暂停 24 小时，老板娘照常收获。",
+      "classic": "經典策略",
+      "food_god": "食神策略"
+    },
+    "LastFoodGodCompleted": {
+      "name": "上次完成食神",
+      "help": "以確認收下最終獎勵的時間為準。"
+    },
+    "FoodGodResumeAt": {
+      "name": "恢復食客及烹飪",
+      "help": "顯示食神策略目前的恢復時間。"
     },
     "Status": {
       "name": "Status",
@@ -8672,60 +9635,48 @@
   "yingtian_inn_cooking": {
     "_info": {
       "name": "烹饪",
-      "help": "烹饪预留框架，做菜与上菜的游戏识别待接入；与食客物资交易独立计时、独立开关。"
-    },
-    "Enable": {
-      "name": "Enable",
-      "help": "Used in automatic mode",
-      "True": "On",
-      "False": "Off"
-    },
-    "CheckInterval": {
-      "name": "Check interval (minutes)",
-      "help": "1–1440 minutes. An observed in-game countdown may override the next check."
+      "help": "進店後優先烹飪，每種香料為食神保留 4 個。"
     },
     "Status": {
-      "name": "Status",
-      "help": "Pending does not mean completed"
+      "name": "烹飪狀態",
+      "help": "顯示烹飪及領獎結果。"
     },
-    "NextRun": {
-      "name": "Next check",
-      "help": ""
-    },
-    "LastCheck": {
-      "name": "Last check",
-      "help": ""
+    "WaitingSpices": {
+      "name": "yingtian_inn_cooking.WaitingSpices.name",
+      "help": "yingtian_inn_cooking.WaitingSpices.help"
     }
   },
   "yingtian_inn_diners": {
     "_info": {
-      "name": "食客",
-      "help": "预备逻辑，当前默认关闭，暂不使用。启用后每12分钟逐桌搜索物资气泡，不区分是否有对号；根据需求弹窗决定给予或赶走。每轮每桌最多处理一位食客。"
+      "name": "食客與烹飪",
+      "help": "食客每 5 分鐘來一位，等齊 4 位後多留 30 秒。確認庫存後先烹飪，再處理食客。缺料時等食客補齊再做，每種香料為食神保留 4 個。"
     },
     "Enable": {
-      "name": "启用食客处理",
-      "help": "暂时保持关闭；与烹饪、老板娘收获开关相互独立。",
+      "name": "啟用食客與烹飪",
+      "help": "在自動模式下生效。",
       "True": "开启",
       "False": "关闭"
     },
-    "CheckInterval": {
-      "name": "检查间隔（分钟）",
-      "help": "固定12分钟。"
-    },
-    "SaleWhitelist": {
-      "name": "可售卖物资白名单",
-      "help": "填写完整物资名，每行一个，也可用逗号、顿号或分号分隔。默认留空。仅当名称在白名单内，且需求量严格小于本次弹窗显示的库存量，才点击给予；数量相等、库存不足、不在名单或识别不清时赶走。留空且启用食客时会赶走所有已确认的食客。"
+    "UseDuster": {
+      "name": "使用雞毛撢子趕走食客",
+      "help": "缺料时用鸡毛掸子赶客。关闭或没有掸子时，跳过该桌。",
+      "True": "開啟",
+      "False": "關閉"
     },
     "Status": {
-      "name": "运行状态",
+      "name": "食客狀態",
       "help": "记录已确认的操作结果；未启用不会操作游戏。"
     },
+    "FollowUp": {
+      "name": "yingtian_inn_diners.FollowUp.name",
+      "help": "yingtian_inn_diners.FollowUp.help"
+    },
     "NextRun": {
-      "name": "下次检查时间",
-      "help": ""
+      "name": "下次食客批次檢查",
+      "help": "食客及烹飪共用此時間。"
     },
     "LastCheck": {
-      "name": "上次检查时间",
+      "name": "上次檢查食客",
       "help": ""
     }
   },
@@ -8792,7 +9743,7 @@
     },
     "PreferredCaptains": {
       "name": "优先队长名单",
-      "help": "逐行或用逗号填写，按填写顺序检查第一页；只选满体力人物。无可用优先人物时选第一页满体力且体力最多的人，并列按页面顺序。"
+      "help": "姓名用逗号或换行分隔。只查第一页，按名单优先选满体力者，再选其他满体力者。无人满体力时选体力最多者，同分按页面顺序。"
     },
     "MapChangmen": {
       "name": "阊门",
@@ -8866,7 +9817,7 @@
     },
     "PreferredCaptains": {
       "name": "优先队长名单",
-      "help": "逐行或用逗号填写，按填写顺序检查第一页；只选满体力人物。无可用优先人物时选第一页满体力且体力最多的人，并列按页面顺序。"
+      "help": "姓名用逗号或换行分隔。只查第一页，按名单优先选满体力者，再选其他满体力者。无人满体力时选体力最多者，同分按页面顺序。"
     },
     "MapQiantangmen": {
       "name": "钱塘门",
@@ -8946,7 +9897,7 @@
     },
     "PreferredCaptains": {
       "name": "优先队长名单",
-      "help": "逐行或用逗号填写，按填写顺序检查第一页；只选满体力人物。无可用优先人物时选第一页满体力且体力最多的人，并列按页面顺序。"
+      "help": "姓名用逗号或换行分隔。只查第一页，按名单优先选满体力者，再选其他满体力者。无人满体力时选体力最多者，同分按页面顺序。"
     },
     "MapHuatingzhongcai": {
       "name": "华亭重彩",
@@ -9014,7 +9965,7 @@
     },
     "PreferredCaptains": {
       "name": "优先队长名单",
-      "help": "逐行或用逗号填写，按填写顺序检查第一页；只选满体力人物。无可用优先人物时选第一页满体力且体力最多的人，并列按页面顺序。"
+      "help": "姓名用逗号或换行分隔。只查第一页，按名单优先选满体力者，再选其他满体力者。无人满体力时选体力最多者，同分按页面顺序。"
     },
     "MapXiuninglongwu": {
       "name": "休宁龙舞",
@@ -9088,7 +10039,7 @@
     },
     "PreferredCaptains": {
       "name": "优先队长名单",
-      "help": "逐行或用逗号填写，按填写顺序检查第一页；只选满体力人物。无可用优先人物时选第一页满体力且体力最多的人，并列按页面顺序。"
+      "help": "姓名用逗号或换行分隔。只查第一页，按名单优先选满体力者，再选其他满体力者。无人满体力时选体力最多者，同分按页面顺序。"
     },
     "MapWanhuahui": {
       "name": "万花会",
@@ -9156,7 +10107,7 @@
     },
     "PreferredCaptains": {
       "name": "优先队长名单",
-      "help": "逐行或用逗号填写，按填写顺序检查第一页；只选满体力人物。无可用优先人物时选第一页满体力且体力最多的人，并列按页面顺序。"
+      "help": "姓名用逗号或换行分隔。只查第一页，按名单优先选满体力者，再选其他满体力者。无人满体力时选体力最多者，同分按页面顺序。"
     },
     "MapLvmeimao": {
       "name": "绿眉毛",
@@ -9230,6 +10181,10 @@
       "name": "Task.JiangnanHuizhouMerchantSale.name",
       "help": ""
     },
+    "JiangnanHuizhouBamboo": {
+      "name": "徽州竹笋",
+      "help": ""
+    },
     "JiangnanNingboMerchantShip": {
       "name": "Task.JiangnanNingboMerchantShip.name",
       "help": ""
@@ -9274,10 +10229,6 @@
       "name": "宁波府驿站",
       "help": ""
     },
-    "JiangnanCornDryingMat": {
-      "name": "玉米曬簟",
-      "help": ""
-    },
     "JiangnanYingtianfuProduction": {
       "name": "Task.JiangnanYingtianfuProduction.name",
       "help": ""
@@ -9299,7 +10250,7 @@
       "help": ""
     },
     "JiangnanHuizhoufuProduction": {
-      "name": "Task.JiangnanHuizhoufuProduction.name",
+      "name": "徽州府生產",
       "help": ""
     },
     "JiangnanYangzhoufuProduction": {
@@ -9307,7 +10258,7 @@
       "help": ""
     },
     "JiangnanShaoxingfuProduction": {
-      "name": "Task.JiangnanShaoxingfuProduction.name",
+      "name": "紹興府生產",
       "help": ""
     },
     "JiangnanNingbofuProduction": {
@@ -9329,6 +10280,339 @@
     "JiangnanLonggongProduction": {
       "name": "Task.JiangnanLonggongProduction.name",
       "help": ""
+    },
+    "JiangnanAuxiliaryScan": {
+      "name": "定時掃描",
+      "help": ""
+    },
+    "JiangnanHangzhouTradePost": {
+      "name": "杭州商棧",
+      "help": ""
+    },
+    "JiangnanBaixuezhenHotSpring": {
+      "name": "白雪鎮溫泉",
+      "help": ""
+    },
+    "JiangnanNingboBamboo": {
+      "name": "寧波竹林",
+      "help": ""
+    },
+    "JiangnanSongjiangCrabField": {
+      "name": "松江蟹田",
+      "help": ""
+    },
+    "JiangnanShaoxingTradeHouse": {
+      "name": "紹興商行一樓",
+      "help": ""
+    },
+    "JiangnanYingtianTimeHonoredShops": {
+      "name": "應天老字號",
+      "help": ""
+    },
+    "JiangnanShaoxingTradeGoodsProduction": {
+      "name": "紹興商品生產",
+      "help": ""
+    },
+    "JiangnanYezidaoProduction": {
+      "name": "椰子岛生產",
+      "help": ""
+    },
+    "JiangnanHuizhouSpecialtyProduction": {
+      "name": "徽州特產生產",
+      "help": ""
+    },
+    "JiangnanShaoxingTradeHouseUpstairs": {
+      "name": "紹興商行二樓",
+      "help": ""
+    },
+    "JiangnanBagScan": {
+      "name": "行囊掃描",
+      "help": ""
+    }
+  },
+  "TaskTier": {
+    "_info": {
+      "name": "其他任务",
+      "help": "徽州特产和绍兴商行生产单独设置，档位不随库存变化。"
+    },
+    "JiangnanSignin": {
+      "name": "Task.JiangnanSignin.name",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanTaskReward": {
+      "name": "任務獎勵領取",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanWarehouseInventory": {
+      "name": "Task.JiangnanWarehouseInventory.name",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanDockHarvest": {
+      "name": "Task.JiangnanDockHarvest.name",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanCityAllocation": {
+      "name": "Task.JiangnanCityAllocation.name",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanTaxHarvest": {
+      "name": "Task.JiangnanTaxHarvest.name",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanChaomuDrum": {
+      "name": "朝暮鼓",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanHuizhouMerchantSale": {
+      "name": "Task.JiangnanHuizhouMerchantSale.name",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanHuizhouBamboo": {
+      "name": "徽州竹笋",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanNingboMerchantShip": {
+      "name": "Task.JiangnanNingboMerchantShip.name",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanYangzhouGrandCanal": {
+      "name": "Task.JiangnanYangzhouGrandCanal.name",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanYingtianInn": {
+      "name": "應天府客棧",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanShaoxingFurnitureShop": {
+      "name": "绍兴家具铺",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanYingtianPostStation": {
+      "name": "应天府驿站",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanSuzhouPostStation": {
+      "name": "苏州府驿站",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanHangzhouPostStation": {
+      "name": "杭州府驿站",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanSongjiangPostStation": {
+      "name": "松江府驿站",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanHuizhouPostStation": {
+      "name": "徽州府驿站",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanYangzhouPostStation": {
+      "name": "扬州府驿站",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanNingboPostStation": {
+      "name": "宁波府驿站",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanAuxiliaryScan": {
+      "name": "定時掃描",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanHangzhouTradePost": {
+      "name": "杭州商棧",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanBaixuezhenHotSpring": {
+      "name": "白雪鎮溫泉",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanNingboBamboo": {
+      "name": "寧波竹林",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanSongjiangCrabField": {
+      "name": "松江蟹田",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanShaoxingTradeHouse": {
+      "name": "紹興商行一樓",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanYingtianTimeHonoredShops": {
+      "name": "應天老字號",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanShaoxingTradeGoodsProduction": {
+      "name": "紹興商品生產",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanHuizhouSpecialtyProduction": {
+      "name": "徽州特產生產",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanShaoxingTradeHouseUpstairs": {
+      "name": "紹興商行二樓",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
+    },
+    "JiangnanBagScan": {
+      "name": "行囊掃描",
+      "help": "",
+      "1": "Tier 1",
+      "2": "Tier 2",
+      "3": "Tier 3",
+      "4": "Tier 4",
+      "5": "Tier 5"
     }
   },
   "Storage": {
@@ -9342,11 +10626,21 @@
     }
   },
   "Gui": {
-    "CornDryingMat": {
-      "City": "城市",
-      "Countdown": "剩餘時間",
-      "Disabled": "已關閉",
-      "Due": "已到期 / 等待執行"
+    "Restart": {
+      "Next": "下次重啟",
+      "Due": "已到期，等待排程"
+    },
+    "CityProduction": {
+      "ScanPending": "尚無生產設施掃描結果。可在「生產設施分布」更新本城清單。",
+      "Empty": "最近一次掃描確認本城沒有生產設施。",
+      "Unhandled": "已識別，待接入自動生產：{}",
+      "ScheduleName": "啟用本城生產任務",
+      "TradeGoodsScheduleName": "啟用紹興商品生產",
+      "HuizhouSpecialtyScheduleName": "啟用徽州特產生產",
+      "StatusName": "生產狀態",
+      "NextRunName": "下次檢查時間",
+      "GlobalDisabled": "設施總開關已關閉",
+      "Pending": "等待檢查"
     },
     "Aside": {
       "Install": "安裝",
@@ -9405,12 +10699,21 @@
       "NoTask": "無任務",
       "TaskRewardWaiting": "等待嚴大人頭像觸發"
     },
+    "AuxiliaryScan": {
+      "RunNow": "立即掃描",
+      "RunAll": "立即掃描全部",
+      "Disabled": "已關閉",
+      "FirstScanPending": "等待首次掃描",
+      "Started": "已開始掃描，請在總覽查看日誌。",
+      "Queued": "已加入佇列，將在目前任務結束後掃描。",
+      "Busy": "目前有獨立任務正在執行，請在任務結束後再試。"
+    },
     "JiangnanLogout": {
       "Started": "正在停止任務並登出遊戲。",
       "Busy": "登出操作正在執行，請稍候。"
     },
     "TaskPriority": {
-      "DragHint": "由上到下優先執行。拖曳左側把手排序，也可選取把手後按 ↑ / ↓ 調整。",
+      "DragHint": "同档内拖动排序，或选中手柄后按 ↑ / ↓ 调整。修改档位请前往「任务分档」。",
       "DragHandle": "拖曳排序，或按上下方向鍵調整",
       "Saving": "正在儲存…",
       "Saved": "順序已儲存",
@@ -9422,6 +10725,12 @@
       "Status": "狀態",
       "Enabled": "已啟用",
       "Disabled": "未啟用"
+    },
+    "TradeHouse": {
+      "Title": "紹興商行",
+      "Help": "一樓和二樓分別啟用，獨立迎客、補貨和計時。兩層共用商行倉庫，貨架和商品請在各自的地圖上標註。",
+      "Map": "一樓地圖",
+      "MapUpstairs": "二樓地圖"
     },
     "JiangnanDebug": {
       "RuntimeSettings": "執行設定",
@@ -9469,19 +10778,19 @@
       "UpToDate": "已是最新版本",
       "HaveUpdate": "有新版本可用",
       "UpdateStart": "開始更新",
-      "UpdateWait": "等待所有 Alas 完成當前任務",
+      "UpdateWait": "等待所有 jnalsa 完成當前任務",
       "UpdateRun": "更新中",
       "UpdateSuccess": "更新成功，正在重啟",
       "UpdateFailed": "更新失敗，可在./log/*_gui.txt中找到錯誤日誌",
       "UpdateChecking": "檢查更新中",
-      "UpdateCancel": "取消更新，重啟 Alas 中",
+      "UpdateCancel": "取消更新，重啟 jnalsa 中",
       "UpdateFinish": "更新成功，請手動重啟",
       "Local": "本地",
       "Upstream": "上游倉庫",
       "Author": "作者",
       "Time": "提交時間",
       "Message": "提交資訊",
-      "DisabledWarn": "更新模塊未啟用，你需要手動重啟 Alas 進行更新",
+      "DisabledWarn": "更新模塊未啟用，你需要手動重啟 jnalsa 進行更新",
       "DetailedHistory": "詳細提交歷史"
     },
     "Remote": {

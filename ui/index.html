@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>江南巡抚</title>
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<aside id="departments">
+<div class="brand">江南巡抚</div>
+<nav aria-label="切换页面">
+<button data-act="nav:11" aria-controls="page">巡抚大堂</button>
+<button data-act="nav:9" aria-controls="page">按察司</button>
+<button data-act="nav:5" aria-controls="page">布政司</button>
+<button data-act="nav:10" aria-controls="page">文选司</button>
+<button data-act="nav:12" aria-controls="page">职方司</button>
+<button data-act="nav:13" aria-controls="page">仓储司</button>
+<button data-act="nav:6" aria-controls="page">百工司</button>
+<button data-act="nav:8" aria-controls="page">转运司</button>
+<button data-act="nav:14" aria-controls="page">机务司</button>
+</nav>
+</aside>
+<section class="workspace">
+<header><button id="nav-toggle" popovertarget="departments" aria-label="切换页面">☰</button><h1></h1><button id="transit-mode" hidden>列表</button>
+<div class="script-tools">
+<button id="script-status" role="switch" aria-label="脚本运行" aria-checked="false"><span aria-live="polite">预览 · 已停止</span><b aria-hidden="true">启动</b></button>
+<button id="game-logout" aria-haspopup="dialog">登出</button>
+</div></header>
+<main id="page"></main>
+</section>
+<dialog aria-labelledby="title"></dialog>
+<script src="snapshot.js"></script><script src="catalog.js"></script><script src="pages/buildings.js"></script><script src="components/layout.js"></script><script src="residents.js"></script><script src="pages/geography.js"></script><script src="pages/foundations.js"></script><script src="pages/office.js"></script><script src="pages/cities.js"></script><script src="pages/inspection.js"></script><script src="assistant/whale.js"></script><script src="pages/governor.js"></script><script src="bridge/live.js"></script><script src="app.js"></script>
+</body>
+</html>

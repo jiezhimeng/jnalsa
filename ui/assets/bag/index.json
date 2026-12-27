@@ -1,0 +1,1916 @@
+{
+  "balance:铜钱": {
+    "file": "28541-7571472.png",
+    "path": "UI/icon1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 7571472
+  },
+  "balance:补天石": {
+    "file": "28541-20980528.png",
+    "path": "UI/icon2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20980528
+  },
+  "items:三国志": {
+    "file": "28541-45584704.png",
+    "path": "UI/i60.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 45584704
+  },
+  "items:三白酒": {
+    "file": "28541-33926144.png",
+    "path": "UI/icon36.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 33926144
+  },
+  "items:仙豆": {
+    "file": "28541-42089264.png",
+    "path": "UI/i204.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 42089264
+  },
+  "items:元宝": {
+    "file": "28541-33645376.png",
+    "path": "UI/icon_huizhoucoin1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 33645376
+  },
+  "items:全萍梅": {
+    "file": "28541-24744912.png",
+    "path": "UI/i66.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 24744912
+  },
+  "items:农政全书": {
+    "file": "28541-48194176.png",
+    "path": "UI/i265.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 48194176
+  },
+  "items:冻梨": {
+    "file": "df5b5-28074432.png",
+    "path": "小镇专属/T11_白雪镇/SnowTownIceFishing/IceFishingRes/Icon_Icefishing_dongli.png",
+    "bundle": "df5b5ebc2c4703f44f81f5439214a0c2.b",
+    "offset": 28074432
+  },
+  "items:凿子": {
+    "file": "28541-17948896.png",
+    "path": "UI/i269.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 17948896
+  },
+  "items:功勋牌": {
+    "file": "28541-34710336.png",
+    "path": "UI/navalcoin.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 34710336
+  },
+  "items:压舱石": {
+    "file": "28541-5215968.png",
+    "path": "UI/icon168.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 5215968
+  },
+  "items:友情画轴": {
+    "file": "28541-4072032.png",
+    "path": "UI/icon134.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 4072032
+  },
+  "items:变质的酒": {
+    "file": "28541-47536720.png",
+    "path": "UI/icon111.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47536720
+  },
+  "items:召唤冰上小狗": {
+    "file": "345d8-10825984.png",
+    "path": "_Extra/UI/icon_202612_ComeOndogIce.png",
+    "bundle": "345d85baa804b1e600858e7a5ac318d4.b",
+    "offset": 10825984
+  },
+  "items:史记": {
+    "file": "28541-17115888.png",
+    "path": "UI/i64.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 17115888
+  },
+  "items:名贵珍珠": {
+    "file": "28541-10405984.png",
+    "path": "UI/commerialpear.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 10405984
+  },
+  "items:周加速票": {
+    "file": "28541-34353056.png",
+    "path": "UI/icon59.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 34353056
+  },
+  "items:园林图纸": {
+    "file": "28541-17611536.png",
+    "path": "UI/manorprint4.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 17611536
+  },
+  "items:园艺锄": {
+    "file": "28541-42569616.png",
+    "path": "UI/icon718.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 42569616
+  },
+  "items:地图碎片": {
+    "file": "28541-21625792.png",
+    "path": "UI/icon68.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 21625792
+  },
+  "items:大铁钉": {
+    "file": "28541-36878000.png",
+    "path": "UI/Canal02.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 36878000
+  },
+  "items:天工开物": {
+    "file": "28541-35597088.png",
+    "path": "UI/i59.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 35597088
+  },
+  "items:好评空碟": {
+    "file": "28541-21993920.png",
+    "path": "UI/i73.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 21993920
+  },
+  "items:孔明灯": {
+    "file": "28541-1484048.png",
+    "path": "UI/i226.PNG",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 1484048
+  },
+  "items:官府通知": {
+    "file": "28541-41079952.png",
+    "path": "UI/icon71.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 41079952
+  },
+  "items:宝钞": {
+    "file": "28541-26357280.png",
+    "path": "UI/icon_huizhoucoin2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 26357280
+  },
+  "items:家具图纸": {
+    "file": "28541-5632416.png",
+    "path": "UI/manorprint.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 5632416
+  },
+  "items:小面人": {
+    "file": "28541-36458240.png",
+    "path": "UI/icon_ts11.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 36458240
+  },
+  "items:巧匠锯": {
+    "file": "28541-24604016.png",
+    "path": "UI/commerialtool.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 24604016
+  },
+  "items:废票": {
+    "file": "28541-14762096.png",
+    "path": "UI/icon65.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 14762096
+  },
+  "items:建筑画轴": {
+    "file": "28541-43747680.png",
+    "path": "UI/icon91.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 43747680
+  },
+  "items:无限加速票": {
+    "file": "28541-47383248.png",
+    "path": "UI/icon60.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47383248
+  },
+  "items:日加速票": {
+    "file": "28541-29673696.png",
+    "path": "UI/icon58.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 29673696
+  },
+  "items:春笋": {
+    "file": "28541-9742400.png",
+    "path": "UI/i208.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9742400
+  },
+  "items:李贺的诗稿": {
+    "file": "28541-14278400.png",
+    "path": "UI/icon_202511_sg.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 14278400
+  },
+  "items:杏花": {
+    "file": "28541-43814480.png",
+    "path": "UI/icon109.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 43814480
+  },
+  "items:枸杞浴药包": {
+    "file": "28541-7763440.png",
+    "path": "UI/i791.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 7763440
+  },
+  "items:染料": {
+    "file": "28541-15548944.png",
+    "path": "UI/i270.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 15548944
+  },
+  "items:棕影岛地图": {
+    "file": "28541-18383680.png",
+    "path": "UI/icon458.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 18383680
+  },
+  "items:棕片": {
+    "file": "28541-38921232.png",
+    "path": "UI/4anni_LimitProduce1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 38921232
+  },
+  "items:椰子岛地图": {
+    "file": "28541-26355456.png",
+    "path": "UI/icon437.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 26355456
+  },
+  "items:椰糠": {
+    "file": "28541-45171088.png",
+    "path": "UI/i273.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 45171088
+  },
+  "items:椰贝贝": {
+    "file": "28541-7435424.png",
+    "path": "UI/202307zn_memo.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 7435424
+  },
+  "items:樟木": {
+    "file": "28541-5508176.png",
+    "path": "UI/Canal01.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 5508176
+  },
+  "items:毒尖牙": {
+    "file": "28541-5520208.png",
+    "path": "UI/sevmos4.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 5520208
+  },
+  "items:水景图纸": {
+    "file": "28541-24599872.png",
+    "path": "UI/manorprint5.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 24599872
+  },
+  "items:水浒": {
+    "file": "28541-40232448.png",
+    "path": "UI/i57.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 40232448
+  },
+  "items:江宁地图": {
+    "file": "28541-17947072.png",
+    "path": "UI/icon433.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 17947072
+  },
+  "items:混合浴药包": {
+    "file": "28541-32401296.png",
+    "path": "UI/i792.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 32401296
+  },
+  "items:湖泥": {
+    "file": "28541-5636976.png",
+    "path": "UI/icon408.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 5636976
+  },
+  "items:漕运加速票": {
+    "file": "28541-22628096.png",
+    "path": "UI/CanalCard.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 22628096
+  },
+  "items:火狗宝": {
+    "file": "28541-15000400.png",
+    "path": "UI/sevmos2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 15000400
+  },
+  "items:灵魂颜料": {
+    "file": "28541-15838432.png",
+    "path": "UI/SoulPigment.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 15838432
+  },
+  "items:炊烟图纸": {
+    "file": "28541-39069024.png",
+    "path": "UI/manorprint1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 39069024
+  },
+  "items:犬乐多": {
+    "file": "345d8-1554944.png",
+    "path": "_Extra/官府犬舍/icon_犬乐多.png",
+    "bundle": "345d85baa804b1e600858e7a5ac318d4.b",
+    "offset": 1554944
+  },
+  "items:玉牙": {
+    "file": "28541-20408944.png",
+    "path": "UI/battlepass_coin_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20408944
+  },
+  "items:珍贵螃蜞": {
+    "file": "28541-26528240.png",
+    "path": "UI/icon90.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 26528240
+  },
+  "items:琉璃": {
+    "file": "28541-27364688.png",
+    "path": "UI/ChipShopCoin_1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 27364688
+  },
+  "items:甜甜糖葫芦": {
+    "file": "28541-7727376.png",
+    "path": "UI/iz9-2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 7727376
+  },
+  "items:画轴残片": {
+    "file": "28541-17409120.png",
+    "path": "UI/chip_empty.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 17409120
+  },
+  "items:白羊毛": {
+    "file": "28541-13936352.png",
+    "path": "UI/sevmos6.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 13936352
+  },
+  "items:白雪镇地图": {
+    "file": "28541-48107936.png",
+    "path": "UI/icon456.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 48107936
+  },
+  "items:白鳞片": {
+    "file": "28541-44827408.png",
+    "path": "UI/sevmos5.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 44827408
+  },
+  "items:短柄锤": {
+    "file": "df5b5-33333264.png",
+    "path": "小镇专属/T11_白雪镇/SnowTownIceFishing/IceFishingRes/Icon_Icefishing_Hammer.png",
+    "bundle": "df5b5ebc2c4703f44f81f5439214a0c2.b",
+    "offset": 33333264
+  },
+  "items:石料": {
+    "file": "28541-3618528.png",
+    "path": "UI/icon409.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 3618528
+  },
+  "items:祈福帖": {
+    "file": "28541-9806720.png",
+    "path": "UI/SnowTownCoin.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9806720
+  },
+  "items:祭灶果": {
+    "file": "28541-29611360.png",
+    "path": "UI/baixue01.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 29611360
+  },
+  "items:童趣图纸": {
+    "file": "28541-376608.png",
+    "path": "UI/manorprint2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 376608
+  },
+  "items:篷布": {
+    "file": "28541-14786160.png",
+    "path": "UI/Canal04.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 14786160
+  },
+  "items:粗麻绳": {
+    "file": "28541-26079072.png",
+    "path": "UI/Canal03.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 26079072
+  },
+  "items:精酿三白酒": {
+    "file": "28541-22667872.png",
+    "path": "UI/icon110.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 22667872
+  },
+  "items:红木": {
+    "file": "28541-2753984.png",
+    "path": "UI/i272.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 2753984
+  },
+  "items:经商之道一": {
+    "file": "28541-16816864.png",
+    "path": "UI/i221.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 16816864
+  },
+  "items:经商之道三": {
+    "file": "28541-16816864.png",
+    "path": "UI/i221.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 16816864
+  },
+  "items:经商之道二": {
+    "file": "28541-16816864.png",
+    "path": "UI/i221.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 16816864
+  },
+  "items:经商之道五": {
+    "file": "28541-16816864.png",
+    "path": "UI/i221.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 16816864
+  },
+  "items:经商之道四": {
+    "file": "28541-16816864.png",
+    "path": "UI/i221.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 16816864
+  },
+  "items:芡实": {
+    "file": "28541-20706496.png",
+    "path": "UI/icon167.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20706496
+  },
+  "items:草本浴药包": {
+    "file": "28541-16996112.png",
+    "path": "UI/i788.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 16996112
+  },
+  "items:营造工具": {
+    "file": "28541-37719952.png",
+    "path": "UI/icon_nbtoken2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 37719952
+  },
+  "items:薄荷浴药包": {
+    "file": "28541-4931472.png",
+    "path": "UI/i789.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 4931472
+  },
+  "items:蚌壳": {
+    "file": "28541-21013984.png",
+    "path": "UI/4anni_LimitProduce2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 21013984
+  },
+  "items:螃蜞": {
+    "file": "28541-12147568.png",
+    "path": "UI/icon89.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 12147568
+  },
+  "items:西游记": {
+    "file": "28541-17144960.png",
+    "path": "UI/i62.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 17144960
+  },
+  "items:论语": {
+    "file": "28541-8587728.png",
+    "path": "UI/i58.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 8587728
+  },
+  "items:诗经": {
+    "file": "28541-43874992.png",
+    "path": "UI/i61.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 43874992
+  },
+  "items:货集通宝": {
+    "file": "28541-17118144.png",
+    "path": "UI/icon_nbtoken1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 17118144
+  },
+  "items:连理图纸": {
+    "file": "28541-15463088.png",
+    "path": "UI/manorprint3.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 15463088
+  },
+  "items:道德经": {
+    "file": "28541-9887072.png",
+    "path": "UI/i63.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9887072
+  },
+  "items:邀请函": {
+    "file": "28541-46230208.png",
+    "path": "UI/i206.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 46230208
+  },
+  "items:金仙豆": {
+    "file": "28541-12177104.png",
+    "path": "UI/i205.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 12177104
+  },
+  "items:金华火腿": {
+    "file": "28541-26094992.png",
+    "path": "UI/i203.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 26094992
+  },
+  "items:金泥": {
+    "file": "28541-46619872.png",
+    "path": "UI/icon79_2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 46619872
+  },
+  "items:金牛角": {
+    "file": "28541-10743680.png",
+    "path": "UI/sevmos1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 10743680
+  },
+  "items:金画轴": {
+    "file": "28541-47262688.png",
+    "path": "UI/icon29.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47262688
+  },
+  "items:金矿锭": {
+    "file": "28541-35801984.png",
+    "path": "UI/icon44.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 35801984
+  },
+  "items:金箔": {
+    "file": "345d8-3837648.png",
+    "path": "_Extra/UI/icon_202612_zyq.png",
+    "bundle": "345d85baa804b1e600858e7a5ac318d4.b",
+    "offset": 3837648
+  },
+  "items:金饭碗": {
+    "file": "28541-13919744.png",
+    "path": "UI/iss01.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 13919744
+  },
+  "items:铜矿锭": {
+    "file": "28541-18477808.png",
+    "path": "UI/icon42.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 18477808
+  },
+  "items:银矿锭": {
+    "file": "28541-15496816.png",
+    "path": "UI/icon43.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 15496816
+  },
+  "items:问政山笋": {
+    "file": "28541-43971920.png",
+    "path": "UI/icon124.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 43971920
+  },
+  "items:陨石": {
+    "file": "28541-391360.png",
+    "path": "UI/i267.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 391360
+  },
+  "items:陨铁": {
+    "file": "28541-26543808.png",
+    "path": "UI/i268.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 26543808
+  },
+  "items:陶珠": {
+    "file": "28541-5119696.png",
+    "path": "UI/ChipShopCoin_2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 5119696
+  },
+  "items:顺水鳞": {
+    "file": "28541-11374176.png",
+    "path": "UI/speedup_chuanyun.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 11374176
+  },
+  "items:颜料": {
+    "file": "28541-9206304.png",
+    "path": "UI/i271.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9206304
+  },
+  "items:鱼饵原料": {
+    "file": "28541-17025760.png",
+    "path": "UI/birdfood_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 17025760
+  },
+  "items:鸡毛掸子": {
+    "file": "28541-32988016.png",
+    "path": "UI/i207.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 32988016
+  },
+  "items:黄帝内经": {
+    "file": "28541-47380992.png",
+    "path": "UI/i65.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47380992
+  },
+  "items:黄泥": {
+    "file": "28541-12685008.png",
+    "path": "UI/icon79.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 12685008
+  },
+  "items:黑佛珠": {
+    "file": "28541-46129712.png",
+    "path": "UI/sevmos3.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 46129712
+  },
+  "items:龙宫地图": {
+    "file": "28541-40951984.png",
+    "path": "UI/icon_townmap15.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 40951984
+  },
+  "tasks:一套农具": {
+    "file": "28541-19371056.png",
+    "path": "UI/1a2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 19371056
+  },
+  "tasks:一盒颜料": {
+    "file": "28541-38574000.png",
+    "path": "UI/ii33.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 38574000
+  },
+  "tasks:一碗莲子": {
+    "file": "28541-3084752.png",
+    "path": "UI/ih9.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 3084752
+  },
+  "tasks:一篮草药": {
+    "file": "28541-42816784.png",
+    "path": "UI/idlerAdvIconChest.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 42816784
+  },
+  "tasks:三黃膏": {
+    "file": "28541-27650624.png",
+    "path": "UI/sanhuanggao_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 27650624
+  },
+  "tasks:上上签": {
+    "file": "28541-29995424.png",
+    "path": "UI/i129.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 29995424
+  },
+  "tasks:井水": {
+    "file": "28541-6664256.png",
+    "path": "UI/i44.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 6664256
+  },
+  "tasks:佛珠": {
+    "file": "28541-47686832.png",
+    "path": "UI/i134.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47686832
+  },
+  "tasks:佛经": {
+    "file": "28541-44212048.png",
+    "path": "UI/i133.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 44212048
+  },
+  "tasks:假夜明珠": {
+    "file": "28541-25323312.png",
+    "path": "UI/itg10.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 25323312
+  },
+  "tasks:兔子毛": {
+    "file": "28541-9693376.png",
+    "path": "UI/i188.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9693376
+  },
+  "tasks:冬瓜虾仁汤": {
+    "file": "28541-47886384.png",
+    "path": "UI/i84.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47886384
+  },
+  "tasks:凋落的梅花": {
+    "file": "28541-37687168.png",
+    "path": "UI/WitheredPlumFlower_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 37687168
+  },
+  "tasks:凤仙花": {
+    "file": "28541-44683568.png",
+    "path": "UI/i167.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 44683568
+  },
+  "tasks:华丽的鸡毛": {
+    "file": "28541-22088304.png",
+    "path": "UI/beautifulchickenfeather_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 22088304
+  },
+  "tasks:原料纸": {
+    "file": "28541-38069792.png",
+    "path": "UI/i50.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 38069792
+  },
+  "tasks:原粉": {
+    "file": "28541-218336.png",
+    "path": "UI/XiangFengBrown_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 218336
+  },
+  "tasks:同心纸": {
+    "file": "28541-26405584.png",
+    "path": "UI/i95.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 26405584
+  },
+  "tasks:名家真迹": {
+    "file": "28541-20977136.png",
+    "path": "UI/RealPaint_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20977136
+  },
+  "tasks:名帖": {
+    "file": "28541-9754576.png",
+    "path": "UI/i171.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9754576
+  },
+  "tasks:吴门丹青水": {
+    "file": "28541-41935056.png",
+    "path": "UI/hty3.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 41935056
+  },
+  "tasks:吴黎玉簪": {
+    "file": "28541-2398416.png",
+    "path": "UI/ixnlwi1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 2398416
+  },
+  "tasks:墨斗": {
+    "file": "28541-21871760.png",
+    "path": "UI/modou_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 21871760
+  },
+  "tasks:大众菜谱": {
+    "file": "28541-9884272.png",
+    "path": "UI/i172.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9884272
+  },
+  "tasks:大水袋": {
+    "file": "28541-638800.png",
+    "path": "UI/iysy3.PNG",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 638800
+  },
+  "tasks:大漆": {
+    "file": "28541-16751920.png",
+    "path": "UI/TA2Lacquere_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 16751920
+  },
+  "tasks:大白菜": {
+    "file": "28541-6020496.png",
+    "path": "UI/1a12.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 6020496
+  },
+  "tasks:天然棉": {
+    "file": "28541-29528944.png",
+    "path": "UI/i53.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 29528944
+  },
+  "tasks:奇怪的零件": {
+    "file": "28541-32742624.png",
+    "path": "UI/2a6.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 32742624
+  },
+  "tasks:好吃果子": {
+    "file": "28541-12686784.png",
+    "path": "UI/tastegoodfruit_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 12686784
+  },
+  "tasks:嫁衣布料": {
+    "file": "28541-14864304.png",
+    "path": "UI/i104.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 14864304
+  },
+  "tasks:字条": {
+    "file": "28541-38074672.png",
+    "path": "UI/ixm16.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 38074672
+  },
+  "tasks:字画": {
+    "file": "28541-42810880.png",
+    "path": "UI/Scroll_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 42810880
+  },
+  "tasks:小玉佩": {
+    "file": "28541-14567936.png",
+    "path": "UI/ii05.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 14567936
+  },
+  "tasks:小铲子": {
+    "file": "28541-28760096.png",
+    "path": "UI/i152.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 28760096
+  },
+  "tasks:小锤子": {
+    "file": "28541-2165648.png",
+    "path": "UI/i46.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 2165648
+  },
+  "tasks:山茶花": {
+    "file": "28541-45391200.png",
+    "path": "UI/iz8.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 45391200
+  },
+  "tasks:山莓": {
+    "file": "28541-32334976.png",
+    "path": "UI/iwhc1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 32334976
+  },
+  "tasks:废料": {
+    "file": "28541-30535792.png",
+    "path": "UI/WastedPowder_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 30535792
+  },
+  "tasks:扫帚": {
+    "file": "28541-37848864.png",
+    "path": "UI/broom_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 37848864
+  },
+  "tasks:扬州香粉配方": {
+    "file": "28541-20998704.png",
+    "path": "UI/ixm15.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20998704
+  },
+  "tasks:新鲜藕粉": {
+    "file": "28541-7111280.png",
+    "path": "UI/ih10.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 7111280
+  },
+  "tasks:时兴描金笔": {
+    "file": "28541-29904144.png",
+    "path": "UI/i93.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 29904144
+  },
+  "tasks:星星": {
+    "file": "28541-25338464.png",
+    "path": "UI/2A55.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 25338464
+  },
+  "tasks:春漫桃枝": {
+    "file": "28541-11361840.png",
+    "path": "UI/it6.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 11361840
+  },
+  "tasks:晴山蓝": {
+    "file": "28541-38859968.png",
+    "path": "UI/i99.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 38859968
+  },
+  "tasks:有纹理的砖": {
+    "file": "28541-40073632.png",
+    "path": "UI/SpecialBlock_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 40073632
+  },
+  "tasks:有阿黎的画纸": {
+    "file": "28541-44823472.png",
+    "path": "UI/ii19.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 44823472
+  },
+  "tasks:望月灯": {
+    "file": "28541-40272480.png",
+    "path": "UI/lanternSF_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 40272480
+  },
+  "tasks:木制棋盒": {
+    "file": "28541-15253616.png",
+    "path": "UI/UnpaintedChessBox.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 15253616
+  },
+  "tasks:木制棋盘": {
+    "file": "28541-7447184.png",
+    "path": "UI/UnpaintedChessTable_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 7447184
+  },
+  "tasks:木料": {
+    "file": "28541-20676112.png",
+    "path": "UI/i27.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20676112
+  },
+  "tasks:木板": {
+    "file": "28541-15961008.png",
+    "path": "UI/TA2_WoodPlate_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 15961008
+  },
+  "tasks:朱砂石": {
+    "file": "28541-955312.png",
+    "path": "UI/icon_202402yanhuacailiao1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 955312
+  },
+  "tasks:杂乱的漕船线索": {
+    "file": "28541-20998704.png",
+    "path": "UI/ixm15.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20998704
+  },
+  "tasks:李师师的风筝": {
+    "file": "28541-30315664.png",
+    "path": "UI/i148.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 30315664
+  },
+  "tasks:杏仁黄": {
+    "file": "28541-4566272.png",
+    "path": "UI/i32.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 4566272
+  },
+  "tasks:杏花": {
+    "file": "28541-43814480.png",
+    "path": "UI/icon109.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 43814480
+  },
+  "tasks:杜鹃花": {
+    "file": "28541-35528784.png",
+    "path": "UI/i36.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 35528784
+  },
+  "tasks:杯具": {
+    "file": "28541-13926848.png",
+    "path": "UI/i97.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 13926848
+  },
+  "tasks:松叶": {
+    "file": "28541-27676272.png",
+    "path": "UI/iysy2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 27676272
+  },
+  "tasks:松果": {
+    "file": "28541-48121872.png",
+    "path": "UI/i82.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 48121872
+  },
+  "tasks:松烟墨": {
+    "file": "28541-3087104.png",
+    "path": "UI/i86.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 3087104
+  },
+  "tasks:枫叶": {
+    "file": "28541-39076208.png",
+    "path": "UI/i34.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 39076208
+  },
+  "tasks:枯枝": {
+    "file": "28541-41236512.png",
+    "path": "UI/i74.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 41236512
+  },
+  "tasks:栀子花": {
+    "file": "28541-32502240.png",
+    "path": "UI/ii31.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 32502240
+  },
+  "tasks:栀子花种子": {
+    "file": "28541-47450192.png",
+    "path": "UI/ii50.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47450192
+  },
+  "tasks:树枝": {
+    "file": "28541-30037616.png",
+    "path": "UI/i87.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 30037616
+  },
+  "tasks:桃花": {
+    "file": "28541-39260688.png",
+    "path": "UI/iz10.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 39260688
+  },
+  "tasks:桃花仙露": {
+    "file": "28541-47112736.png",
+    "path": "UI/it7.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47112736
+  },
+  "tasks:桃花树苗": {
+    "file": "28541-22631360.png",
+    "path": "UI/peachtree_plan_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 22631360
+  },
+  "tasks:桃花泪": {
+    "file": "28541-34361696.png",
+    "path": "UI/peachflowertears_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 34361696
+  },
+  "tasks:桐子油": {
+    "file": "28541-25320176.png",
+    "path": "UI/TA2Oil_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 25320176
+  },
+  "tasks:桑叶": {
+    "file": "28541-44401648.png",
+    "path": "UI/ii32.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 44401648
+  },
+  "tasks:桑树苗": {
+    "file": "28541-47315584.png",
+    "path": "UI/ii42.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47315584
+  },
+  "tasks:梅花": {
+    "file": "28541-5917968.png",
+    "path": "UI/iz6.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 5917968
+  },
+  "tasks:梨花": {
+    "file": "28541-8359184.png",
+    "path": "UI/i92.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 8359184
+  },
+  "tasks:椰子": {
+    "file": "28541-21271472.png",
+    "path": "UI/1a10.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 21271472
+  },
+  "tasks:残破的幽草白露方": {
+    "file": "28541-20998704.png",
+    "path": "UI/ixm15.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20998704
+  },
+  "tasks:残破的松风青衿方": {
+    "file": "28541-20998704.png",
+    "path": "UI/ixm15.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20998704
+  },
+  "tasks:残荷": {
+    "file": "28541-43408480.png",
+    "path": "UI/canhe_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 43408480
+  },
+  "tasks:毛竹": {
+    "file": "28541-36882176.png",
+    "path": "UI/ii45.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 36882176
+  },
+  "tasks:毛竹米": {
+    "file": "28541-13928928.png",
+    "path": "UI/ii46.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 13928928
+  },
+  "tasks:水桶": {
+    "file": "28541-16168608.png",
+    "path": "UI/emptybucket1_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 16168608
+  },
+  "tasks:水稻": {
+    "file": "28541-33365168.png",
+    "path": "UI/i75.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 33365168
+  },
+  "tasks:水草": {
+    "file": "28541-28660480.png",
+    "path": "UI/AquaticPlants_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 28660480
+  },
+  "tasks:河虾": {
+    "file": "28541-8461184.png",
+    "path": "UI/i83.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 8461184
+  },
+  "tasks:泥土": {
+    "file": "28541-2741152.png",
+    "path": "UI/i177.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 2741152
+  },
+  "tasks:活鱼": {
+    "file": "28541-18631424.png",
+    "path": "UI/FreshFish_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 18631424
+  },
+  "tasks:浊酒": {
+    "file": "28541-32326480.png",
+    "path": "UI/muddywine_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 32326480
+  },
+  "tasks:海产": {
+    "file": "28541-30531376.png",
+    "path": "UI/i182.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 30531376
+  },
+  "tasks:海岛栀子花": {
+    "file": "28541-32502240.png",
+    "path": "UI/ii31.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 32502240
+  },
+  "tasks:海藻": {
+    "file": "28541-15781136.png",
+    "path": "UI/icon_801haizao.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 15781136
+  },
+  "tasks:淡水": {
+    "file": "28541-39129504.png",
+    "path": "UI/icon_801danshui.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 39129504
+  },
+  "tasks:淡竹": {
+    "file": "28541-13297904.png",
+    "path": "UI/ii45_2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 13297904
+  },
+  "tasks:淡竹叶": {
+    "file": "28541-7077552.png",
+    "path": "UI/i79_2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 7077552
+  },
+  "tasks:清晰的漕船线索": {
+    "file": "28541-38074672.png",
+    "path": "UI/ixm16.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 38074672
+  },
+  "tasks:漕船案文书": {
+    "file": "28541-2272336.png",
+    "path": "UI/i40.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 2272336
+  },
+  "tasks:漕船的货物": {
+    "file": "28541-15966544.png",
+    "path": "UI/CaoChuanStaff_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 15966544
+  },
+  "tasks:澄心堂纸": {
+    "file": "28541-46363216.png",
+    "path": "UI/it1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 46363216
+  },
+  "tasks:火把": {
+    "file": "28541-42420064.png",
+    "path": "UI/i196.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 42420064
+  },
+  "tasks:灵芝玉露": {
+    "file": "28541-22955904.png",
+    "path": "UI/i166.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 22955904
+  },
+  "tasks:炖肉歌": {
+    "file": "28541-45068688.png",
+    "path": "UI/i168.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 45068688
+  },
+  "tasks:热茶": {
+    "file": "28541-5646512.png",
+    "path": "UI/icon_tea_5-2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 5646512
+  },
+  "tasks:牡丹红": {
+    "file": "28541-9017744.png",
+    "path": "UI/i31.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9017744
+  },
+  "tasks:牡丹花": {
+    "file": "28541-39793856.png",
+    "path": "UI/i78.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 39793856
+  },
+  "tasks:玉兰花": {
+    "file": "28541-25379920.png",
+    "path": "UI/yulan_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 25379920
+  },
+  "tasks:玉山果": {
+    "file": "28541-14867568.png",
+    "path": "UI/iwhc3.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 14867568
+  },
+  "tasks:玉棋": {
+    "file": "28541-41576256.png",
+    "path": "UI/JadeChess_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 41576256
+  },
+  "tasks:玉石原料": {
+    "file": "28541-24985088.png",
+    "path": "UI/ProtoJade_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 24985088
+  },
+  "tasks:现摘青菜": {
+    "file": "28541-16046048.png",
+    "path": "UI/TA2_DirtyBrassica_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 16046048
+  },
+  "tasks:现炒的香料": {
+    "file": "28541-30401952.png",
+    "path": "UI/TA2_SpiceBundle.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 30401952
+  },
+  "tasks:珍珠": {
+    "file": "28541-47267664.png",
+    "path": "UI/ii06.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47267664
+  },
+  "tasks:珍珠项链": {
+    "file": "28541-5634192.png",
+    "path": "UI/i179.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 5634192
+  },
+  "tasks:琼花": {
+    "file": "28541-37928192.png",
+    "path": "UI/viburnum_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 37928192
+  },
+  "tasks:琼花玉树": {
+    "file": "28541-25693872.png",
+    "path": "UI/XiangFengPink_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 25693872
+  },
+  "tasks:琼花玉树方": {
+    "file": "28541-20998704.png",
+    "path": "UI/ixm15.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20998704
+  },
+  "tasks:白色珍珠": {
+    "file": "28541-39671920.png",
+    "path": "UI/TLD9.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 39671920
+  },
+  "tasks:白色绣球花": {
+    "file": "28541-13103520.png",
+    "path": "UI/Adv603i16.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 13103520
+  },
+  "tasks:白色螺钿材料": {
+    "file": "28541-11596544.png",
+    "path": "UI/2a1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 11596544
+  },
+  "tasks:白龟": {
+    "file": "28541-25375952.png",
+    "path": "UI/WhiteTurtle_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 25375952
+  },
+  "tasks:百合花": {
+    "file": "28541-18592.png",
+    "path": "UI/i77.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 18592
+  },
+  "tasks:百年老木": {
+    "file": "28541-9211456.png",
+    "path": "UI/i26.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9211456
+  },
+  "tasks:皂荚": {
+    "file": "28541-19439104.png",
+    "path": "UI/i35.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 19439104
+  },
+  "tasks:砚台": {
+    "file": "28541-8582672.png",
+    "path": "UI/ii04.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 8582672
+  },
+  "tasks:砚石": {
+    "file": "28541-37842800.png",
+    "path": "UI/ii03.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 37842800
+  },
+  "tasks:破烂的大褂": {
+    "file": "28541-29616016.png",
+    "path": "UI/i39.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 29616016
+  },
+  "tasks:破烂衣服": {
+    "file": "28541-29616016.png",
+    "path": "UI/i39.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 29616016
+  },
+  "tasks:硝石": {
+    "file": "28541-25315568.png",
+    "path": "UI/i48.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 25315568
+  },
+  "tasks:碎石块": {
+    "file": "28541-6636272.png",
+    "path": "UI/i30.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 6636272
+  },
+  "tasks:神臂弓": {
+    "file": "537b4-2907216.png",
+    "path": "Equip/e35.png",
+    "bundle": "537b4d7716840cbe1f9e7e24def4fe06.b",
+    "offset": 2907216
+  },
+  "tasks:空白的月老牌": {
+    "file": "28541-42384288.png",
+    "path": "UI/WoodTablet_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 42384288
+  },
+  "tasks:竹叶": {
+    "file": "28541-6016448.png",
+    "path": "UI/i79.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 6016448
+  },
+  "tasks:笔墨": {
+    "file": "28541-10079248.png",
+    "path": "UI/ichg8.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 10079248
+  },
+  "tasks:精心准备的食材": {
+    "file": "28541-12364064.png",
+    "path": "UI/Processed_Food_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 12364064
+  },
+  "tasks:糖渍杨梅": {
+    "file": "28541-743056.png",
+    "path": "UI/Adv703i04.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 743056
+  },
+  "tasks:红色牵牛花": {
+    "file": "28541-23058544.png",
+    "path": "UI/ih13.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 23058544
+  },
+  "tasks:红色珍珠": {
+    "file": "28541-1233664.png",
+    "path": "UI/TLD8.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 1233664
+  },
+  "tasks:红色绣球花": {
+    "file": "28541-23028464.png",
+    "path": "UI/ih12.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 23028464
+  },
+  "tasks:红色螺钿材料": {
+    "file": "28541-32881440.png",
+    "path": "UI/2a2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 32881440
+  },
+  "tasks:绘制完的绸布": {
+    "file": "28541-14042384.png",
+    "path": "UI/iwhc25.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 14042384
+  },
+  "tasks:绯色手帕": {
+    "file": "28541-38520160.png",
+    "path": "UI/i43.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 38520160
+  },
+  "tasks:维修工具": {
+    "file": "28541-385648.png",
+    "path": "UI/icon_801gongju.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 385648
+  },
+  "tasks:绿色珍珠": {
+    "file": "28541-13300592.png",
+    "path": "UI/TLD7.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 13300592
+  },
+  "tasks:绿色螺钿材料": {
+    "file": "28541-6634080.png",
+    "path": "UI/2a5.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 6634080
+  },
+  "tasks:绿茶茶叶": {
+    "file": "28541-27721584.png",
+    "path": "UI/lvchaye_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 27721584
+  },
+  "tasks:聚宝盆": {
+    "file": "28541-8977936.png",
+    "path": "UI/i153.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 8977936
+  },
+  "tasks:肉包子": {
+    "file": "28541-20402208.png",
+    "path": "UI/i76.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20402208
+  },
+  "tasks:肥美的鱼饵": {
+    "file": "28541-7441440.png",
+    "path": "UI/TAFishbait2_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 7441440
+  },
+  "tasks:胡萝卜": {
+    "file": "28541-9101760.png",
+    "path": "UI/iwhc23.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9101760
+  },
+  "tasks:芜菁花": {
+    "file": "28541-41333040.png",
+    "path": "UI/iwhc22.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 41333040
+  },
+  "tasks:花苗": {
+    "file": "28541-34286288.png",
+    "path": "UI/RandomFlowers_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 34286288
+  },
+  "tasks:草绳": {
+    "file": "28541-9889312.png",
+    "path": "UI/i29.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9889312
+  },
+  "tasks:草龟": {
+    "file": "28541-37230592.png",
+    "path": "UI/Turtle_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 37230592
+  },
+  "tasks:药茶花叶": {
+    "file": "28541-47041136.png",
+    "path": "UI/zibuchaye_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47041136
+  },
+  "tasks:药草": {
+    "file": "28541-37857792.png",
+    "path": "UI/TA2HerbalMed_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 37857792
+  },
+  "tasks:荷叶": {
+    "file": "28541-9129024.png",
+    "path": "UI/ih6.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9129024
+  },
+  "tasks:荷花": {
+    "file": "28541-24590384.png",
+    "path": "UI/i660.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 24590384
+  },
+  "tasks:荷花香囊": {
+    "file": "28541-43539040.png",
+    "path": "UI/ih34.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 43539040
+  },
+  "tasks:莲蓬": {
+    "file": "28541-46135344.png",
+    "path": "UI/ih8.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 46135344
+  },
+  "tasks:莲藕": {
+    "file": "28541-14370864.png",
+    "path": "UI/ih7.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 14370864
+  },
+  "tasks:菊花茶叶": {
+    "file": "28541-7080208.png",
+    "path": "UI/juhuachaye_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 7080208
+  },
+  "tasks:菱角": {
+    "file": "28541-29502416.png",
+    "path": "UI/ixm2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 29502416
+  },
+  "tasks:萤火虫": {
+    "file": "28541-36524640.png",
+    "path": "UI/ixm1.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 36524640
+  },
+  "tasks:葛花": {
+    "file": "28541-42380864.png",
+    "path": "UI/iwhc18.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 42380864
+  },
+  "tasks:董其昌金簪": {
+    "file": "28541-7313008.png",
+    "path": "UI/ixnlwi2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 7313008
+  },
+  "tasks:蒙汗药": {
+    "file": "28541-14031344.png",
+    "path": "UI/i170.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 14031344
+  },
+  "tasks:蓝色珍珠": {
+    "file": "28541-34149936.png",
+    "path": "UI/TLD6.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 34149936
+  },
+  "tasks:蓝色螺钿材料": {
+    "file": "28541-11171024.png",
+    "path": "UI/2a4.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 11171024
+  },
+  "tasks:蜈蚣蛊": {
+    "file": "28541-46142848.png",
+    "path": "UI/i174.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 46142848
+  },
+  "tasks:蝎子蛊": {
+    "file": "28541-41330336.png",
+    "path": "UI/i173.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 41330336
+  },
+  "tasks:财见枝": {
+    "file": "28541-16661232.png",
+    "path": "UI/CaiJianBranch_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 16661232
+  },
+  "tasks:财见贴": {
+    "file": "28541-41327840.png",
+    "path": "UI/iz4.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 41327840
+  },
+  "tasks:赝品": {
+    "file": "28541-7567408.png",
+    "path": "UI/FakePaint_Icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 7567408
+  },
+  "tasks:路边野果": {
+    "file": "28541-18561536.png",
+    "path": "UI/wildfruit_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 18561536
+  },
+  "tasks:运势签": {
+    "file": "28541-21861888.png",
+    "path": "UI/i128.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 21861888
+  },
+  "tasks:连翘": {
+    "file": "28541-21121888.png",
+    "path": "UI/forsythia_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 21121888
+  },
+  "tasks:连翘入暮": {
+    "file": "28541-3462736.png",
+    "path": "UI/XiangFengYellow_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 3462736
+  },
+  "tasks:连翘入暮方": {
+    "file": "28541-20998704.png",
+    "path": "UI/ixm15.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 20998704
+  },
+  "tasks:迷穀枝": {
+    "file": "28541-34442416.png",
+    "path": "UI/2a8.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 34442416
+  },
+  "tasks:野猪肉": {
+    "file": "28541-44401648.png",
+    "path": "UI/ii32.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 44401648
+  },
+  "tasks:野草": {
+    "file": "28541-42816784.png",
+    "path": "UI/idlerAdvIconChest.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 42816784
+  },
+  "tasks:野鸡羽毛": {
+    "file": "28541-44686336.png",
+    "path": "UI/i189.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 44686336
+  },
+  "tasks:金元宝": {
+    "file": "28541-15501040.png",
+    "path": "UI/i178.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 15501040
+  },
+  "tasks:金花笺": {
+    "file": "28541-45002160.png",
+    "path": "UI/i42.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 45002160
+  },
+  "tasks:铁矿石": {
+    "file": "28541-46750960.png",
+    "path": "UI/i38.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 46750960
+  },
+  "tasks:铁钉": {
+    "file": "28541-40506256.png",
+    "path": "UI/i41.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 40506256
+  },
+  "tasks:银钥匙": {
+    "file": "28541-43038560.png",
+    "path": "UI/i71.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 43038560
+  },
+  "tasks:陈年春醅酒": {
+    "file": "28541-12366272.png",
+    "path": "UI/i665.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 12366272
+  },
+  "tasks:青菜豆腐汤": {
+    "file": "28541-48110000.png",
+    "path": "UI/i85.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 48110000
+  },
+  "tasks:青鱼": {
+    "file": "28541-30531376.png",
+    "path": "UI/i182.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 30531376
+  },
+  "tasks:飞泉绿": {
+    "file": "28541-18005408.png",
+    "path": "UI/icon_202402yanhuacailiao2.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 18005408
+  },
+  "tasks:香灰": {
+    "file": "28541-18000448.png",
+    "path": "UI/i58t.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 18000448
+  },
+  "tasks:鱼竿": {
+    "file": "28541-13846496.png",
+    "path": "UI/FishingRod.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 13846496
+  },
+  "tasks:鱼饵": {
+    "file": "28541-32797168.png",
+    "path": "UI/TAFishbait1_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 32797168
+  },
+  "tasks:鲜活的鱼": {
+    "file": "28541-30531376.png",
+    "path": "UI/i182.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 30531376
+  },
+  "tasks:鸡蛋": {
+    "file": "28541-25341856.png",
+    "path": "UI/egg_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 25341856
+  },
+  "tasks:鸡血石": {
+    "file": "28541-22648992.png",
+    "path": "UI/i80.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 22648992
+  },
+  "tasks:麻绳": {
+    "file": "28541-19612320.png",
+    "path": "UI/i157.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 19612320
+  },
+  "tasks:黄色珍珠": {
+    "file": "28541-44079552.png",
+    "path": "UI/TLD10.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 44079552
+  },
+  "tasks:黄色螺钿材料": {
+    "file": "28541-14881936.png",
+    "path": "UI/2a3.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 14881936
+  },
+  "tasks:黄鼠狼毛": {
+    "file": "28541-21330816.png",
+    "path": "UI/ii40.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 21330816
+  },
+  "tasks:龙井茶": {
+    "file": "28541-47746112.png",
+    "path": "UI/ih32.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 47746112
+  },
+  "tasks:龙胆": {
+    "file": "28541-9194144.png",
+    "path": "UI/i159.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 9194144
+  },
+  "tasks:龙虾": {
+    "file": "28541-45984736.png",
+    "path": "UI/icon_801longxia.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 45984736
+  },
+  "tasks:龙门泉水": {
+    "file": "28541-1649552.png",
+    "path": "UI/iy035_icon.png",
+    "bundle": "28541dc01c358368353b64c7c6efedca.b",
+    "offset": 1649552
+  }
+}

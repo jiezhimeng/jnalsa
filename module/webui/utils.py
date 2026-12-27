@@ -377,9 +377,8 @@ def filepath_icon(filename):
 
 
 def add_css(filepath):
-    with open(filepath, "r") as f:
-        css = f.read().replace("\n", "")
-        run_js(f"""$('head').append('<style>{css}</style>')""")
+    with open(filepath, encoding='utf-8') as f:
+        run_js("const style=document.createElement('style');style.textContent=css;document.head.append(style)", css=f.read())
 
 
 def _read(path):
@@ -555,6 +554,21 @@ def get_alas_config_listen_path(args):
         if d.get("display") in ["readonly", "hide"]:
             continue
         yield path
+
+
+def next_instance_name(existing):
+    names = set(existing)
+    return next((f'alas{index}' for index in range(2, 100) if f'alas{index}' not in names), '')
+
+
+def instance_name_error(name, existing):
+    if name in existing:
+        return 'NameExist'
+    if set(name) & set(".\\/:*?\"'<>|"):
+        return 'InvalidChar'
+    if name.lower().startswith('template'):
+        return 'InvalidPrefixTemplate'
+    return None
 
 
 if __name__ == "__main__":

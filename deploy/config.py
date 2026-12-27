@@ -12,10 +12,10 @@ class ExecutionError(Exception):
 class ConfigModel:
     # Git
     Repository: Optional[str] = None
-    Branch: str = "main"
+    Branch: str = "master"
     GitExecutable: str = "./toolkit/Git/mingw64/bin/git.exe"
     GitProxy: Optional[str] = None
-    SSLVerify: bool = True
+    SSLVerify: bool = False
     AutoUpdate: bool = False
 
     # Python
@@ -42,11 +42,11 @@ class ConfigModel:
     SSHExecutable: Optional[str] = None
 
     # Webui
-    WebuiHost: str = "127.0.0.1"
+    WebuiHost: str = "0.0.0.0"
     WebuiPort: int = 22267
     WebuiSSLKey: Optional[str] = None
     WebuiSSLCert: Optional[str] = None
-    Language: str = "zh-CN"
+    Language: str = "en-US"
     Theme: str = "default"
     DpiScaling: bool = True
     Password: Optional[str] = None

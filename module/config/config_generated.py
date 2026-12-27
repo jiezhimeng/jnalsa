@@ -9,6 +9,15 @@ class GeneratedConfig:
     Auto generated configuration
     """
 
+    # Group `huizhou_bamboo`
+    huizhou_bamboo_Landmark = '小花园'
+    huizhou_bamboo_Status = '等待检查'
+    huizhou_bamboo_LastRun = datetime.datetime(2020, 1, 1, 0, 0)
+
+    # Group `RestartSettings`
+    RestartSettings_Interval = '4h'  # 1h, 2h, 3h, 4h, 6h, 8h, 12h, 24h
+    RestartSettings_DailyTime = '00:00'  # 00:00, 01:00, 02:00, 03:00, 04:00, 05:00, 06:00, 07:00, 08:00, 09:00, 10:00, 11:00, 12:00, 13:00, 14:00, 15:00, 16:00, 17:00, 18:00, 19:00, 20:00, 21:00, 22:00, 23:00
+
     # Group `Scheduler`
     Scheduler_Enable = False  # True, False
     Scheduler_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
@@ -59,6 +68,9 @@ class GeneratedConfig:
 
     # Group `ProductionFacilitySettings`
     ProductionFacilitySettings_Enable = True  # True, False
+
+    # Group `FactoryMaterialSettings`
+    FactoryMaterialSettings_ContinueMaterials = True  # True, False
 
     # Group `ChaomuDrumSettings`
     ChaomuDrumSettings_Status = '等待运行；每城每2小时一次，每日最多10次'
@@ -180,356 +192,385 @@ class GeneratedConfig:
     chaomu_drum_longgong_LastAttempt = datetime.datetime(2020, 1, 1, 0, 0)
     chaomu_drum_longgong_Pending = False
 
+    # Group `chaomu_drum_yezidao`
+    chaomu_drum_yezidao_Enable = False  # True, False
+    chaomu_drum_yezidao_Status = '未运行'
+    chaomu_drum_yezidao_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+    chaomu_drum_yezidao_UsedCount = 0
+    chaomu_drum_yezidao_CountDate = None
+    chaomu_drum_yezidao_LastAttempt = datetime.datetime(2020, 1, 1, 0, 0)
+    chaomu_drum_yezidao_Pending = False
+
     # Group `CityProductionStatus`
-    CityProductionStatus_Status = '等待首次运行，详细状态见下方设施模块'
+    CityProductionStatus_Status = '等待更新运行概况'
     CityProductionStatus_LastRun = datetime.datetime(2020, 1, 1, 0, 0)
-    CityProductionStatus_LastLayoutScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanFarmProduction`
-    city_facility_JiangnanFarmProduction_Enable = False  # True, False
+    city_facility_JiangnanFarmProduction_Enable = False
     city_facility_JiangnanFarmProduction_Status = '未运行'
     city_facility_JiangnanFarmProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanRestaurantProduction`
-    city_facility_JiangnanRestaurantProduction_Enable = False  # True, False
+    city_facility_JiangnanRestaurantProduction_Enable = False
     city_facility_JiangnanRestaurantProduction_Status = '未运行'
     city_facility_JiangnanRestaurantProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanLoggingCampProduction`
-    city_facility_JiangnanLoggingCampProduction_Enable = False  # True, False
+    city_facility_JiangnanLoggingCampProduction_Enable = False
     city_facility_JiangnanLoggingCampProduction_Status = '未运行'
     city_facility_JiangnanLoggingCampProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanFishPondProduction`
-    city_facility_JiangnanFishPondProduction_Enable = False  # True, False
+    city_facility_JiangnanFishPondProduction_Enable = False
     city_facility_JiangnanFishPondProduction_Status = '未运行'
     city_facility_JiangnanFishPondProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanSawmillProduction`
-    city_facility_JiangnanSawmillProduction_Enable = False  # True, False
+    city_facility_JiangnanSawmillProduction_Enable = False
     city_facility_JiangnanSawmillProduction_Status = '未运行'
     city_facility_JiangnanSawmillProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanPaperMillProduction`
-    city_facility_JiangnanPaperMillProduction_Enable = False  # True, False
+    city_facility_JiangnanPaperMillProduction_Enable = False
     city_facility_JiangnanPaperMillProduction_Status = '未运行'
     city_facility_JiangnanPaperMillProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanCottonFieldProduction`
-    city_facility_JiangnanCottonFieldProduction_Enable = False  # True, False
+    city_facility_JiangnanCottonFieldProduction_Enable = False
     city_facility_JiangnanCottonFieldProduction_Status = '未运行'
     city_facility_JiangnanCottonFieldProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanWeavingWorkshopProduction`
-    city_facility_JiangnanWeavingWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanWeavingWorkshopProduction_Enable = False
     city_facility_JiangnanWeavingWorkshopProduction_Status = '未运行'
     city_facility_JiangnanWeavingWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanTailorShopProduction`
-    city_facility_JiangnanTailorShopProduction_Enable = False  # True, False
+    city_facility_JiangnanTailorShopProduction_Enable = False
     city_facility_JiangnanTailorShopProduction_Status = '未运行'
     city_facility_JiangnanTailorShopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanClayMineProduction`
-    city_facility_JiangnanClayMineProduction_Enable = False  # True, False
+    city_facility_JiangnanClayMineProduction_Enable = False
     city_facility_JiangnanClayMineProduction_Status = '未运行'
     city_facility_JiangnanClayMineProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanPorcelainKilnProduction`
-    city_facility_JiangnanPorcelainKilnProduction_Enable = False  # True, False
+    city_facility_JiangnanPorcelainKilnProduction_Enable = False
     city_facility_JiangnanPorcelainKilnProduction_Status = '未运行'
     city_facility_JiangnanPorcelainKilnProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanCharcoalKilnProduction`
-    city_facility_JiangnanCharcoalKilnProduction_Enable = False  # True, False
+    city_facility_JiangnanCharcoalKilnProduction_Enable = False
     city_facility_JiangnanCharcoalKilnProduction_Status = '未运行'
     city_facility_JiangnanCharcoalKilnProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanHerbFieldProduction`
-    city_facility_JiangnanHerbFieldProduction_Enable = False  # True, False
+    city_facility_JiangnanHerbFieldProduction_Enable = False
     city_facility_JiangnanHerbFieldProduction_Status = '未运行'
     city_facility_JiangnanHerbFieldProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanAlchemyFurnaceProduction`
-    city_facility_JiangnanAlchemyFurnaceProduction_Enable = False  # True, False
+    city_facility_JiangnanAlchemyFurnaceProduction_Enable = False
     city_facility_JiangnanAlchemyFurnaceProduction_Status = '未运行'
     city_facility_JiangnanAlchemyFurnaceProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanTungOilPlantationProduction`
-    city_facility_JiangnanTungOilPlantationProduction_Enable = False  # True, False
+    city_facility_JiangnanTungOilPlantationProduction_Enable = False
     city_facility_JiangnanTungOilPlantationProduction_Status = '未运行'
     city_facility_JiangnanTungOilPlantationProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanOilPaperWorkshopProduction`
-    city_facility_JiangnanOilPaperWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanOilPaperWorkshopProduction_Enable = False
     city_facility_JiangnanOilPaperWorkshopProduction_Status = '未运行'
     city_facility_JiangnanOilPaperWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanUmbrellaWorkshopProduction`
-    city_facility_JiangnanUmbrellaWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanUmbrellaWorkshopProduction_Enable = False
     city_facility_JiangnanUmbrellaWorkshopProduction_Status = '未运行'
     city_facility_JiangnanUmbrellaWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanBrocadeWorkshopProduction`
-    city_facility_JiangnanBrocadeWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanBrocadeWorkshopProduction_Enable = False
     city_facility_JiangnanBrocadeWorkshopProduction_Status = '未运行'
     city_facility_JiangnanBrocadeWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanLacquerForestProduction`
-    city_facility_JiangnanLacquerForestProduction_Enable = False  # True, False
+    city_facility_JiangnanLacquerForestProduction_Enable = False
     city_facility_JiangnanLacquerForestProduction_Status = '未运行'
     city_facility_JiangnanLacquerForestProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanLacquerWorkshopProduction`
-    city_facility_JiangnanLacquerWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanLacquerWorkshopProduction_Enable = False
     city_facility_JiangnanLacquerWorkshopProduction_Status = '未运行'
     city_facility_JiangnanLacquerWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanMotherOfPearlWorkshopProduction`
-    city_facility_JiangnanMotherOfPearlWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanMotherOfPearlWorkshopProduction_Enable = False
     city_facility_JiangnanMotherOfPearlWorkshopProduction_Status = '未运行'
     city_facility_JiangnanMotherOfPearlWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanWaterCaltropPondProduction`
-    city_facility_JiangnanWaterCaltropPondProduction_Enable = False  # True, False
+    city_facility_JiangnanWaterCaltropPondProduction_Enable = False
     city_facility_JiangnanWaterCaltropPondProduction_Status = '未运行'
     city_facility_JiangnanWaterCaltropPondProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanSilkwormFarmProduction`
-    city_facility_JiangnanSilkwormFarmProduction_Enable = False  # True, False
+    city_facility_JiangnanSilkwormFarmProduction_Enable = False
     city_facility_JiangnanSilkwormFarmProduction_Status = '未运行'
     city_facility_JiangnanSilkwormFarmProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanSilkWorkshopProduction`
-    city_facility_JiangnanSilkWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanSilkWorkshopProduction_Enable = False
     city_facility_JiangnanSilkWorkshopProduction_Status = '未运行'
     city_facility_JiangnanSilkWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanEmbroideryWorkshopProduction`
-    city_facility_JiangnanEmbroideryWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanEmbroideryWorkshopProduction_Enable = False
     city_facility_JiangnanEmbroideryWorkshopProduction_Status = '未运行'
     city_facility_JiangnanEmbroideryWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanDuckFarmProduction`
-    city_facility_JiangnanDuckFarmProduction_Enable = False  # True, False
+    city_facility_JiangnanDuckFarmProduction_Enable = False
     city_facility_JiangnanDuckFarmProduction_Status = '未运行'
     city_facility_JiangnanDuckFarmProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanIronMineProduction`
-    city_facility_JiangnanIronMineProduction_Enable = False  # True, False
+    city_facility_JiangnanIronMineProduction_Enable = False
     city_facility_JiangnanIronMineProduction_Status = '未运行'
     city_facility_JiangnanIronMineProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanIronWorkshopProduction`
-    city_facility_JiangnanIronWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanIronWorkshopProduction_Enable = False
     city_facility_JiangnanIronWorkshopProduction_Status = '未运行'
     city_facility_JiangnanIronWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanWeaponWorkshopProduction`
-    city_facility_JiangnanWeaponWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanWeaponWorkshopProduction_Enable = False
     city_facility_JiangnanWeaponWorkshopProduction_Status = '未运行'
     city_facility_JiangnanWeaponWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanHairpinWorkshopProduction`
-    city_facility_JiangnanHairpinWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanHairpinWorkshopProduction_Enable = False
     city_facility_JiangnanHairpinWorkshopProduction_Status = '未运行'
     city_facility_JiangnanHairpinWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanCopperMineProduction`
-    city_facility_JiangnanCopperMineProduction_Enable = False  # True, False
+    city_facility_JiangnanCopperMineProduction_Enable = False
     city_facility_JiangnanCopperMineProduction_Status = '未运行'
     city_facility_JiangnanCopperMineProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanBambooForestProduction`
-    city_facility_JiangnanBambooForestProduction_Enable = False  # True, False
+    city_facility_JiangnanBambooForestProduction_Enable = False
     city_facility_JiangnanBambooForestProduction_Status = '未运行'
     city_facility_JiangnanBambooForestProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanTeaGardenProduction`
-    city_facility_JiangnanTeaGardenProduction_Enable = False  # True, False
+    city_facility_JiangnanTeaGardenProduction_Enable = False
     city_facility_JiangnanTeaGardenProduction_Status = '未运行'
     city_facility_JiangnanTeaGardenProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanFoldingFanWorkshopProduction`
-    city_facility_JiangnanFoldingFanWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanFoldingFanWorkshopProduction_Enable = False
     city_facility_JiangnanFoldingFanWorkshopProduction_Status = '未运行'
     city_facility_JiangnanFoldingFanWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanRoundFanWorkshopProduction`
-    city_facility_JiangnanRoundFanWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanRoundFanWorkshopProduction_Enable = False
     city_facility_JiangnanRoundFanWorkshopProduction_Status = '未运行'
     city_facility_JiangnanRoundFanWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanCrabPondProduction`
-    city_facility_JiangnanCrabPondProduction_Enable = False  # True, False
+    city_facility_JiangnanCrabPondProduction_Enable = False
     city_facility_JiangnanCrabPondProduction_Status = '未运行'
     city_facility_JiangnanCrabPondProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanSaltFieldProduction`
-    city_facility_JiangnanSaltFieldProduction_Enable = False  # True, False
+    city_facility_JiangnanSaltFieldProduction_Enable = False
     city_facility_JiangnanSaltFieldProduction_Status = '未运行'
     city_facility_JiangnanSaltFieldProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanStandardClothWorkshopProduction`
-    city_facility_JiangnanStandardClothWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanStandardClothWorkshopProduction_Enable = False
     city_facility_JiangnanStandardClothWorkshopProduction_Status = '未运行'
     city_facility_JiangnanStandardClothWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanShoeWorkshopProduction`
-    city_facility_JiangnanShoeWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanShoeWorkshopProduction_Enable = False
     city_facility_JiangnanShoeWorkshopProduction_Status = '未运行'
     city_facility_JiangnanShoeWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanRapeseedFieldProduction`
-    city_facility_JiangnanRapeseedFieldProduction_Enable = False  # True, False
+    city_facility_JiangnanRapeseedFieldProduction_Enable = False
     city_facility_JiangnanRapeseedFieldProduction_Status = '未运行'
     city_facility_JiangnanRapeseedFieldProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanPigFarmProduction`
-    city_facility_JiangnanPigFarmProduction_Enable = False  # True, False
+    city_facility_JiangnanPigFarmProduction_Enable = False
     city_facility_JiangnanPigFarmProduction_Status = '未运行'
     city_facility_JiangnanPigFarmProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanInkWorkshopProduction`
-    city_facility_JiangnanInkWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanInkWorkshopProduction_Enable = False
     city_facility_JiangnanInkWorkshopProduction_Status = '未运行'
     city_facility_JiangnanInkWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanChengPaperWorkshopProduction`
-    city_facility_JiangnanChengPaperWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanChengPaperWorkshopProduction_Enable = False
     city_facility_JiangnanChengPaperWorkshopProduction_Status = '未运行'
     city_facility_JiangnanChengPaperWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanSheInkstoneWorkshopProduction`
-    city_facility_JiangnanSheInkstoneWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanSheInkstoneWorkshopProduction_Enable = False
     city_facility_JiangnanSheInkstoneWorkshopProduction_Status = '未运行'
     city_facility_JiangnanSheInkstoneWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanWangBrushWorkshopProduction`
-    city_facility_JiangnanWangBrushWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanWangBrushWorkshopProduction_Enable = False
     city_facility_JiangnanWangBrushWorkshopProduction_Status = '未运行'
     city_facility_JiangnanWangBrushWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanQuarryProduction`
-    city_facility_JiangnanQuarryProduction_Enable = False  # True, False
+    city_facility_JiangnanQuarryProduction_Enable = False
     city_facility_JiangnanQuarryProduction_Status = '未运行'
     city_facility_JiangnanQuarryProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanLuoShoesProduction`
-    city_facility_JiangnanLuoShoesProduction_Enable = False  # True, False
+    city_facility_JiangnanLuoShoesProduction_Enable = False
     city_facility_JiangnanLuoShoesProduction_Status = '未运行'
     city_facility_JiangnanLuoShoesProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `city_facility_JiangnanSeaMoonPondPlaceholder`
-    city_facility_JiangnanSeaMoonPondPlaceholder_Status = '待解锁：暂无生产逻辑'
+    # Group `city_facility_JiangnanSeaMoonPondProduction`
+    city_facility_JiangnanSeaMoonPondProduction_Enable = False
+    city_facility_JiangnanSeaMoonPondProduction_Status = '未运行'
+    city_facility_JiangnanSeaMoonPondProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `city_facility_JiangnanMingTileWorkshopPlaceholder`
-    city_facility_JiangnanMingTileWorkshopPlaceholder_Status = '待解锁：暂无生产逻辑'
+    # Group `city_facility_JiangnanMingTileWorkshopProduction`
+    city_facility_JiangnanMingTileWorkshopProduction_Enable = False
+    city_facility_JiangnanMingTileWorkshopProduction_Status = '未运行'
+    city_facility_JiangnanMingTileWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanCopperMirrorFactoryProduction`
-    city_facility_JiangnanCopperMirrorFactoryProduction_Enable = False  # True, False
+    city_facility_JiangnanCopperMirrorFactoryProduction_Enable = False
     city_facility_JiangnanCopperMirrorFactoryProduction_Status = '未运行'
     city_facility_JiangnanCopperMirrorFactoryProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanJadeWorkshopProduction`
-    city_facility_JiangnanJadeWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanJadeWorkshopProduction_Enable = False
     city_facility_JiangnanJadeWorkshopProduction_Status = '未运行'
     city_facility_JiangnanJadeWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanFragrancePowderFactoryProduction`
-    city_facility_JiangnanFragrancePowderFactoryProduction_Enable = False  # True, False
+    city_facility_JiangnanFragrancePowderFactoryProduction_Enable = False
     city_facility_JiangnanFragrancePowderFactoryProduction_Status = '未运行'
     city_facility_JiangnanFragrancePowderFactoryProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanWineYeastFieldProduction`
-    city_facility_JiangnanWineYeastFieldProduction_Enable = False  # True, False
+    city_facility_JiangnanWineYeastFieldProduction_Enable = False
     city_facility_JiangnanWineYeastFieldProduction_Status = '未运行'
     city_facility_JiangnanWineYeastFieldProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanYuePorcelainKilnProduction`
-    city_facility_JiangnanYuePorcelainKilnProduction_Enable = False  # True, False
+    city_facility_JiangnanYuePorcelainKilnProduction_Enable = False
     city_facility_JiangnanYuePorcelainKilnProduction_Status = '未运行'
     city_facility_JiangnanYuePorcelainKilnProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanSheepPenProduction`
-    city_facility_JiangnanSheepPenProduction_Enable = False  # True, False
+    city_facility_JiangnanSheepPenProduction_Enable = False
     city_facility_JiangnanSheepPenProduction_Status = '未运行'
     city_facility_JiangnanSheepPenProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanBlackFeltHatFactoryProduction`
-    city_facility_JiangnanBlackFeltHatFactoryProduction_Enable = False  # True, False
+    city_facility_JiangnanBlackFeltHatFactoryProduction_Enable = False
     city_facility_JiangnanBlackFeltHatFactoryProduction_Status = '未运行'
     city_facility_JiangnanBlackFeltHatFactoryProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanFishingBoatProduction`
-    city_facility_JiangnanFishingBoatProduction_Enable = False  # True, False
+    city_facility_JiangnanFishingBoatProduction_Enable = False
     city_facility_JiangnanFishingBoatProduction_Status = '未运行'
     city_facility_JiangnanFishingBoatProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanDriedFishWorkshopProduction`
-    city_facility_JiangnanDriedFishWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanDriedFishWorkshopProduction_Enable = False
     city_facility_JiangnanDriedFishWorkshopProduction_Status = '未运行'
     city_facility_JiangnanDriedFishWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanRamieFieldProduction`
-    city_facility_JiangnanRamieFieldProduction_Enable = False  # True, False
+    city_facility_JiangnanRamieFieldProduction_Enable = False
     city_facility_JiangnanRamieFieldProduction_Status = '未运行'
     city_facility_JiangnanRamieFieldProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanNetWeavingWorkshopProduction`
-    city_facility_JiangnanNetWeavingWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanNetWeavingWorkshopProduction_Enable = False
     city_facility_JiangnanNetWeavingWorkshopProduction_Status = '未运行'
     city_facility_JiangnanNetWeavingWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanSpecialtyShopProduction`
-    city_facility_JiangnanSpecialtyShopProduction_Enable = False  # True, False
+    city_facility_JiangnanSpecialtyShopProduction_Enable = False
     city_facility_JiangnanSpecialtyShopProduction_Status = '未运行'
     city_facility_JiangnanSpecialtyShopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanCarvingWorkshopProduction`
-    city_facility_JiangnanCarvingWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanCarvingWorkshopProduction_Enable = False
     city_facility_JiangnanCarvingWorkshopProduction_Status = '未运行'
     city_facility_JiangnanCarvingWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanPrintingFactoryProduction`
-    city_facility_JiangnanPrintingFactoryProduction_Enable = False  # True, False
+    city_facility_JiangnanPrintingFactoryProduction_Enable = False
     city_facility_JiangnanPrintingFactoryProduction_Status = '未运行'
     city_facility_JiangnanPrintingFactoryProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanAmberWineryProduction`
-    city_facility_JiangnanAmberWineryProduction_Enable = False  # True, False
+    city_facility_JiangnanAmberWineryProduction_Enable = False
     city_facility_JiangnanAmberWineryProduction_Status = '未运行'
     city_facility_JiangnanAmberWineryProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanGourmetRestaurantProduction`
-    city_facility_JiangnanGourmetRestaurantProduction_Enable = False  # True, False
+    city_facility_JiangnanGourmetRestaurantProduction_Enable = False
     city_facility_JiangnanGourmetRestaurantProduction_Status = '未运行'
     city_facility_JiangnanGourmetRestaurantProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanExquisiteGoodsShopProduction`
-    city_facility_JiangnanExquisiteGoodsShopProduction_Enable = False  # True, False
+    city_facility_JiangnanExquisiteGoodsShopProduction_Enable = False
     city_facility_JiangnanExquisiteGoodsShopProduction_Status = '未运行'
     city_facility_JiangnanExquisiteGoodsShopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanEmbroideryAccessoriesWorkshopProduction`
-    city_facility_JiangnanEmbroideryAccessoriesWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanEmbroideryAccessoriesWorkshopProduction_Enable = False
     city_facility_JiangnanEmbroideryAccessoriesWorkshopProduction_Status = '未运行'
     city_facility_JiangnanEmbroideryAccessoriesWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanJadeCrownHatWorkshopProduction`
-    city_facility_JiangnanJadeCrownHatWorkshopProduction_Enable = False  # True, False
+    city_facility_JiangnanJadeCrownHatWorkshopProduction_Enable = False
     city_facility_JiangnanJadeCrownHatWorkshopProduction_Status = '未运行'
     city_facility_JiangnanJadeCrownHatWorkshopProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanZijinClothingPavilionProduction`
-    city_facility_JiangnanZijinClothingPavilionProduction_Enable = False  # True, False
+    city_facility_JiangnanZijinClothingPavilionProduction_Enable = False
     city_facility_JiangnanZijinClothingPavilionProduction_Status = '未运行'
     city_facility_JiangnanZijinClothingPavilionProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `city_facility_JiangnanImprovedFarmProduction`
-    city_facility_JiangnanImprovedFarmProduction_Enable = False  # True, False
+    city_facility_JiangnanImprovedFarmProduction_Enable = False
     city_facility_JiangnanImprovedFarmProduction_Status = '未运行'
     city_facility_JiangnanImprovedFarmProduction_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+
+    # Group `ProductionBands`
+    ProductionBands_Limits = '25,50'
+    ProductionBands_Low = 1  # 1, 2, 3, 4, 5
+    ProductionBands_Medium = 2  # 1, 2, 3, 4, 5
+    ProductionBands_High = 3  # 1, 2, 3, 4, 5
+
+    # Group `VisitPolicy`
+    VisitPolicy_TaskLimit = 6
+    VisitPolicy_VisitMinutes = 10
+    VisitPolicy_ProductionSeconds = 300
+    VisitPolicy_MergeSeconds = 90
+
+    # Group `SupplyPolicy`
+    SupplyPolicy_RotationInterval = 4
+    SupplyPolicy_ForecastHours = 24
+    SupplyPolicy_CapacityWeight = True  # True, False
 
     # Group `AllocationSettings`
     AllocationSettings_UseSpecialTask = True  # True, False
@@ -625,7 +666,15 @@ class GeneratedConfig:
     longgong_Filter = '60% < 全部物资 < 70%'
     longgong_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
+    # Group `yezidao`
+    yezidao_Export = False  # True, False
+    yezidao_Import = False  # True, False
+    yezidao_Strategy = 'none'  # receive_first, send_first, none
+    yezidao_Filter = '60% < 全部物资 < 70%'
+    yezidao_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+
     # Group `WarehouseScan`
+    WarehouseScan_UnknownRetryMinutes = 60
     WarehouseScan_Interval = 12  # 3, 6, 12, 24
 
     # Group `warehouse_yingtianfu`
@@ -633,49 +682,49 @@ class GeneratedConfig:
     warehouse_yingtianfu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_yingtianfu_Capacity = 0
     warehouse_yingtianfu_ScheduledChanges = '无'
-    warehouse_yingtianfu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_yingtianfu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `warehouse_suzhoufu`
     warehouse_suzhoufu_Scan = True  # True, False
     warehouse_suzhoufu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_suzhoufu_Capacity = 0
     warehouse_suzhoufu_ScheduledChanges = '无'
-    warehouse_suzhoufu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_suzhoufu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `warehouse_hangzhoufu`
     warehouse_hangzhoufu_Scan = True  # True, False
     warehouse_hangzhoufu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_hangzhoufu_Capacity = 0
     warehouse_hangzhoufu_ScheduledChanges = '无'
-    warehouse_hangzhoufu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_hangzhoufu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `warehouse_songjiangfu`
     warehouse_songjiangfu_Scan = True  # True, False
     warehouse_songjiangfu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_songjiangfu_Capacity = 0
     warehouse_songjiangfu_ScheduledChanges = '无'
-    warehouse_songjiangfu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_songjiangfu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `warehouse_huizhoufu`
     warehouse_huizhoufu_Scan = True  # True, False
     warehouse_huizhoufu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_huizhoufu_Capacity = 0
     warehouse_huizhoufu_ScheduledChanges = '无'
-    warehouse_huizhoufu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_huizhoufu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `warehouse_yangzhoufu`
     warehouse_yangzhoufu_Scan = True  # True, False
     warehouse_yangzhoufu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_yangzhoufu_Capacity = 0
     warehouse_yangzhoufu_ScheduledChanges = '无'
-    warehouse_yangzhoufu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_yangzhoufu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `warehouse_shaoxingfu`
     warehouse_shaoxingfu_Scan = True  # True, False
     warehouse_shaoxingfu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_shaoxingfu_Capacity = 0
     warehouse_shaoxingfu_ScheduledChanges = '无'
-    warehouse_shaoxingfu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_shaoxingfu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
     warehouse_shaoxingfu_MerchantCapacity = 0
     warehouse_shaoxingfu_MerchantInventory = '无'
 
@@ -684,42 +733,49 @@ class GeneratedConfig:
     warehouse_ningbofu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_ningbofu_Capacity = 0
     warehouse_ningbofu_ScheduledChanges = '无'
-    warehouse_ningbofu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_ningbofu_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `warehouse_jimingshan`
     warehouse_jimingshan_Scan = True  # True, False
     warehouse_jimingshan_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_jimingshan_Capacity = 0
     warehouse_jimingshan_ScheduledChanges = '无'
-    warehouse_jimingshan_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_jimingshan_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `warehouse_jiangningxian`
     warehouse_jiangningxian_Scan = True  # True, False
     warehouse_jiangningxian_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_jiangningxian_Capacity = 0
     warehouse_jiangningxian_ScheduledChanges = '无'
-    warehouse_jiangningxian_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_jiangningxian_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `warehouse_baixuezhen`
     warehouse_baixuezhen_Scan = True  # True, False
     warehouse_baixuezhen_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_baixuezhen_Capacity = 0
     warehouse_baixuezhen_ScheduledChanges = '无'
-    warehouse_baixuezhen_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_baixuezhen_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `warehouse_zongyingdao`
     warehouse_zongyingdao_Scan = True  # True, False
     warehouse_zongyingdao_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_zongyingdao_Capacity = 0
     warehouse_zongyingdao_ScheduledChanges = '无'
-    warehouse_zongyingdao_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_zongyingdao_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `warehouse_longgong`
     warehouse_longgong_Scan = True  # True, False
     warehouse_longgong_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     warehouse_longgong_Capacity = 0
     warehouse_longgong_ScheduledChanges = '无'
-    warehouse_longgong_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+    warehouse_longgong_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
+
+    # Group `warehouse_yezidao`
+    warehouse_yezidao_Scan = False  # True, False
+    warehouse_yezidao_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+    warehouse_yezidao_Capacity = 0
+    warehouse_yezidao_ScheduledChanges = '无'
+    warehouse_yezidao_Inventory = '蔬菜: 0\n肉类: 0\n菜肴: 0\n原木: 0\n木板: 0\n纸: 0\n棉花: 0\n布: 0\n成衣: 0\n黏土: 0\n瓷器: 0\n木炭: 0\n草药: 0\n丹丸: 0\n蚕丝: 0\n丝绸: 0\n刺绣: 0\n桐油: 0\n渔获: 0\n鱼干: 0\n油纸: 0\n苎麻: 0\n油纸伞: 0\n渔网: 0\n茶叶: 0\n竹子: 0\n折扇: 0\n团扇: 0\n云锦: 0\n盐: 0\n黑核棉: 0\n标布: 0\n布鞋: 0\n生漆: 0\n漆器: 0\n螺钿: 0\n汪笔: 0\n徽墨: 0\n澄纸: 0\n歙石: 0\n歙砚: 0\n铁矿: 0\n铁板: 0\n兵器: 0\n玉石: 0\n玉器: 0\n粟米: 0\n香粉: 0\n油墨: 0\n年历: 0\n经书: 0\n酒曲: 0\n越瓷: 0\n羊毛: 0\n乌毡帽: 0\n花簪: 0\n铜板: 0\n铜镜: 0\n海月: 0\n明瓦: 0\n茶油: 0\n竹编: 0\n甲酒: 0\n盆景: 0\n木雕: 0\n竹雕: 0\n砖雕: 0\n石雕: 0'
 
     # Group `dock_yingtianfu`
     dock_yingtianfu_Enable = True  # True, False
@@ -786,6 +842,11 @@ class GeneratedConfig:
     dock_longgong_Pending = '无'
     dock_longgong_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
+    # Group `dock_yezidao`
+    dock_yezidao_Enable = True  # True, False
+    dock_yezidao_Pending = '无'
+    dock_yezidao_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+
     # Group `tax_yingtianfu`
     tax_yingtianfu_Enable = True  # True, False
     tax_yingtianfu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
@@ -838,13 +899,41 @@ class GeneratedConfig:
     tax_longgong_Enable = True  # True, False
     tax_longgong_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
+    # Group `tax_yezidao`
+    tax_yezidao_Enable = False  # True, False
+    tax_yezidao_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+
     # Group `CityLayout`
     CityLayout_Recognize = False
-    CityLayout_Distribution = '1: 应天府, 苏州府\n2: 杭州府, 松江府\n3: 鸡鸣山, 徽州府\n4: 扬州府, 绍兴府\n5: 宁波府, 江宁县\n6: 白雪镇, 棕影岛\n7: 龙宫'
+    CityLayout_Distribution = '1: 应天府, 苏州府\n2: 杭州府, 松江府\n3: 鸡鸣山, 徽州府\n4: 扬州府, 绍兴府\n5: 宁波府, 江宁县\n6: 白雪镇, 棕影岛\n7: 龙宫, 椰子岛'
 
     # Group `WarehouseLayout`
     WarehouseLayout_Recognize = False
-    WarehouseLayout_Distribution = '1: 蔬菜, 肉类\n2: 菜肴, 原木\n3: 木板, 纸\n4: 棉花, 布\n5: 成衣, 黏土\n6: 瓷器, 木炭\n7: 草药, 丹丸\n8: 蚕丝, 丝绸\n9: 刺绣, 桐油\n10: 渔获, 鱼干\n11: 油纸, 苎麻\n12: 油纸伞, 渔网\n13: 茶叶, 竹子\n14: 折扇, 团扇\n15: 云锦, 盐\n16: 黑核棉, 标布\n17: 布鞋, 生漆\n18: 漆器, 螺钿\n19: 汪笔, 徽墨\n20: 澄纸, 歙石\n21: 歙砚, 铁矿\n22: 铁板, 兵器\n23: 玉石, 玉器\n24: 粟米, 香粉\n25: 油墨, 年历\n26: 经书, 酒曲\n27: 越瓷, 羊毛\n28: 乌毡帽, 花簪\n29: 铜板, 铜镜\n30: 木雕, 茶油\n31: 竹雕, 竹编\n32: 砖雕, 甲酒\n33: 石雕, 盆景'
+    WarehouseLayout_Distribution = '1: 蔬菜, 肉类\n2: 菜肴, 原木\n3: 木板, 纸\n4: 棉花, 布\n5: 成衣, 黏土\n6: 瓷器, 木炭\n7: 草药, 丹丸\n8: 蚕丝, 丝绸\n9: 刺绣, 桐油\n10: 渔获, 鱼干\n11: 油纸, 苎麻\n12: 油纸伞, 渔网\n13: 茶叶, 竹子\n14: 折扇, 团扇\n15: 云锦, 盐\n16: 黑核棉, 标布\n17: 布鞋, 生漆\n18: 漆器, 螺钿\n19: 汪笔, 徽墨\n20: 澄纸, 歙石\n21: 歙砚, 铁矿\n22: 铁板, 兵器\n23: 玉石, 玉器\n24: 粟米, 香粉\n25: 油墨, 年历\n26: 经书, 酒曲\n27: 越瓷, 羊毛\n28: 乌毡帽, 花簪\n29: 铜板, 铜镜\n30: 海月壳, 明瓦\n31: 木雕, 茶油\n32: 竹雕, 竹编\n33: 砖雕, 甲酒\n34: 石雕, 盆景'
+
+    # Group `AuxiliaryCityScan`
+    AuxiliaryCityScan_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+    AuxiliaryCityScan_AutoScan = True
+    AuxiliaryCityScan_IntervalDays = 7
+    AuxiliaryCityScan_ScanNow = False
+
+    # Group `AuxiliaryWarehouseScan`
+    AuxiliaryWarehouseScan_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+    AuxiliaryWarehouseScan_AutoScan = True
+    AuxiliaryWarehouseScan_IntervalDays = 7
+    AuxiliaryWarehouseScan_ScanNow = False
+
+    # Group `AuxiliaryAllocationScan`
+    AuxiliaryAllocationScan_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+    AuxiliaryAllocationScan_AutoScan = True
+    AuxiliaryAllocationScan_IntervalDays = 7
+    AuxiliaryAllocationScan_ScanNow = False
+
+    # Group `AuxiliaryProductionScan`
+    AuxiliaryProductionScan_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+    AuxiliaryProductionScan_AutoScan = True
+    AuxiliaryProductionScan_IntervalDays = 7
+    AuxiliaryProductionScan_ScanNow = False
 
     # Group `allocation_yingtianfu`
     allocation_yingtianfu_Recognize = False
@@ -898,70 +987,65 @@ class GeneratedConfig:
     allocation_longgong_Recognize = False
     allocation_longgong_Distribution = None
 
+    # Group `allocation_yezidao`
+    allocation_yezidao_Recognize = False
+    allocation_yezidao_Distribution = None
+
     # Group `production_layout_yingtianfu`
     production_layout_yingtianfu_Recognize = False
     production_layout_yingtianfu_Distribution = None
-    production_layout_yingtianfu_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_suzhoufu`
     production_layout_suzhoufu_Recognize = False
     production_layout_suzhoufu_Distribution = None
-    production_layout_suzhoufu_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_hangzhoufu`
     production_layout_hangzhoufu_Recognize = False
     production_layout_hangzhoufu_Distribution = None
-    production_layout_hangzhoufu_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_songjiangfu`
     production_layout_songjiangfu_Recognize = False
     production_layout_songjiangfu_Distribution = None
-    production_layout_songjiangfu_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_jimingshan`
     production_layout_jimingshan_Recognize = False
     production_layout_jimingshan_Distribution = None
-    production_layout_jimingshan_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_huizhoufu`
     production_layout_huizhoufu_Recognize = False
     production_layout_huizhoufu_Distribution = None
-    production_layout_huizhoufu_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_yangzhoufu`
     production_layout_yangzhoufu_Recognize = False
     production_layout_yangzhoufu_Distribution = None
-    production_layout_yangzhoufu_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_shaoxingfu`
     production_layout_shaoxingfu_Recognize = False
     production_layout_shaoxingfu_Distribution = None
-    production_layout_shaoxingfu_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_ningbofu`
     production_layout_ningbofu_Recognize = False
     production_layout_ningbofu_Distribution = None
-    production_layout_ningbofu_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_jiangningxian`
     production_layout_jiangningxian_Recognize = False
     production_layout_jiangningxian_Distribution = None
-    production_layout_jiangningxian_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_baixuezhen`
     production_layout_baixuezhen_Recognize = False
     production_layout_baixuezhen_Distribution = None
-    production_layout_baixuezhen_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_zongyingdao`
     production_layout_zongyingdao_Recognize = False
     production_layout_zongyingdao_Distribution = None
-    production_layout_zongyingdao_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `production_layout_longgong`
     production_layout_longgong_Recognize = False
     production_layout_longgong_Distribution = None
-    production_layout_longgong_NextScan = datetime.datetime(2020, 1, 1, 0, 0)
+
+    # Group `production_layout_yezidao`
+    production_layout_yezidao_Recognize = False
+    production_layout_yezidao_Distribution = None
 
     # Group `LayoutLearning`
     LayoutLearning_Status = '{}'
@@ -1104,6 +1188,16 @@ class GeneratedConfig:
     farm_longgong_Status = '无'
     farm_longgong_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
+    # Group `farm_yezidao`
+    farm_yezidao_Enable = True  # True, False
+    farm_yezidao_UseSpecialTask = True  # True, False
+    farm_yezidao_Priority1 = 'some'  # none, some, little, many, rich
+    farm_yezidao_Priority2 = 'little'  # none, some, little, many, rich
+    farm_yezidao_Priority3 = 'many'  # none, some, little, many, rich
+    farm_yezidao_Priority4 = 'rich'  # none, some, little, many, rich
+    farm_yezidao_Status = '无'
+    farm_yezidao_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+
     # Group `ProductionBatchSettings`
     ProductionBatchSettings_UseSpecialTask = True  # True, False
     ProductionBatchSettings_Priority1 = 'rich'  # none, rich, many, some, little
@@ -1123,6 +1217,10 @@ class GeneratedConfig:
     ImprovedFarmBatchSettings_CottonPriority3 = 'some'  # none, rich, many, some, little
     ImprovedFarmBatchSettings_CottonPriority4 = 'little'  # none, rich, many, some, little
     ImprovedFarmBatchSettings_Apply = False  # True, False
+
+    # Group `ProductionResidentBatchSettings`
+    ProductionResidentBatchSettings_UseSpecialTask = True  # True, False
+    ProductionResidentBatchSettings_Apply = False  # True, False
 
     # Group `production_yingtianfu`
     production_yingtianfu_Enable = True  # True, False
@@ -1254,6 +1352,16 @@ class GeneratedConfig:
     production_longgong_Status = '无'
     production_longgong_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
+    # Group `production_yezidao`
+    production_yezidao_Enable = True  # True, False
+    production_yezidao_UseSpecialTask = True  # True, False
+    production_yezidao_Priority1 = 'rich'  # none, rich, many, some, little
+    production_yezidao_Priority2 = 'many'  # none, rich, many, some, little
+    production_yezidao_Priority3 = 'some'  # none, rich, many, some, little
+    production_yezidao_Priority4 = 'little'  # none, rich, many, some, little
+    production_yezidao_Status = '无'
+    production_yezidao_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+
     # Group `amber_winery_products`
     amber_winery_products_Product1 = True  # True, False
     amber_winery_products_Product2 = True  # True, False
@@ -1265,6 +1373,26 @@ class GeneratedConfig:
     gourmet_restaurant_products_Product2 = True  # True, False
     gourmet_restaurant_products_Product3 = True  # True, False
     gourmet_restaurant_products_Product4 = True  # True, False
+
+    # Group `specialty_shop_products`
+    specialty_shop_products_Product1 = True  # True, False
+    specialty_shop_products_Product2 = True  # True, False
+    specialty_shop_products_Product3 = True  # True, False
+    specialty_shop_products_Product4 = True  # True, False
+
+    # Group `carving_workshop_products`
+    carving_workshop_products_Product1 = True  # True, False
+    carving_workshop_products_Product2 = True  # True, False
+    carving_workshop_products_Product3 = True  # True, False
+    carving_workshop_products_Product4 = True  # True, False
+
+    # Group `improved_farm_products`
+    improved_farm_products_Product1 = True  # True, False
+    improved_farm_products_Product2 = True  # True, False
+
+    # Group `printing_factory_products`
+    printing_factory_products_Product1 = True  # True, False
+    printing_factory_products_Product2 = True  # True, False
 
     # Group `exquisite_goods_products`
     exquisite_goods_products_Product1 = True  # True, False
@@ -1297,77 +1425,96 @@ class GeneratedConfig:
     zijin_clothing_products_Product4 = True  # True, False
 
     # Group `multi_product_yingtianfu`
+    multi_product_yingtianfu_UseSpecialTask = True  # True, False
     multi_product_yingtianfu_Enable = True  # True, False
     multi_product_yingtianfu_Status = '无'
     multi_product_yingtianfu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_suzhoufu`
+    multi_product_suzhoufu_UseSpecialTask = True  # True, False
     multi_product_suzhoufu_Enable = True  # True, False
     multi_product_suzhoufu_Status = '无'
     multi_product_suzhoufu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_hangzhoufu`
+    multi_product_hangzhoufu_UseSpecialTask = True  # True, False
     multi_product_hangzhoufu_Enable = True  # True, False
     multi_product_hangzhoufu_Status = '无'
     multi_product_hangzhoufu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_songjiangfu`
+    multi_product_songjiangfu_UseSpecialTask = True  # True, False
     multi_product_songjiangfu_Enable = True  # True, False
     multi_product_songjiangfu_Status = '无'
     multi_product_songjiangfu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_huizhoufu`
+    multi_product_huizhoufu_UseSpecialTask = True  # True, False
     multi_product_huizhoufu_Enable = True  # True, False
     multi_product_huizhoufu_Status = '无'
     multi_product_huizhoufu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_yangzhoufu`
+    multi_product_yangzhoufu_UseSpecialTask = True  # True, False
     multi_product_yangzhoufu_Enable = True  # True, False
     multi_product_yangzhoufu_Status = '无'
     multi_product_yangzhoufu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_shaoxingfu`
+    multi_product_shaoxingfu_UseSpecialTask = True  # True, False
     multi_product_shaoxingfu_Enable = True  # True, False
     multi_product_shaoxingfu_Status = '无'
     multi_product_shaoxingfu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_ningbofu`
+    multi_product_ningbofu_UseSpecialTask = True  # True, False
     multi_product_ningbofu_Enable = True  # True, False
     multi_product_ningbofu_Status = '无'
     multi_product_ningbofu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_jimingshan`
+    multi_product_jimingshan_UseSpecialTask = True  # True, False
     multi_product_jimingshan_Enable = True  # True, False
     multi_product_jimingshan_Status = '无'
     multi_product_jimingshan_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_jiangningxian`
+    multi_product_jiangningxian_UseSpecialTask = True  # True, False
     multi_product_jiangningxian_Enable = True  # True, False
     multi_product_jiangningxian_Status = '无'
     multi_product_jiangningxian_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_baixuezhen`
+    multi_product_baixuezhen_UseSpecialTask = True  # True, False
     multi_product_baixuezhen_Enable = True  # True, False
     multi_product_baixuezhen_Status = '无'
     multi_product_baixuezhen_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_zongyingdao`
+    multi_product_zongyingdao_UseSpecialTask = True  # True, False
     multi_product_zongyingdao_Enable = True  # True, False
     multi_product_zongyingdao_Status = '无'
     multi_product_zongyingdao_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
     # Group `multi_product_longgong`
+    multi_product_longgong_UseSpecialTask = True  # True, False
     multi_product_longgong_Enable = True  # True, False
     multi_product_longgong_Status = '无'
     multi_product_longgong_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
+    # Group `multi_product_yezidao`
+    multi_product_yezidao_UseSpecialTask = True  # True, False
+    multi_product_yezidao_Enable = True  # True, False
+    multi_product_yezidao_Status = '无'
+    multi_product_yezidao_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+
     # Group `restaurant_huizhoufu`
     restaurant_huizhoufu_Enable = True  # True, False
     restaurant_huizhoufu_UseSpecialTask = True  # True, False
-    restaurant_huizhoufu_Priority1 = 'rich'  # none, rich, many, some, little
-    restaurant_huizhoufu_Priority2 = 'many'  # none, rich, many, some, little
-    restaurant_huizhoufu_Priority3 = 'some'  # none, rich, many, some, little
-    restaurant_huizhoufu_Priority4 = 'little'  # none, rich, many, some, little
+    restaurant_huizhoufu_Priority1 = 'many'  # none, many, some, little
+    restaurant_huizhoufu_Priority2 = 'some'  # none, many, some, little
+    restaurant_huizhoufu_Priority3 = 'little'  # none, many, some, little
+    restaurant_huizhoufu_Priority4 = 'none'  # none, many, some, little
     restaurant_huizhoufu_Status = '无'
     restaurant_huizhoufu_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
@@ -1553,6 +1700,20 @@ class GeneratedConfig:
     improved_farm_longgong_Status = '无'
     improved_farm_longgong_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
+    # Group `improved_farm_yezidao`
+    improved_farm_yezidao_Enable = True  # True, False
+    improved_farm_yezidao_UseSpecialTask = True  # True, False
+    improved_farm_yezidao_VegetablePriority1 = 'rich'  # none, rich, many, some, little
+    improved_farm_yezidao_VegetablePriority2 = 'many'  # none, rich, many, some, little
+    improved_farm_yezidao_VegetablePriority3 = 'some'  # none, rich, many, some, little
+    improved_farm_yezidao_VegetablePriority4 = 'little'  # none, rich, many, some, little
+    improved_farm_yezidao_CottonPriority1 = 'rich'  # none, rich, many, some, little
+    improved_farm_yezidao_CottonPriority2 = 'many'  # none, rich, many, some, little
+    improved_farm_yezidao_CottonPriority3 = 'some'  # none, rich, many, some, little
+    improved_farm_yezidao_CottonPriority4 = 'little'  # none, rich, many, some, little
+    improved_farm_yezidao_Status = '无'
+    improved_farm_yezidao_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
+
     # Group `huizhou_merchant_settings`
     huizhou_merchant_settings_TradeThreshold = 3000
 
@@ -1614,7 +1775,7 @@ class GeneratedConfig:
 
     # Group `yangzhou_grand_canal`
     yangzhou_grand_canal_Enable = True  # True, False
-    yangzhou_grand_canal_CustomRoute = 'P357-P358-P325-P324-P424-P418-P421-P391-P237-P319-P228-P233-P227-P189-P190-P225-P226-P404-P406-P405-P407-P408-P410-P409-P412-P411-P414-P417-P416-P415-P419-P425-P423-P426-P420-P361-P368-P369-P374-P148-P182-P184-P107-P109-P464-P465-P462-P463-P460-P461-P458-P454-P455-P456-P452-P453-P393-P389-P387-P392-P395-P394-P399-P398-P397-P396-P440-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P338-P340-P341-P342-P343-P344-P345-P347-P346-P351-P352-P356-P317-P318-P314-P315-P312-P316-P322-P313-P311-P310-P285-P287-P282-P288-P286-P302-P301-P303-P304-P305-P306-P307-P308-P277-P274-P275-P276-P273-P270-P271-P272-P260-P262-P258-P261-P263-P264-P265-P267-P266-P293-P292-P290-P295-P300-P299-P289-P282-P283-P284-P280-P279-P278-P275-P278-P279-P278-P275-P278-P279-P281-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P291-P292-P293-P266-P267-P265-P264-P263-P261-P258-P262-P259-P257-P256-P255-P252-P253-P254-P251-P247-P250-P248-P249-P181-P186-P187-P188-P192-P191-P195-P232-P168-P165-P161-P164-P162-P160-P155-P160-P156-P158-P153-P157-P202-P201-P199-P205-P203-P208-P207-P211-P212-P210-P213-P216-P215-P214-P243-P239-P240-P241-P238-P240-P229-P230-P235-P193-P194-P196-P197-P194-P197-P194-P197-P198-P159-P160-P156-P154-P222-P219-P221-P220-P236-P235-P230-P235-P236-P235-P236-P234-P235-P236-P235-P230-P192-P191-P195-P232-P231-P166-P169-P170-P167-P163-P161-P165-P168-P232-P166-P169-P173-P169-P166-P232-P166-P169-P166-P169-P166-P232-P166-P169-P166-P232-P166-P232-P166-P169-P166-P232-P166-P169-P166-P232-P166-P169-P166-P169-P166-P232-P166-P232-P166-P169-P166-P232-P166-P232-P195-P191-P192-P188-P187-P178-P180-P179-P175-P183-P181-P249-P248-P250-P245-P244-P242-P238-P241-P240-P229-P230-P235-P234-P236-P220-P221-P219-P222-P154-P156-P160-P162-P151-P152-P136-P110-P113-P110-P136-P149-P150-P145-P146-P147-P141-P142-P139-P133-P132-P130-P129-P128-P125-P127-P126-P124-P121-P122-P123-P115-P116-P118-P120-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P131-P132-P133-P139-P140-P138-P108-P135-P106-P94-P114-P111-P119-P112-P119-P112-P119-P117-P119-P112-P119-P117-P115-P123-P117-P119-P117-P119-P117-P115-P117-P115-P117-P119-P112-P119-P117-P119-P112-P119-P112-P119-P117-P115-P117-P115-P117-P119-P117-P115-P116-P118-P120-P131-P130-P132-P133-P139-P142-P141-P147-P146-P145-P150-P149-P113-P153-P157-P202-P201-P200-P206-P204-P209-P207-P212-P210-P213-P216-P215-P214-P243-P239-P241-P239-P240-P239-P240-P239-P240-P238-P240-P239-P240-P238-P242-P244-P245-P250-P248-P249-P181-P183-P175-P179-P180-P178-P187-P188-P192-P230-P229-P240-P238-P240-P239-P240-P238-P240-P239-P240-P238-P240-P239-P240-P238-P240-P239-P240-P238-P240-P239-P243-P214-P215-P216-P213-P210-P212-P211-P207-P212-P207-P212-P207-P208-P203-P205-P199-P201-P200-P206-P204-P209-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P207-P212-P210-P213-P216-P217-P218-P219-P221-P220-P236-P234-P235-P193-P194-P196-P197-P194-P197-P198-P159-P160-P162-P164-P163-P167-P170-P169-P173-P172-P171-P180-P178-P187-P188-P192-P191-P195-P232-P168-P165-P161-P164-P151-P164-P151-P152-P136-P110-P136-P149-P150-P145-P146-P147-P141-P142-P140-P138-P108-P135-P134-P81-P102-P99-P101-P100-P97-P98-P90-P93-P62-P63-P57-P56-P58-P60-P61-P65-P67-P66-P78-P71-P70-P68-P74-P72-P73-P74-P68-P74-P72-P74-P72-P74-P68-P74-P72-P74-P68-P74-P68-P74-P72-P77-P76-P75-P82-P83-P85-P84-P88-P86-P103-P102-P99-P101-P100-P97-P98-P90-P93-P62-P63-P57-P56-P55-P54-P49-P51-P43-P45-P47-P48-P41-P26-P44-P32-P31-P39-P29-P25-P27-P21-P20-P19-P17-P18-P16-P15-P2-P3-P4-P6-P5-P7-P8-P9-P10-P11-P12-P13-P22-P23-P24-P25-P28-P35-P36-P37-P38-P42-P40-P33-P34-P49-P54-P55-P56-P57-P63-P62-P93-P90-P98-P97-P100-P101-P99-P102-P103-P86-P88-P84-P85-P83-P82-P75-P76-P77-P72-P73-P74-P72-P74-P72-P74-P68-P69-P70-P69-P68-P74-P72-P74-P68-P74-P68-P74-P68-P74-P72-P74-P68-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P77-P76-P75-P105-P104-P102-P103-P86-P88-P89-P87-P92-P93-P62-P63-P57-P56-P55-P54-P49-P34-P33-P40-P42-P38-P37-P36-P35-P28-P25-P24-P26-P44-P32-P31-P39-P29-P25-P24-P25-P24-P25-P27-P21-P14-P11-P14-P21-P14-P11-P12-P13-P22-P23-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P28-P35-P36-P37-P38-P31-P32-P44-P26-P41-P48-P47-P45-P43-P51-P49-P54-P55-P56-P57-P63-P62-P93-P90-P98-P97-P100-P101-P99-P102-P103-P86-P88-P84-P85-P83-P82-P75-P76-P77-P72-P73-P74-P68-P70-P69-P68-P74-P68-P74-P68-P74-P68-P74-P68-P74-P72-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P68-P74-P68-P74-P68-P74-P72-P74-P72-P74-P72-P74-P68-P74-P68-P74-P72-P74-P72-P74-P68-P74-P73-P72-P77-P76-P75-P105-P104-P102-P99-P101-P100-P97-P98-P90-P93-P62-P63-P57-P56-P55-P54-P49-P51-P43-P45-P47-P48-P41-P26-P24-P23-P22-P13-P12-P11-P14-P21-P27-P25-P29-P39-P31-P38-P37-P36-P35-P28-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P25-P24-P26-P44-P32-P31-P30-P46-P45-P43-P51-P49-P54-P55-P56-P57-P63-P62-P93-P90-P98-P97-P100-P101-P99-P102-P81-P134-P135-P108-P138-P140-P139-P142-P141-P147-P146-P145-P150-P149-P136-P152-P151-P162-P160-P155-P156-P154-P222-P219-P218-P217-P216-P215-P214-P243-P239-P241-P239-P240-P229-P230-P192-P230-P235-P234-P236-P235-P230-P235-P230-P235-P236-P235-P230-P235-P193-P194-P197-P196-P194-P197-P194-P197-P194-P197-P198-P159-P160-P159-P160-P156-P160-P159-P160-P156-P155-P160-P159-P160-P159-P160-P162-P164-P161-P165-P168-P232-P231-P166-P232-P195-P191-P192-P188-P187-P186-P181-P249-P248-P250-P247-P251-P254-P253-P252-P255-P256-P257-P259-P258-P261-P263-P264-P265-P267-P266-P293-P292-P290-P295-P300-P299-P289-P282-P287-P285-P310-P309-P312-P315-P314-P318-P317-P356-P352-P351-P346-P347-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P333-P330-P333-P329-P330-P329-P330-P333-P330-P329-P333-P332-P335-P334-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P438-P441-P443-P442-P445-P444-P447-P223-P446-P450-P449-P360-P359-P357-P358-P325-P324-P424-P418-P424-P320-P430-P427-P423-P425-P419-P415-P416-P417-P414-P411-P412-P409-P410-P408-P407-P405-P406-P400-P224-P401-P400-P224-P400-P224-P402-P403-P459-P457-P454-P455-P456-P452-P453-P393-P389-P390-P389-P387-P389-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P336-P334-P335-P332-P333-P329-P333-P329-P333-P329-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P339-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P390-P389-P390-P387-P389-P390-P387-P390-P389-P387-P390-P387-P389-P387-P389-P390-P389-P387-P392-P395-P394-P399-P398-P401-P224-P400-P406-P400-P224-P402-P403-P459-P457-P458-P454-P457-P454-P455-P456-P452-P453-P393-P389-P387-P390-P389-P390-P389-P387-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P333-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P337-P336-P337-P336-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P390-P387-P389-P393-P453-P452-P456-P455-P454-P458-P457-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P389-P387-P390-P387-P390-P387-P390-P389-P390-P389-P390-P387-P389-P387-P390-P389-P390-P389-P387-P389-P390-P389-P390-P387-P389-P387-P390-P383-P390-P387-P389-P393-P453-P452-P456-P455-P454-P457-P458-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P389-P387-P389-P390-P387-P390-P389-P390-P387-P389-P390-P389-P387-P390-P387-P390-P389-P390-P389-P387-P389-P390-P387-P390-P389-P387-P389-P387-P389-P390-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P457-P459-P403-P402-P224-P401-P400-P406-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P402-P403-P459-P457-P458-P457-P454-P455-P456-P452-P453-P393-P389-P387-P392-P395-P394-P399-P398-P401-P224-P400-P406-P404-P226-P225-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P329-P330-P331-P327-P328-P326-P323-P322-P323-P322-P316-P312-P309-P310-P311-P313-P322-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P392-P395-P394-P399-P398-P401-P224-P402-P403-P459-P457-P454-P458-P457-P454-P455-P456-P452-P453-P393-P389-P390-P389-P390-P387-P390-P387-P390-P387-P389-P387-P389-P390-P387-P390-P389-P387-P389-P390-P389-P390-P389-P387-P389-P387-P390-P387-P390-P383-P390-P387-P392-P395-P394-P399-P398-P397-P396-P440-P439-P438-P441-P443-P442-P445-P444-P447-P223-P446-P450-P448-P451-P190-P225-P226-P404-P406-P400-P401-P400-P224-P402-P403-P459-P457-P458-P454-P455-P456-P452-P453-P393-P389-P390-P387-P389-P387-P390-P387-P389-P387-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P329-P333-P330-P329-P330-P333-P329-P333-P329-P330-P331-P327-P328-P326-P323-P322-P323-P321-P355-P185-P353-P350-P349-P348-P345-P344-P343-P342-P341-P340-P338-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P390-P389-P390-P389-P387-P389-P390-P389-P387-P389-P390-P387-P390-P389-P390-P387-P390-P389-P387-P389-P387-P390-P387-P389-P390-P387-P390-P387-P389-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P338-P340-P341-P342-P343-P344-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P333-P332-P335-P334-P336-P337-P336-P337-P336-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P454-P457-P459-P403-P402-P224-P401-P398-P399-P394-P395-P392-P387-P390-P389-P387-P389-P387-P390-P387-P390-P389-P390-P387-P389-P387-P389-P390-P389-P387-P389-P390-P389-P390-P387-P390-P387-P390-P387-P390-P389-P387-P389-P387-P390-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P440-P396-P397-P398-P399-P394-P395-P392-P387-P389-P393-P453-P452-P456-P455-P454-P458-P457-P454-P457-P459-P403-P402-P224-P401-P400-P406-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P402-P403-P459-P457-P458-P461-P460-P463-P462-P465-P464-P109-P107-P184-P413-P412-P413-P184-P148-P184-P182-P148-P184-P413-P184-P413-P409-P410-P408-P407-P405-P406-P404-P226-P225-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P333-P329-P333-P330-P333-P329-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P347-P346-P351-P352-P356-P317-P318-P314-P315-P312-P316-P322-P323-P322-P313-P311-P310-P285-P287-P282-P289-P299-P300-P295-P290-P291-P281-P279-P280-P284-P283-P282-P288-P286-P302-P301-P303-P304-P305-P306-P307-P308-P277-P274-P275-P278-P279-P278-P275-P278-P279-P278-P275-P278-P279-P278-P275-P276-P273-P270-P271-P272-P260-P262-P259-P262-P258-P261-P263-P264-P265-P267-P266-P293-P292-P290-P295-P300-P299-P289-P282-P287-P285-P310-P311-P313-P322-P316-P312-P315-P314-P318-P317-P356-P352-P351-P346-P347-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P330-P333-P332-P335-P334-P336-P339-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P392-P395-P394-P399-P398-P401-P224-P402-P403-P459-P457-P458-P461-P460-P463-P462-P465-P464-P109-P107-P184-P148-P182-P184-P148-P184-P413-P409-P410-P408-P407-P405-P406-P404-P226-P225-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P338-P340-P341-P342-P343-P344-P345-P348-P349-P350-P353-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P330-P333-P332-P335-P334-P336-P337-P336-P337-P336-P337-P336-P337-P336-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P440-P396-P397-P398-P399-P394-P395-P392-P387-P390-P389-P393-P453-P452-P456-P455-P454-P458-P457-P459-P403-P402-P224-P401-P224-P400-P406-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P402-P403-P459-P457-P458-P461-P460-P463-P462-P465-P464-P109-P107-P184-P182-P148-P184-P148-P184-P413-P409-P413-P184-P148-P374-P369-P368-P361-P420-P426-P425-P426-P423-P427-P430-P320-P424-P324-P325-P358-P357-P359-P360-P449-P450-P448-P451-P190-P225-P226-P404-P406-P400-P401-P398-P397-P396-P440-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P390-P389-P393-P453-P452-P456-P455-P454-P458-P454-P457-P459-P403-P402-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P224-P400-P406-P405-P407-P408-P410-P409-P412-P413-P412-P413-P184-P182-P148-P374-P369-P368-P361-P420-P426-P425-P423-P427-P430-P320-P424-P324-P325-P358-P357-P359-P360-P449-P450-P448-P451-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P440-P396-P397-P398-P399-P394-P395-P392-P387-P390-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P330-P331-P327-P328-P326-P323-P321-P355-P185-P353-P350-P349-P348-P345-P347-P346-P351-P352-P356-P317-P318-P314-P315-P312-P309-P310-P311-P313-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P322-P323-P326-P328-P327-P331-P330-P333-P332-P335-P334-P336-P339-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P383-P390-P387-P392-P395-P394-P399-P398-P401-P400-P406-P405-P407-P408-P410-P409-P412-P413-P412-P411-P414-P417-P416-P415-P419-P425-P419-P418-P421-P391-P237-P319-P228-P233-P227-P189-P190-P451-P448-P450-P446-P223-P447-P444-P445-P442-P443-P441-P438-P439-P436-P437-P434-P435-P431-P432-P433-P386-P388-P383-P382-P378-P379-P380-P377-P376-P375-P373-P370-P366-P365-P364-P363-P362-P337-P339-P336-P334-P335-P332-P333-P329-P333-P329-P354-P185-P355-P321-P323-P326-P328-P327-P331-P330-P329-P333-P330-P329-P330-P333-P330-P329-P330-P329-P330-P333-P330-P333-P329-P333-P329-P333-P330-P333-P329-P333-P329-P333-P330-P329-P330-P329-P330-P333-P330-P329-P333-P329-P330-P333-P332-P335-P334-P336-P339-P337-P362-P363-P364-P365-P366-P370-P373-P375-P376-P377-P380-P379-P378-P382-P381-P383-P388-P386-P433-P432-P431-P435-P434-P437-P436-P439-P438-P441-P443-P442-P445-P444-P447-P223-P446-P450-P449-P360-P359-P357'
+    yangzhou_grand_canal_CustomRoute = 'P4-P5-P7-P8-P9-P10-P11-P12-P13-P22-P23-P24-P25-P28-P35-P36-P37-P38-P42-P40-P33-P34-P49-P51-P43-P45-P47-P48-P41-P26-P44-P32-P31-P39-P29-P25-P27-P21-P20-P19-P17-P18-P6-P4'
     yangzhou_grand_canal_LastPoint = None
     yangzhou_grand_canal_LastPointSource = 'unknown'
     yangzhou_grand_canal_PreviousPoint = None
@@ -1647,65 +1808,105 @@ class GeneratedConfig:
     ningbo_merchant_ship_4_Status = '未检查'
     ningbo_merchant_ship_4_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `reserved_yingtianfu`
-    reserved_yingtianfu_Names = None
+    # Group `yingtian_shop_products`
+    yingtian_shop_products_TeaOil = False  # True, False
+    yingtian_shop_products_BambooWeaving = False  # True, False
+    yingtian_shop_products_JiaWine = False  # True, False
+    yingtian_shop_products_Bonsai = False  # True, False
+    yingtian_shop_products_WoodCarving = False  # True, False
+    yingtian_shop_products_BambooCarving = False  # True, False
+    yingtian_shop_products_BrickCarving = False  # True, False
+    yingtian_shop_products_StoneCarving = False  # True, False
 
-    # Group `reserved_suzhoufu`
-    reserved_suzhoufu_Names = None
+    # Group `yingtian_shop_yabizhai`
+    yingtian_shop_yabizhai_Enable = True  # True, False
+    yingtian_shop_yabizhai_Status = '未检查'
+    yingtian_shop_yabizhai_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `reserved_hangzhoufu`
-    reserved_hangzhoufu_Names = None
+    # Group `yingtian_shop_dianmohang`
+    yingtian_shop_dianmohang_Enable = True  # True, False
+    yingtian_shop_dianmohang_Status = '未检查'
+    yingtian_shop_dianmohang_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `reserved_songjiangfu`
-    reserved_songjiangfu_Names = None
+    # Group `yingtian_shop_chengxinzhige`
+    yingtian_shop_chengxinzhige_Enable = True  # True, False
+    yingtian_shop_chengxinzhige_Status = '未检查'
+    yingtian_shop_chengxinzhige_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `reserved_huizhoufu`
-    reserved_huizhoufu_Names = None
+    # Group `yingtian_shop_zhenyantang`
+    yingtian_shop_zhenyantang_Enable = True  # True, False
+    yingtian_shop_zhenyantang_Status = '未检查'
+    yingtian_shop_zhenyantang_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `reserved_yangzhoufu`
-    reserved_yangzhoufu_Names = None
+    # Group `hangzhou_trade_post_settings`
+    hangzhou_trade_post_settings_PreferredResidents = None
 
-    # Group `reserved_shaoxingfu`
-    reserved_shaoxingfu_Names = None
+    # Group `hangzhou_trade_post_ordinary`
+    hangzhou_trade_post_ordinary_Enable = False  # True, False
+    hangzhou_trade_post_ordinary_Tier = 1  # 1, 2, 3, 4
+    hangzhou_trade_post_ordinary_Status = '未检查'
+    hangzhou_trade_post_ordinary_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `reserved_ningbofu`
-    reserved_ningbofu_Names = None
+    # Group `hangzhou_trade_post_building`
+    hangzhou_trade_post_building_Enable = False  # True, False
+    hangzhou_trade_post_building_Tier = 1  # 1, 2, 3, 4
+    hangzhou_trade_post_building_Status = '未检查'
+    hangzhou_trade_post_building_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `reserved_jimingshan`
-    reserved_jimingshan_Names = None
+    # Group `hangzhou_trade_post_specialty`
+    hangzhou_trade_post_specialty_Enable = False  # True, False
+    hangzhou_trade_post_specialty_Tier = 1  # 1, 2, 3, 4
+    hangzhou_trade_post_specialty_Status = '未检查'
+    hangzhou_trade_post_specialty_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `reserved_jiangningxian`
-    reserved_jiangningxian_Names = None
+    # Group `hangzhou_trade_post_convenience`
+    hangzhou_trade_post_convenience_Enable = False  # True, False
+    hangzhou_trade_post_convenience_Tier = 1  # 1, 2, 3, 4
+    hangzhou_trade_post_convenience_Status = '未检查'
+    hangzhou_trade_post_convenience_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `reserved_baixuezhen`
-    reserved_baixuezhen_Names = None
+    # Group `hangzhou_trade_post_culture`
+    hangzhou_trade_post_culture_Enable = False  # True, False
+    hangzhou_trade_post_culture_Tier = 1  # 1, 2, 3, 4
+    hangzhou_trade_post_culture_Status = '未检查'
+    hangzhou_trade_post_culture_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
 
-    # Group `reserved_zongyingdao`
-    reserved_zongyingdao_Names = None
+    # Group `reserved_global`
+    reserved_global_Rules = None
 
-    # Group `reserved_longgong`
-    reserved_longgong_Names = None
+    # Group `shaoxing_trade_house`
+    shaoxing_trade_house_Mode = 'serve_and_restock'  # serve_and_restock, serve_only, restock_only, rich_only
+    shaoxing_trade_house_OnlyWhenReady = False  # True, False
+    shaoxing_trade_house_GlobalRestock = False  # True, False
+    shaoxing_trade_house_Status = '未运行'
 
     # Group `shaoxing_furniture_shop`
     shaoxing_furniture_shop_UseSpecialTask = True  # True, False
     shaoxing_furniture_shop_Status = '未运行'
 
+    # Group `CrabFieldProduction`
+    CrabFieldProduction_Mode = 'vegetables'  # vegetables, cotton, alternate
+
+    # Group `baixuezhen_hot_spring`
+    baixuezhen_hot_spring_Recipe = '生姜'
+    baixuezhen_hot_spring_Status = '未检查'
+    baixuezhen_hot_spring_LastRun = datetime.datetime(2020, 1, 1, 0, 0)
+
     # Group `yingtian_inn`
-    yingtian_inn_Action = 'auto'  # auto, enter_exit, enter, exit
+    yingtian_inn_Strategy = 'classic'  # classic, food_god
+    yingtian_inn_LastFoodGodCompleted = None
+    yingtian_inn_FoodGodResumeAt = None
     yingtian_inn_Status = '未检查'
 
     # Group `yingtian_inn_cooking`
-    yingtian_inn_cooking_Enable = False  # True, False
-    yingtian_inn_cooking_CheckInterval = 5
-    yingtian_inn_cooking_Status = '未启用（框架待接入）'
-    yingtian_inn_cooking_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
-    yingtian_inn_cooking_LastCheck = datetime.datetime(2020, 1, 1, 0, 0)
+    yingtian_inn_cooking_Status = '未启用'
+    yingtian_inn_cooking_WaitingSpices = None
 
     # Group `yingtian_inn_diners`
     yingtian_inn_diners_Enable = False  # True, False
-    yingtian_inn_diners_CheckInterval = 12
-    yingtian_inn_diners_SaleWhitelist = None
-    yingtian_inn_diners_Status = '未启用（预备逻辑）'
+    yingtian_inn_diners_UseDuster = True  # True, False
+    yingtian_inn_diners_Status = '未启用'
+    yingtian_inn_diners_FollowUp = False
     yingtian_inn_diners_NextRun = datetime.datetime(2020, 1, 1, 0, 0)
     yingtian_inn_diners_LastCheck = datetime.datetime(2020, 1, 1, 0, 0)
 
@@ -1827,18 +2028,18 @@ class GeneratedConfig:
     TaskPriority_JiangnanTaxHarvest = 6
     TaskPriority_JiangnanChaomuDrum = 7
     TaskPriority_JiangnanHuizhouMerchantSale = 8
-    TaskPriority_JiangnanNingboMerchantShip = 9
-    TaskPriority_JiangnanYangzhouGrandCanal = 10
-    TaskPriority_JiangnanYingtianInn = 11
-    TaskPriority_JiangnanShaoxingFurnitureShop = 12
-    TaskPriority_JiangnanYingtianPostStation = 13
-    TaskPriority_JiangnanSuzhouPostStation = 14
-    TaskPriority_JiangnanHangzhouPostStation = 15
-    TaskPriority_JiangnanSongjiangPostStation = 16
-    TaskPriority_JiangnanHuizhouPostStation = 17
-    TaskPriority_JiangnanYangzhouPostStation = 18
-    TaskPriority_JiangnanNingboPostStation = 19
-    TaskPriority_JiangnanCornDryingMat = 20
+    TaskPriority_JiangnanHuizhouBamboo = 9
+    TaskPriority_JiangnanNingboMerchantShip = 10
+    TaskPriority_JiangnanYangzhouGrandCanal = 11
+    TaskPriority_JiangnanYingtianInn = 12
+    TaskPriority_JiangnanShaoxingFurnitureShop = 13
+    TaskPriority_JiangnanYingtianPostStation = 14
+    TaskPriority_JiangnanSuzhouPostStation = 15
+    TaskPriority_JiangnanHangzhouPostStation = 16
+    TaskPriority_JiangnanSongjiangPostStation = 17
+    TaskPriority_JiangnanHuizhouPostStation = 18
+    TaskPriority_JiangnanYangzhouPostStation = 19
+    TaskPriority_JiangnanNingboPostStation = 20
     TaskPriority_JiangnanYingtianfuProduction = 21
     TaskPriority_JiangnanSuzhoufuProduction = 22
     TaskPriority_JiangnanHangzhoufuProduction = 23
@@ -1852,6 +2053,51 @@ class GeneratedConfig:
     TaskPriority_JiangnanBaixuezhenProduction = 31
     TaskPriority_JiangnanZongyingdaoProduction = 32
     TaskPriority_JiangnanLonggongProduction = 33
+    TaskPriority_JiangnanAuxiliaryScan = 34
+    TaskPriority_JiangnanHangzhouTradePost = 35
+    TaskPriority_JiangnanBaixuezhenHotSpring = 36
+    TaskPriority_JiangnanNingboBamboo = 37
+    TaskPriority_JiangnanSongjiangCrabField = 38
+    TaskPriority_JiangnanShaoxingTradeHouse = 39
+    TaskPriority_JiangnanYingtianTimeHonoredShops = 40
+    TaskPriority_JiangnanShaoxingTradeGoodsProduction = 41
+    TaskPriority_JiangnanYezidaoProduction = 42
+    TaskPriority_JiangnanHuizhouSpecialtyProduction = 43
+    TaskPriority_JiangnanShaoxingTradeHouseUpstairs = 44
+    TaskPriority_JiangnanBagScan = 45
+
+    # Group `TaskTier`
+    TaskTier_JiangnanSignin = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanTaskReward = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanWarehouseInventory = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanDockHarvest = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanCityAllocation = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanTaxHarvest = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanChaomuDrum = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanHuizhouMerchantSale = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanHuizhouBamboo = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanNingboMerchantShip = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanYangzhouGrandCanal = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanYingtianInn = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanShaoxingFurnitureShop = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanYingtianPostStation = 2  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanSuzhouPostStation = 2  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanHangzhouPostStation = 2  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanSongjiangPostStation = 2  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanHuizhouPostStation = 2  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanYangzhouPostStation = 2  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanNingboPostStation = 2  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanAuxiliaryScan = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanHangzhouTradePost = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanBaixuezhenHotSpring = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanNingboBamboo = 2  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanSongjiangCrabField = 2  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanShaoxingTradeHouse = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanYingtianTimeHonoredShops = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanShaoxingTradeGoodsProduction = 2  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanHuizhouSpecialtyProduction = 2  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanShaoxingTradeHouseUpstairs = 1  # 1, 2, 3, 4, 5
+    TaskTier_JiangnanBagScan = 1  # 1, 2, 3, 4, 5
 
     # Group `Storage`
     Storage_Storage = {}

@@ -3,22 +3,27 @@ import re
 import threading
 import time
 from datetime import datetime, timedelta
+from functools import partial
 
 import inflection
 from cached_property import cached_property
 
 from module.base.decorator import del_cached_property
-from module.config.config import AzurLaneConfig, TaskEnd
+from module.config.config import AzurLaneConfig, TaskEnd, name_to_function
 from module.config.deep import deep_get, deep_set
 from module.exception import *
 from module.logger import logger
 from module.notify import handle_notify
-from module.jiangnan.network_popup import NetworkPopupInterrupted
+from module.jiangnan.support.auxiliary_schedule import (
+    TASK as AUXILIARY_SCAN_TASK, manual_scan_time, next_scan,
+)
+from module.jiangnan.core.network_popup import NetworkPopupInterrupted
 from module.base.task_status import running_task
 
 
 class AzurLaneAutoScript:
     stop_event: threading.Event = None
+    auxiliary_scan_requests = None
 
     def __init__(self, config_name='alas'):
         logger.hr('Start', level=0)
@@ -28,6 +33,18 @@ class AzurLaneAutoScript:
         # Failure count of tasks
         # Key: str, task name, value: int, failure count
         self.failure_record = {}
+
+    def __getattr__(self, command):
+        if command.startswith('jiangnan_') and command.endswith(('_production', '_post_station')):
+            from module.jiangnan.support.task_dispatch import grouped_task_runners
+
+            runner = grouped_task_runners().get(command)
+            if runner is not None:
+                return partial(self._run_grouped_task, runner)
+        raise AttributeError(command)
+
+    def _run_grouped_task(self, runner):
+        return runner(self.config, self.device)
 
     @cached_property
     def config(self):
@@ -44,8 +61,10 @@ class AzurLaneAutoScript:
     @cached_property
     def device(self):
         try:
-            from module.jiangnan.device import JiangnanDevice
+            from module.jiangnan.core.device import JiangnanDevice
+            from module.jiangnan.recognition.ppocr_v6 import PPOCR_V6_MEDIUM
 
+            PPOCR_V6_MEDIUM.preload()
             device = JiangnanDevice(
                 config=self.config
             )
@@ -60,22 +79,37 @@ class AzurLaneAutoScript:
 
 
     def run(self, command, skip_first_screenshot=False):
+        from module.jiangnan.core.foundation_session import reset_foundation
+        if (not command.startswith('jiangnan_') or command in ('jiangnan_logout', 'jiangnan_limited_signin')
+                or not getattr(self.device, '_jiangnan_foundation_city', None)):
+            reset_foundation(self.device)
         previous_network_watch = getattr(self.device, '_jiangnan_network_watch_enabled', False)
         previous_reward_observer = getattr(self.device, '_jiangnan_task_reward_observer', None)
         watch_rewards = command != 'jiangnan_task_reward' and (
             command.startswith('jiangnan_') or command in ('start', 'goto_main', 'restart'))
         if watch_rewards:
-            from module.jiangnan.task_reward_trigger import enabled, watcher
-            self.device._jiangnan_task_reward_observer = (
-                watcher(self.device, self.config).observe if enabled(self.config) else None)
+            from module.jiangnan.daily.task_reward_trigger import enabled, watcher
+            from module.jiangnan.daily import limited_signin
+            observers = []
+            if enabled(self.config):
+                observers.append(watcher(self.device, self.config).observe)
+            if command != 'jiangnan_limited_signin' and limited_signin.enabled(self.config):
+                observers.append(limited_signin.watcher(self.device, self.config).observe)
+
+            def observe(image):
+                for callback in observers:
+                    callback(image)
+
+            self.device._jiangnan_task_reward_observer = observe if observers else None
         self.device._jiangnan_network_watch_enabled = True
         try:
             try:
                 if not skip_first_screenshot:
                     self.device.screenshot()
-                result = self.__getattribute__(command)()
+                result = getattr(self, command)()
             except NetworkPopupInterrupted:
-                from module.jiangnan.app import JiangnanApp
+                reset_foundation(self.device)
+                from module.jiangnan.core.app import JiangnanApp
 
                 logger.warning('Network popup interrupted task; recover before resuming scheduling')
                 app = JiangnanApp(config=self.config, device=self.device)
@@ -145,7 +179,7 @@ class AzurLaneAutoScript:
             self.device._jiangnan_network_watch_enabled = previous_network_watch
             self.device._jiangnan_task_reward_observer = previous_reward_observer
             if watch_rewards:
-                from module.jiangnan.task_reward_trigger import flush_request
+                from module.jiangnan.daily.task_reward_trigger import flush_request
                 flush_request(self.device, self.config)
 
     def save_error_log(self):
@@ -179,7 +213,7 @@ class AzurLaneAutoScript:
                 f.writelines(lines)
 
     def restart(self):
-        from module.jiangnan.app import JiangnanApp
+        from module.jiangnan.core.app import JiangnanApp
 
         logger.hr(
             'JIANGNAN RESTART'
@@ -190,17 +224,18 @@ class AzurLaneAutoScript:
             device=self.device
         )
 
-        app.restart_game_until_ready(
-            reason='scheduler restart task', attempts=3
-        )
+        if app.restart_game_until_ready(reason='scheduler restart task', attempts=3):
+            self.schedule_next_restart()
 
-        # Restart 自己也必须安排下一次运行
-        self.config.task_delay(
-            server_update=True
-        )
+    def schedule_next_restart(self):
+        from module.jiangnan.support.restart_schedule import next_restart
+
+        # The page may have been edited while the game was loading.
+        self.config.load()
+        self.config.task_delay(target=next_restart(self.config.data['Restart']['RestartSettings']))
 
     def start(self):
-        from module.jiangnan.app import JiangnanApp
+        from module.jiangnan.core.app import JiangnanApp
 
         app = JiangnanApp(
             self.config,
@@ -210,7 +245,7 @@ class AzurLaneAutoScript:
         return app.ensure_ready()
 
     def goto_main(self):
-        from module.jiangnan.app import JiangnanApp
+        from module.jiangnan.core.app import JiangnanApp
 
         app = JiangnanApp(
             self.config,
@@ -296,9 +331,16 @@ class AzurLaneAutoScript:
         Returns:
             bool: True if wait finished, False if config changed.
         """
+        from module.jiangnan.core.foundation_session import reset_foundation
+        reset_foundation(self.device)
         future = future + timedelta(seconds=1)
         self.config.start_watching()
+        # This is an intentional scheduler wait, not an unfinished UI action.
+        # Idle reward screenshots still pass through the normal watchdog.
+        self.device.stuck_record_clear()
         while 1:
+            if self.auxiliary_scan_requests:
+                return False
             if datetime.now() > future:
                 return True
             if self.stop_event is not None:
@@ -309,10 +351,14 @@ class AzurLaneAutoScript:
 
             time.sleep(5)
 
+            # Refresh only here, before idle observation; task screenshots
+            # continue to use the unchanged device-level stuck detection.
+            self.device.stuck_record_clear()
+
             if self.config.should_reload():
                 return False
             if self.config.Optimization_WhenTaskQueueEmpty != 'close_game':
-                from module.jiangnan.task_reward_trigger import poll_task_rewards
+                from module.jiangnan.daily.task_reward_trigger import poll_task_rewards
                 if poll_task_rewards(self.device, self.config):
                     return False
 
@@ -322,9 +368,33 @@ class AzurLaneAutoScript:
             str: Name of the next task.
         """
         while 1:
-            task = self.config.get_next()
+            if not hasattr(self, '_jiangnan_activity'):
+                from module.jiangnan.production.external_activity import ExternalActivity
+                self._jiangnan_activity = ExternalActivity(datetime.now().replace(microsecond=0))
+            self.config._jiangnan_activity = self._jiangnan_activity
+            self._jiangnan_activity.prepare(self.config)
+            self.config._jiangnan_other_starts = getattr(self, '_jiangnan_other_starts', 0)
+            task = (name_to_function(AUXILIARY_SCAN_TASK) if self.auxiliary_scan_requests
+                    else self.config.get_next())
+            if not self.config.pending_task or task.command == AUXILIARY_SCAN_TASK:
+                self.config._jiangnan_visit_key = None
+                self._jiangnan_activity.visit.key = None
+            self._jiangnan_activity.wake.discard(task.command)
             self.config.task = task
             self.config.bind(task)
+
+            # Process a visual event between tasks without changing daily NextRun.
+            from module.jiangnan.daily import limited_signin
+            if limited_signin.enabled(self.config) and 'device' in self.__dict__:
+                watch = limited_signin.watcher(self.device, self.config)
+                if watch.pending and not self.auxiliary_scan_requests:
+                    watch.pending = False
+                    self.device.config = self.config
+                    self.device.stuck_record_clear()
+                    self.device.click_record_clear()
+                    with running_task('JiangnanSignin'):
+                        self.run('jiangnan_limited_signin', skip_first_screenshot=True)
+                    continue
 
             from module.base.resource import release_resources
             if self.config.task.command != 'Alas':
@@ -371,6 +441,13 @@ class AzurLaneAutoScript:
             break
 
         AzurLaneConfig.is_hoarding_task = False
+        if not self.config.pending_task and task.command != AUXILIARY_SCAN_TASK:
+            # Several tiers may have become due while waiting for the first clock.
+            self.config.get_next_task()
+            task = self._jiangnan_activity.visit.choose(
+                self.config.pending_task or [task], self.config, datetime.now())
+            self.config.task = task
+            self.config.bind(task)
         return task.command
 
     def loop(self):
@@ -386,18 +463,25 @@ class AzurLaneAutoScript:
                     break
             # Get task
             task = self.get_next_task()
+            from module.jiangnan.core.city_metadata import PRODUCTION_TASK_TO_CITY_KEY
+            if task in PRODUCTION_TASK_TO_CITY_KEY:
+                self._jiangnan_other_starts = 0
+            elif task.startswith('Jiangnan'):
+                self._jiangnan_other_starts = getattr(self, '_jiangnan_other_starts', 0) + 1
             # Init device and change server
             _ = self.device
             self.device.config = self.config
             # Skip first restart
             if self.is_first_task and task == 'Restart':
                 logger.info('Skip task `Restart` at scheduler start')
-                self.config.task_delay(server_update=True)
+                self.schedule_next_restart()
                 del_cached_property(self, 'config')
                 continue
 
             # Run
             with running_task(task):
+                from module.base.task_status import report_visit
+                report_visit(task, self.config)
                 logger.info(f'Scheduler: Start task `{task}`')
                 self.device.stuck_record_clear()
                 self.device.click_record_clear()
@@ -406,6 +490,11 @@ class AzurLaneAutoScript:
                 logger.info(f'Scheduler: End task `{task}`')
             self.is_first_task = False
 
+            if not success:
+                from module.jiangnan.core.foundation_session import reset_foundation
+                reset_foundation(self.device)
+            if not success and hasattr(self, '_jiangnan_activity'):
+                self._jiangnan_activity.visit.key = None
             # Check failures
             failed = deep_get(self.failure_record, keys=task, default=0)
             failed = 0 if success else failed + 1
@@ -434,21 +523,51 @@ class AzurLaneAutoScript:
             else:
                 break
 
+    def jiangnan_auxiliary_scan(self):
+        from module.jiangnan.support.auxiliary_recognition import scan_auxiliary_target
+
+        requests = self.auxiliary_scan_requests
+        requested = next(iter(requests.keys()), None) if requests else None
+        self.config.load()
+        if requested is not None:
+            kind, target = requested
+            try:
+                scan_auxiliary_target(self.config, self.device, kind, target)
+            finally:
+                requests.pop(requested, None)
+            return
+
+        upcoming = next_scan(self.config.data)
+        if upcoming is not None and upcoming[0] <= datetime.now():
+            _, kind, target = upcoming
+            scheduled_cycle = manual_scan_time(self.config.data, kind)
+            scan_auxiliary_target(self.config, self.device, kind, target, scheduled_cycle=scheduled_cycle)
+
+    def jiangnan_limited_signin(self):
+        from module.jiangnan.core.app import JiangnanApp
+        from module.jiangnan.daily.limited_signin import collect
+        return collect(JiangnanApp(config=self.config, device=self.device))
+
     def jiangnan_signin(self):
-        from module.jiangnan.signin import JiangnanSignin
+        from module.jiangnan.daily.signin import JiangnanSignin
 
         return JiangnanSignin(
             config=self.config,
             device=self.device
         ).run()
 
+    def jiangnan_bag_scan(self):
+        from module.jiangnan.daily.bag import JiangnanBagScan
+
+        return JiangnanBagScan(config=self.config, device=self.device).run()
+
     def jiangnan_task_reward(self):
-        from module.jiangnan.task_reward import JiangnanTaskReward
+        from module.jiangnan.daily.task_reward import JiangnanTaskReward
 
         return JiangnanTaskReward(config=self.config, device=self.device).run()
 
     def jiangnan_warehouse_export(self):
-        from module.jiangnan.warehouse import JiangnanWarehouse
+        from module.jiangnan.logistics.warehouse import JiangnanWarehouse
 
         return JiangnanWarehouse(
             config=self.config,
@@ -456,7 +575,7 @@ class AzurLaneAutoScript:
         ).scan_inventory_by_city()
 
     def jiangnan_warehouse_inventory(self):
-        from module.jiangnan.warehouse_inventory import JiangnanWarehouseInventory
+        from module.jiangnan.logistics.warehouse_inventory import JiangnanWarehouseInventory
 
         return JiangnanWarehouseInventory(
             config=self.config,
@@ -464,7 +583,7 @@ class AzurLaneAutoScript:
         ).run()
 
     def jiangnan_city_allocation(self):
-        from module.jiangnan.allocation_planner import JiangnanAllocationPlanner
+        from module.jiangnan.logistics.allocation_planner import JiangnanAllocationPlanner
 
         return JiangnanAllocationPlanner(
             config=self.config,
@@ -472,7 +591,7 @@ class AzurLaneAutoScript:
         ).run()
 
     def jiangnan_dock_harvest(self):
-        from module.jiangnan.dock_harvest import JiangnanDockHarvest
+        from module.jiangnan.logistics.dock_harvest import JiangnanDockHarvest
 
         return JiangnanDockHarvest(
             config=self.config,
@@ -480,7 +599,7 @@ class AzurLaneAutoScript:
         ).run()
 
     def jiangnan_tax_harvest(self):
-        from module.jiangnan.tax_harvest import JiangnanTaxHarvest
+        from module.jiangnan.daily.tax_harvest import JiangnanTaxHarvest
 
         return JiangnanTaxHarvest(
             config=self.config,
@@ -488,347 +607,72 @@ class AzurLaneAutoScript:
         ).run()
 
     def jiangnan_chaomu_drum(self):
-        from module.jiangnan.chaomu_drum import JiangnanChaomuDrum
+        from module.jiangnan.activities.chaomu_drum import JiangnanChaomuDrum
 
         return JiangnanChaomuDrum(
             config=self.config, device=self.device
         ).run()
 
     def jiangnan_farm_production(self):
-        from module.jiangnan.farm_production import JiangnanFarmProduction
+        from module.jiangnan.production.farm_production import JiangnanFarmProduction
 
         return JiangnanFarmProduction(
             config=self.config,
             device=self.device
         ).run()
 
-    def _jiangnan_city_production(self, task_name):
-        from module.jiangnan.city_production import JiangnanCityProduction
+    def jiangnan_huizhou_bamboo(self):
+        from module.jiangnan.production.huizhou_bamboo import JiangnanHuizhouBamboo
 
-        return JiangnanCityProduction(
-            config=self.config,
-            device=self.device,
-            task_name=task_name,
-        ).run()
-
-    def jiangnan_yingtianfu_production(self):
-        return self._jiangnan_city_production('JiangnanYingtianfuProduction')
-
-    def jiangnan_suzhoufu_production(self):
-        return self._jiangnan_city_production('JiangnanSuzhoufuProduction')
-
-    def jiangnan_hangzhoufu_production(self):
-        return self._jiangnan_city_production('JiangnanHangzhoufuProduction')
-
-    def jiangnan_songjiangfu_production(self):
-        return self._jiangnan_city_production('JiangnanSongjiangfuProduction')
-
-    def jiangnan_jimingshan_production(self):
-        return self._jiangnan_city_production('JiangnanJimingshanProduction')
-
-    def jiangnan_huizhoufu_production(self):
-        return self._jiangnan_city_production('JiangnanHuizhoufuProduction')
-
-    def jiangnan_yangzhoufu_production(self):
-        return self._jiangnan_city_production('JiangnanYangzhoufuProduction')
-
-    def jiangnan_shaoxingfu_production(self):
-        return self._jiangnan_city_production('JiangnanShaoxingfuProduction')
-
-    def jiangnan_ningbofu_production(self):
-        return self._jiangnan_city_production('JiangnanNingbofuProduction')
-
-    def jiangnan_jiangningxian_production(self):
-        return self._jiangnan_city_production('JiangnanJiangningxianProduction')
-
-    def jiangnan_baixuezhen_production(self):
-        return self._jiangnan_city_production('JiangnanBaixuezhenProduction')
-
-    def jiangnan_zongyingdao_production(self):
-        return self._jiangnan_city_production('JiangnanZongyingdaoProduction')
-
-    def jiangnan_longgong_production(self):
-        return self._jiangnan_city_production('JiangnanLonggongProduction')
-
-    def _jiangnan_production_facility(self, facility, task_name):
-        from module.jiangnan.production import JiangnanProduction
-
-        return JiangnanProduction(
-            config=self.config,
-            device=self.device,
-            facility=facility,
-            task_name=task_name,
-        ).run()
-
-    def jiangnan_corn_drying_mat(self):
-        from module.jiangnan.corn_drying_mat import JiangnanCornDryingMat
-
-        return JiangnanCornDryingMat(config=self.config, device=self.device).run()
-
-    def _jiangnan_multi_product_facility(self, facility, task_name):
-        from module.jiangnan.multi_product_production import (
-            JiangnanMultiProductProduction,
-        )
-
-        return JiangnanMultiProductProduction(
-            config=self.config,
-            device=self.device,
-            facility=facility,
-            task_name=task_name,
-        ).run()
-
-    def jiangnan_restaurant_production(self):
-        return self._jiangnan_production_facility('餐馆', 'JiangnanRestaurantProduction')
-
-    def jiangnan_logging_camp_production(self):
-        return self._jiangnan_production_facility('林场', 'JiangnanLoggingCampProduction')
-
-    def jiangnan_fish_pond_production(self):
-        return self._jiangnan_production_facility('鱼塘', 'JiangnanFishPondProduction')
-
-    def jiangnan_sawmill_production(self):
-        return self._jiangnan_production_facility('锯木厂', 'JiangnanSawmillProduction')
-
-    def jiangnan_paper_mill_production(self):
-        return self._jiangnan_production_facility('造纸厂', 'JiangnanPaperMillProduction')
-
-    def jiangnan_cotton_field_production(self):
-        return self._jiangnan_production_facility('棉花田', 'JiangnanCottonFieldProduction')
-
-    def jiangnan_weaving_workshop_production(self):
-        return self._jiangnan_production_facility('织布坊', 'JiangnanWeavingWorkshopProduction')
-
-    def jiangnan_tailor_shop_production(self):
-        return self._jiangnan_production_facility('裁缝铺', 'JiangnanTailorShopProduction')
-
-    def jiangnan_clay_mine_production(self):
-        return self._jiangnan_production_facility('黏土矿', 'JiangnanClayMineProduction')
-
-    def jiangnan_porcelain_kiln_production(self):
-        return self._jiangnan_production_facility('瓷窑', 'JiangnanPorcelainKilnProduction')
-
-    def jiangnan_charcoal_kiln_production(self):
-        return self._jiangnan_production_facility('烧炭厂', 'JiangnanCharcoalKilnProduction')
-
-    def jiangnan_herb_field_production(self):
-        return self._jiangnan_production_facility('草药田', 'JiangnanHerbFieldProduction')
-
-    def jiangnan_alchemy_furnace_production(self):
-        return self._jiangnan_production_facility('炼丹炉', 'JiangnanAlchemyFurnaceProduction')
-
-    def jiangnan_tung_oil_plantation_production(self):
-        return self._jiangnan_production_facility('桐油种植园', 'JiangnanTungOilPlantationProduction')
-
-    def jiangnan_oil_paper_workshop_production(self):
-        return self._jiangnan_production_facility('油纸厂', 'JiangnanOilPaperWorkshopProduction')
-
-    def jiangnan_umbrella_workshop_production(self):
-        return self._jiangnan_production_facility('制伞坊', 'JiangnanUmbrellaWorkshopProduction')
-
-    def jiangnan_brocade_workshop_production(self):
-        return self._jiangnan_production_facility('云锦织坊', 'JiangnanBrocadeWorkshopProduction')
-
-    def jiangnan_lacquer_forest_production(self):
-        return self._jiangnan_production_facility('漆树林', 'JiangnanLacquerForestProduction')
-
-    def jiangnan_lacquer_workshop_production(self):
-        return self._jiangnan_production_facility('漆器作坊', 'JiangnanLacquerWorkshopProduction')
-
-    def jiangnan_mother_of_pearl_workshop_production(self):
-        return self._jiangnan_production_facility('螺钿漆坊', 'JiangnanMotherOfPearlWorkshopProduction')
-
-    def jiangnan_water_caltrop_pond_production(self):
-        return self._jiangnan_production_facility('菱角池塘', 'JiangnanWaterCaltropPondProduction')
-
-    def jiangnan_silkworm_farm_production(self):
-        return self._jiangnan_production_facility('养蚕场', 'JiangnanSilkwormFarmProduction')
-
-    def jiangnan_silk_workshop_production(self):
-        return self._jiangnan_production_facility('丝织坊', 'JiangnanSilkWorkshopProduction')
-
-    def jiangnan_embroidery_workshop_production(self):
-        return self._jiangnan_production_facility('绣坊', 'JiangnanEmbroideryWorkshopProduction')
-
-    def jiangnan_duck_farm_production(self):
-        return self._jiangnan_production_facility('养鸭场', 'JiangnanDuckFarmProduction')
-
-    def jiangnan_iron_mine_production(self):
-        return self._jiangnan_production_facility('铁矿场', 'JiangnanIronMineProduction')
-
-    def jiangnan_iron_workshop_production(self):
-        return self._jiangnan_production_facility('冶铁工坊', 'JiangnanIronWorkshopProduction')
-
-    def jiangnan_weapon_workshop_production(self):
-        return self._jiangnan_production_facility('兵器工坊', 'JiangnanWeaponWorkshopProduction')
-
-    def jiangnan_hairpin_workshop_production(self):
-        return self._jiangnan_production_facility('花簪制坊', 'JiangnanHairpinWorkshopProduction')
-
-    def jiangnan_copper_mine_production(self):
-        return self._jiangnan_production_facility('铜矿', 'JiangnanCopperMineProduction')
-
-    def jiangnan_bamboo_forest_production(self):
-        return self._jiangnan_production_facility('竹林', 'JiangnanBambooForestProduction')
-
-    def jiangnan_tea_garden_production(self):
-        return self._jiangnan_production_facility('茶园', 'JiangnanTeaGardenProduction')
-
-    def jiangnan_folding_fan_workshop_production(self):
-        return self._jiangnan_production_facility('折扇作坊', 'JiangnanFoldingFanWorkshopProduction')
-
-    def jiangnan_round_fan_workshop_production(self):
-        return self._jiangnan_production_facility('团扇作坊', 'JiangnanRoundFanWorkshopProduction')
-
-    def jiangnan_crab_pond_production(self):
-        return self._jiangnan_production_facility('蟹塘', 'JiangnanCrabPondProduction')
-
-    def jiangnan_salt_field_production(self):
-        return self._jiangnan_production_facility('煮盐场', 'JiangnanSaltFieldProduction')
-
-    def jiangnan_standard_cloth_workshop_production(self):
-        return self._jiangnan_production_facility('标布作坊', 'JiangnanStandardClothWorkshopProduction')
-
-    def jiangnan_shoe_workshop_production(self):
-        return self._jiangnan_production_facility('制鞋坊', 'JiangnanShoeWorkshopProduction')
-
-    def jiangnan_rapeseed_field_production(self):
-        return self._jiangnan_production_facility('油菜花田', 'JiangnanRapeseedFieldProduction')
-
-    def jiangnan_pig_farm_production(self):
-        return self._jiangnan_production_facility('养猪场', 'JiangnanPigFarmProduction')
-
-    def jiangnan_ink_workshop_production(self):
-        return self._jiangnan_production_facility('徽墨作坊', 'JiangnanInkWorkshopProduction')
-
-    def jiangnan_cheng_paper_workshop_production(self):
-        return self._jiangnan_production_facility('澄纸作坊', 'JiangnanChengPaperWorkshopProduction')
-
-    def jiangnan_she_inkstone_workshop_production(self):
-        return self._jiangnan_production_facility('歙砚作坊', 'JiangnanSheInkstoneWorkshopProduction')
-
-    def jiangnan_wang_brush_workshop_production(self):
-        return self._jiangnan_production_facility('汪笔作坊', 'JiangnanWangBrushWorkshopProduction')
-
-    def jiangnan_quarry_production(self):
-        return self._jiangnan_production_facility('采石场', 'JiangnanQuarryProduction')
-
-    def jiangnan_copper_mirror_factory_production(self):
-        return self._jiangnan_production_facility('铜镜厂', 'JiangnanCopperMirrorFactoryProduction')
-
-    def jiangnan_jade_workshop_production(self):
-        return self._jiangnan_production_facility('玉器工坊', 'JiangnanJadeWorkshopProduction')
-
-    def jiangnan_fragrance_powder_factory_production(self):
-        return self._jiangnan_production_facility('香粉厂', 'JiangnanFragrancePowderFactoryProduction')
-
-    def jiangnan_wine_yeast_field_production(self):
-        return self._jiangnan_production_facility('酒曲田', 'JiangnanWineYeastFieldProduction')
-
-    def jiangnan_yue_porcelain_kiln_production(self):
-        return self._jiangnan_production_facility('越瓷窑', 'JiangnanYuePorcelainKilnProduction')
-
-    def jiangnan_sheep_pen_production(self):
-        return self._jiangnan_production_facility('羊圈', 'JiangnanSheepPenProduction')
-
-    def jiangnan_black_felt_hat_factory_production(self):
-        return self._jiangnan_production_facility('乌毡帽厂', 'JiangnanBlackFeltHatFactoryProduction')
-
-    def jiangnan_fishing_boat_production(self):
-        return self._jiangnan_production_facility('渔船', 'JiangnanFishingBoatProduction')
-
-    def jiangnan_dried_fish_workshop_production(self):
-        return self._jiangnan_production_facility('鱼干坊', 'JiangnanDriedFishWorkshopProduction')
-
-    def jiangnan_ramie_field_production(self):
-        return self._jiangnan_production_facility('苎麻田', 'JiangnanRamieFieldProduction')
-
-    def jiangnan_net_weaving_workshop_production(self):
-        return self._jiangnan_production_facility('织网工坊', 'JiangnanNetWeavingWorkshopProduction')
-
-    def jiangnan_specialty_shop_production(self):
-        return self._jiangnan_multi_product_facility('特产铺', 'JiangnanSpecialtyShopProduction')
-
-    def jiangnan_carving_workshop_production(self):
-        return self._jiangnan_multi_product_facility('雕刻行', 'JiangnanCarvingWorkshopProduction')
-
-    def jiangnan_improved_farm_production(self):
-        return self._jiangnan_multi_product_facility('改良农田', 'JiangnanImprovedFarmProduction')
-
-    def jiangnan_printing_factory_production(self):
-        return self._jiangnan_multi_product_facility('印刷厂', 'JiangnanPrintingFactoryProduction')
-
-    def jiangnan_amber_winery_production(self):
-        return self._jiangnan_multi_product_facility('琥珀酒坊', 'JiangnanAmberWineryProduction')
-
-    def jiangnan_gourmet_restaurant_production(self):
-        return self._jiangnan_multi_product_facility('珍馐食肆', 'JiangnanGourmetRestaurantProduction')
-
-    def jiangnan_exquisite_goods_shop_production(self):
-        return self._jiangnan_multi_product_facility('琳琅商铺', 'JiangnanExquisiteGoodsShopProduction')
-
-    def jiangnan_embroidery_accessories_workshop_production(self):
-        return self._jiangnan_multi_product_facility('锦绣饰坊', 'JiangnanEmbroideryAccessoriesWorkshopProduction')
-
-    def jiangnan_luo_shoes_production(self):
-        return self._jiangnan_multi_product_facility('绫罗鞋行', 'JiangnanLuoShoesProduction')
-
-    def jiangnan_jade_crown_hat_workshop_production(self):
-        return self._jiangnan_multi_product_facility('玉冠帽坊', 'JiangnanJadeCrownHatWorkshopProduction')
-
-    def jiangnan_zijin_clothing_pavilion_production(self):
-        return self._jiangnan_multi_product_facility('子衿衣阁', 'JiangnanZijinClothingPavilionProduction')
+        return JiangnanHuizhouBamboo(config=self.config, device=self.device).run()
 
     def jiangnan_huizhou_merchant_sale(self):
-        from module.jiangnan.huizhou_merchant import JiangnanHuizhouMerchantSale
+        from module.jiangnan.activities.huizhou_merchant import JiangnanHuizhouMerchantSale
 
         return JiangnanHuizhouMerchantSale(
             config=self.config,
             device=self.device,
         ).run()
 
-    def jiangnan_yingtian_post_station(self):
-        from module.jiangnan.post_station import JiangnanYingtianPostStation
-
-        return JiangnanYingtianPostStation(config=self.config, device=self.device).run()
-
-    def jiangnan_suzhou_post_station(self):
-        from module.jiangnan.post_station import station_runner
-        return station_runner('JiangnanSuzhouPostStation', self.config, self.device).run()
-
-    def jiangnan_hangzhou_post_station(self):
-        from module.jiangnan.post_station import station_runner
-        return station_runner('JiangnanHangzhouPostStation', self.config, self.device).run()
-
-    def jiangnan_songjiang_post_station(self):
-        from module.jiangnan.post_station import station_runner
-        return station_runner('JiangnanSongjiangPostStation', self.config, self.device).run()
-
-    def jiangnan_huizhou_post_station(self):
-        from module.jiangnan.post_station import station_runner
-        return station_runner('JiangnanHuizhouPostStation', self.config, self.device).run()
-
-    def jiangnan_yangzhou_post_station(self):
-        from module.jiangnan.post_station import station_runner
-        return station_runner('JiangnanYangzhouPostStation', self.config, self.device).run()
-
-    def jiangnan_ningbo_post_station(self):
-        from module.jiangnan.post_station import station_runner
-        return station_runner('JiangnanNingboPostStation', self.config, self.device).run()
-
     def jiangnan_yingtian_inn(self):
-        from module.jiangnan.inn import JiangnanYingtianInn
+        from module.jiangnan.inn.inn import JiangnanYingtianInn
 
         return JiangnanYingtianInn(config=self.config, device=self.device).run()
 
+    def jiangnan_yingtian_time_honored_shops(self):
+        from module.jiangnan.activities.yingtian_time_honored_shops import JiangnanYingtianTimeHonoredShops
+
+        return JiangnanYingtianTimeHonoredShops(config=self.config, device=self.device).run()
+
+    def jiangnan_hangzhou_trade_post(self):
+        from module.jiangnan.activities.hangzhou_trade_post import JiangnanHangzhouTradePost
+
+        return JiangnanHangzhouTradePost(config=self.config, device=self.device).run()
+
+    def jiangnan_shaoxing_trade_house(self):
+        from module.jiangnan.activities.shaoxing_trade_house import JiangnanShaoxingTradeHouse
+
+        return JiangnanShaoxingTradeHouse(config=self.config, device=self.device).run()
+
+    def jiangnan_shaoxing_trade_house_upstairs(self):
+        from module.jiangnan.activities.shaoxing_trade_house import JiangnanShaoxingTradeHouseUpstairs
+
+        return JiangnanShaoxingTradeHouseUpstairs(config=self.config, device=self.device).run()
+
     def jiangnan_shaoxing_furniture_shop(self):
-        from module.jiangnan.furniture_shop import JiangnanShaoxingFurnitureShop
+        from module.jiangnan.production.furniture_shop import JiangnanShaoxingFurnitureShop
 
         return JiangnanShaoxingFurnitureShop(
             config=self.config, device=self.device,
         ).run()
 
+    def jiangnan_baixuezhen_hot_spring(self):
+        from module.jiangnan.activities.hot_spring import JiangnanBaixuezhenHotSpring
+
+        return JiangnanBaixuezhenHotSpring(config=self.config, device=self.device).run()
+
     def jiangnan_yangzhou_grand_canal(self):
-        from module.jiangnan.grand_canal import JiangnanYangzhouGrandCanal
+        from module.jiangnan.logistics.grand_canal import JiangnanYangzhouGrandCanal
 
         return JiangnanYangzhouGrandCanal(
             config=self.config,
@@ -836,7 +680,7 @@ class AzurLaneAutoScript:
         ).run()
 
     def jiangnan_ningbo_merchant_ship(self):
-        from module.jiangnan.ningbo_merchant_ship import (
+        from module.jiangnan.logistics.ningbo_merchant_ship import (
             JiangnanNingboMerchantShip,
         )
 
@@ -844,6 +688,16 @@ class AzurLaneAutoScript:
             config=self.config,
             device=self.device,
         ).run()
+
+    def jiangnan_ningbo_bamboo(self):
+        from module.jiangnan.production.ningbo_bamboo import JiangnanNingboBamboo
+
+        return JiangnanNingboBamboo(config=self.config, device=self.device).run()
+
+    def jiangnan_songjiang_crab_field(self):
+        from module.jiangnan.production.songjiang_crab_field import JiangnanSongjiangCrabField
+
+        return JiangnanSongjiangCrabField(config=self.config, device=self.device).run()
 
 
 if __name__ == '__main__':

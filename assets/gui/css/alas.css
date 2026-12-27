@@ -372,25 +372,6 @@ pre.rich-traceback-code {
     display: none;
 }
 
-.canal-map-panel {
-    margin: 1rem;
-    min-width: 0;
-}
-
-.canal-map-panel p {
-    font-size: 1.25rem;
-    margin: 0 0 .5rem;
-}
-
-.canal-map-panel iframe {
-    display: block;
-    width: 100%;
-    height: min(70vh, 800px);
-    min-height: 420px;
-    border: 1px solid #50606e;
-    border-radius: 8px;
-}
-
 #pywebio-scope-arg_contianer-textarea-JiangnanYangzhouGrandCanal_yangzhou_grand_canal_CustomRoute {
     width: 100%;
     min-width: 0;
